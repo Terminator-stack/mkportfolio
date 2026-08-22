@@ -1,0 +1,99 @@
+import { GraduationCap, BookOpen, Award } from "lucide-react";
+import { Reveal } from "../Reveal";
+import { SITE } from "@/lib/site";
+
+const EDUCATION_ITEMS = [
+  {
+    icon: GraduationCap,
+    title: "APTECH ADSE",
+    subtitle: "Advanced Diploma in Software Engineering",
+    status: "Continuing",
+    highlight: true,
+  },
+  {
+    icon: BookOpen,
+    title: "INTERMEDIATE (INTER)",
+    subtitle: "Intermediate Studies",
+    status: "Continuing",
+    highlight: false,
+  },
+  {
+    icon: Award,
+    title: "MATRICULATION (SSC)",
+    subtitle: "Secondary School Certificate",
+    status: "Completed: 2025",
+    highlight: false,
+  },
+];
+
+export function Timeline() {
+  return (
+    <section className="relative border-b border-white/5 py-24 md:py-32">
+      <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
+        <Reveal className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+            Education &amp; Credentials
+          </p>
+          <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
+            Academic &amp; Software Foundations
+          </h2>
+        </Reveal>
+
+        <div className="mt-16 grid gap-6 md:grid-cols-3">
+          {EDUCATION_ITEMS.map((item, i) => {
+            const Icon = item.icon;
+            return (
+              <Reveal key={item.title} delay={0.08 * i}>
+                <div className={`relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border p-8 transition-colors ${
+                  item.highlight
+                    ? "border-accent/50 bg-surface-2 shadow-[0_0_30px_rgba(128,194,0,0.1)]"
+                    : "border-white/10 bg-surface-2"
+                }`}>
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-black/60 text-accent">
+                        <Icon className="h-6 w-6" />
+                      </div>
+                      <span className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                        item.status.includes("Continuing")
+                          ? "border border-accent/40 bg-accent/10 text-accent"
+                          : "border border-white/15 bg-white/5 text-white/80"
+                      }`}>
+                        {item.status}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-6 text-xl font-bold tracking-tight text-white">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-muted">
+                      {item.subtitle}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 border-t border-white/10 pt-4">
+                    <span className="text-xs text-muted">Aptech &amp; Academic Institution</span>
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+
+        <Reveal delay={0.2}>
+          <div className="mt-12 rounded-2xl border border-white/10 bg-surface-2 p-8 text-center max-w-3xl mx-auto">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+              Career Objective
+            </p>
+            <blockquote className="mt-4 text-base italic text-white/90 sm:text-lg">
+              &ldquo;{SITE.careerObjective}&rdquo;
+            </blockquote>
+            <p className="mt-4 text-xs font-bold uppercase tracking-widest text-accent">
+              &mdash; {SITE.quote}
+            </p>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

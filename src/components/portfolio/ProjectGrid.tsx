@@ -1,0 +1,130 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowUpRight, ArrowRight, ExternalLink } from "lucide-react";
+import { Reveal } from "../Reveal";
+import { MagneticButton } from "../MagneticButton";
+import { TiltCard } from "../TiltCard";
+import { FILTERS, PROJECTS } from "@/data/projects";
+
+export function ProjectGrid() {
+  const [filter, setFilter] = useState<string>("All");
+  const filtered =
+    filter === "All"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === filter);
+
+  return (
+    <section className="relative py-24 md:py-32">
+      <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
+        <Reveal>
+          <div className="flex flex-wrap gap-3">
+            {FILTERS.map((f) => {
+              const isActive = f === filter;
+              return (
+                <button
+                  key={f}
+                  onClick={() => setFilter(f)}
+                  className={`rounded-lg border px-5 py-2.5 text-sm font-semibold transition-colors ${
+                    isActive
+                      ? "border-accent bg-accent-gradient text-white"
+                      : "border-white/10 bg-surface-2 text-muted hover:border-white/20 hover:text-white"
+                  }`}
+                >
+                  {f}
+                </button>
+              );
+            })}
+          </div>
+        </Reveal>
+
+        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((project) => (
+              <motion.div
+                key={project.slug}
+                layout
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <TiltCard className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-surface-2">
+                  <div>
+                    <div
+                      className={`relative flex aspect-[16/10] items-center justify-center bg-gradient-to-br ${project.tint} to-black p-6`}
+                    >
+                      <div aria-hidden className="absolute inset-0 noise-grid opacity-30" />
+                      <div className="relative z-10 text-center">
+                        <span className="rounded-full border border-white/15 bg-black/40 px-3.5 py-1 text-xs font-semibold tracking-wider text-white backdrop-blur-md">
+                          {project.category}
+                        </span>
+                        <h4 className="mt-3 text-lg font-bold text-white">
+                          {project.title}
+                        </h4>
+                      </div>
+                    </div>
+
+                    <div className="p-6">
+                      <div className="flex items-center justify-between text-xs font-mono text-muted">
+                        <span>Role: {project.role}</span>
+                        <span>{project.year}</span>
+                      </div>
+                      <p className="mt-3 text-sm text-muted line-clamp-3 leading-relaxed">
+                        {project.solution}
+                      </p>
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {project.tags.slice(0, 4).map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-full border border-white/10 bg-black/50 px-2.5 py-0.5 text-[11px] text-muted"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between border-t border-white/10 px-6 py-4">
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:text-white transition-colors"
+                      >
+                        Live Product <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    ) : (
+                      <span className="text-xs text-muted font-mono">Case Study Only</span>
+                    )}
+                    <Link
+                      href={`/portfolio/${project.slug}`}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-white transition-colors group-hover:text-accent"
+                    >
+                      Case Study <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </TiltCard>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
+
+        <Reveal delay={0.15}>
+          <div className="mt-16 flex justify-center">
+            <MagneticButton
+              href="/contact"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              Start A Project <ArrowRight className="h-4 w-4" />
+            </MagneticButton>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
