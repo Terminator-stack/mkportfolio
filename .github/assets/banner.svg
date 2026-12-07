@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="MK Portfolio">
+<style>
+.eb{font:600 15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:4px;fill:#a3e635}
+.ti{font:800 76px -apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif;letter-spacing:-2px;fill:#f4f7ee}
+.tag{font:400 23px -apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#f4f7ee;fill-opacity:.72}
+.chip{font:600 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#f4f7ee;fill-opacity:.85}
+.lb{font:600 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#f4f7ee}
+.fl{animation:fl 6s ease-in-out infinite}@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.ul{animation:ul 3s ease-out forwards}@keyframes ul{from{width:0}to{width:120px}}
+.pulse{animation:pu 2s ease-in-out infinite}@keyframes pu{0%,100%{opacity:1}50%{opacity:.25}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07090a"/><stop offset="1" stop-color="#121a0c"/></linearGradient>
+<filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
+<pattern id="g" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#f4f7ee" stroke-opacity=".07"/></pattern>
+<linearGradient id="gm" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
+<mask id="m"><rect width="1280" height="420" fill="url(#gm)"/></mask>
+<clipPath id="c"><rect width="1280" height="420" rx="26"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+<rect width="1280" height="420" fill="url(#bg)"/>
+<circle cx="1040" cy="110" r="190" fill="#a3e635" opacity=".42" filter="url(#b)"><animate attributeName="cx" values="1040;1120;1040" dur="14s" repeatCount="indefinite"/></circle>
+<circle cx="800" cy="400" r="170" fill="#4d7c0f" opacity=".38" filter="url(#b)"><animate attributeName="cy" values="400;340;400" dur="11s" repeatCount="indefinite"/></circle>
+<rect width="1280" height="420" fill="url(#g)" mask="url(#m)"/>
+<text x="72" y="104" class="eb">DEVELOPER PORTFOLIO</text>
+<text x="72" y="176" class="ti">MK Portfolio</text>
+<rect x="74" y="204" height="5" rx="2.5" fill="#a3e635" class="ul" width="120"/>
+<text x="72" y="238" class="tag">A cinematic personal site with typed project</text><text x="72" y="272" class="tag">catalogs and auto-generated case studies.</text>
+<g transform="translate(72 318)"><rect width="120" height="38" rx="19" fill="#f4f7ee" fill-opacity=".07" stroke="#f4f7ee" stroke-opacity=".18"/><text x="60.0" y="25" text-anchor="middle" class="chip">Next.js 16</text></g><g transform="translate(202 318)"><rect width="102" height="38" rx="19" fill="#f4f7ee" fill-opacity=".07" stroke="#f4f7ee" stroke-opacity=".18"/><text x="51.0" y="25" text-anchor="middle" class="chip">React 19</text></g><g transform="translate(314 318)"><rect width="120" height="38" rx="19" fill="#f4f7ee" fill-opacity=".07" stroke="#f4f7ee" stroke-opacity=".18"/><text x="60.0" y="25" text-anchor="middle" class="chip">TypeScript</text></g><g transform="translate(444 318)"><rect width="128" height="38" rx="19" fill="#f4f7ee" fill-opacity=".07" stroke="#f4f7ee" stroke-opacity=".18"/><text x="64.0" y="25" text-anchor="middle" class="chip">Tailwind v4</text></g>
+<g class="fl"><g transform="translate(880 82)">
+<rect width="330" height="256" rx="20" fill="#f4f7ee" fill-opacity=".06" stroke="#f4f7ee" stroke-opacity=".18"/>
+<circle cx="24" cy="24" r="5" fill="#ff5f57"/><circle cx="42" cy="24" r="5" fill="#febc2e"/><circle cx="60" cy="24" r="5" fill="#28c840"/>
+<rect x="246" y="13" width="66" height="22" rx="11" fill="#a3e635" fill-opacity=".18"/><circle cx="260" cy="24" r="4" fill="#a3e635" class="pulse"/><text x="270" y="29" class="lb" font-size="12">LIVE</text>
+<line x1="0" y1="48" x2="330" y2="48" stroke="#f4f7ee" stroke-opacity=".12"/>
+<rect x="40" y="165" width="24" height="60" rx="6" fill="#a3e635" fill-opacity="0.55"><animate attributeName="height" values="60;130;60" dur="5s" repeatCount="indefinite"/><animate attributeName="y" values="165;95;165" dur="5s" repeatCount="indefinite"/></rect><rect x="78" y="130" width="24" height="95" rx="6" fill="#4d7c0f" fill-opacity="0.7000000000000001"><animate attributeName="height" values="95;85;95" dur="6s" repeatCount="indefinite"/><animate attributeName="y" values="130;140;130" dur="6s" repeatCount="indefinite"/></rect><rect x="116" y="155" width="24" height="70" rx="6" fill="#a3e635" fill-opacity="0.8500000000000001"><animate attributeName="height" values="70;150;70" dur="7s" repeatCount="indefinite"/><animate attributeName="y" values="155;75;155" dur="7s" repeatCount="indefinite"/></rect><rect x="154" y="95" width="24" height="130" rx="6" fill="#4d7c0f" fill-opacity="0.55"><animate attributeName="height" values="130;110;130" dur="5s" repeatCount="indefinite"/><animate attributeName="y" values="95;115;95" dur="5s" repeatCount="indefinite"/></rect><rect x="192" y="140" width="24" height="85" rx="6" fill="#a3e635" fill-opacity="0.7000000000000001"><animate attributeName="height" values="85;60;85" dur="6s" repeatCount="indefinite"/><animate attributeName="y" values="140;165;140" dur="6s" repeatCount="indefinite"/></rect><rect x="230" y="75" width="24" height="150" rx="6" fill="#4d7c0f" fill-opacity="0.8500000000000001"><animate attributeName="height" values="150;95;150" dur="7s" repeatCount="indefinite"/><animate attributeName="y" values="75;130;75" dur="7s" repeatCount="indefinite"/></rect><rect x="268" y="115" width="24" height="110" rx="6" fill="#a3e635" fill-opacity="0.55"><animate attributeName="height" values="110;70;110" dur="5s" repeatCount="indefinite"/><animate attributeName="y" values="115;155;115" dur="5s" repeatCount="indefinite"/></rect>
+<line x1="30" y1="226" x2="300" y2="226" stroke="#f4f7ee" stroke-opacity=".2"/>
+</g></g>
+</g>
+</svg>
