@@ -7,7 +7,12 @@ import { ArrowUpRight, ArrowRight, ExternalLink } from "lucide-react";
 import { Reveal } from "../Reveal";
 import { MagneticButton } from "../MagneticButton";
 import { TiltCard } from "../TiltCard";
+import Image from "next/image";
 import { FILTERS, PROJECTS } from "@/data/projects";
+
+const ACTIVE_FILTERS = FILTERS.filter(
+  (f) => f === "All" || PROJECTS.some((p) => p.category === f),
+);
 
 export function ProjectGrid() {
   const [filter, setFilter] = useState<string>("All");
@@ -21,7 +26,7 @@ export function ProjectGrid() {
       <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
         <Reveal>
           <div className="flex flex-wrap gap-3">
-            {FILTERS.map((f) => {
+            {ACTIVE_FILTERS.map((f) => {
               const isActive = f === filter;
               return (
                 <button
@@ -54,24 +59,35 @@ export function ProjectGrid() {
                 <TiltCard className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-surface-2">
                   <div>
                     <div
-                      className={`relative flex aspect-[16/10] items-center justify-center bg-gradient-to-br ${project.tint} to-black p-6`}
+                      className={`relative aspect-[16/10] overflow-hidden bg-gradient-to-br ${project.tint} to-black`}
                     >
                       <div aria-hidden className="absolute inset-0 noise-grid opacity-30" />
-                      <div className="relative z-10 text-center">
-                        <span className="rounded-full border border-white/15 bg-black/40 px-3.5 py-1 text-xs font-semibold tracking-wider text-white backdrop-blur-md">
-                          {project.category}
-                        </span>
-                        <h4 className="mt-3 text-lg font-bold text-white">
-                          {project.title}
-                        </h4>
-                      </div>
+                      {project.cover ? (
+                        <div className="absolute inset-x-5 top-5 bottom-0 overflow-hidden rounded-t-lg border border-b-0 border-white/15 shadow-2xl transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+                          <Image
+                            src={project.cover}
+                            alt={`${project.title} screenshot`}
+                            fill
+                            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                            className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                          />
+                        </div>
+                      ) : (
+                        <div className="relative z-10 flex h-full items-center justify-center p-6 text-center">
+                          <h4 className="text-lg font-bold text-white">{project.title}</h4>
+                        </div>
+                      )}
+                      <span className="absolute left-3 top-3 z-10 rounded-full border border-white/15 bg-black/60 px-3 py-1 text-[11px] font-semibold tracking-wider text-white backdrop-blur-md">
+                        {project.category}
+                      </span>
                     </div>
 
                     <div className="p-6">
-                      <div className="flex items-center justify-between text-xs font-mono text-muted">
-                        <span>Role: {project.role}</span>
-                        <span>{project.year}</span>
+                      <div className="flex items-start justify-between gap-3">
+                        <h3 className="text-lg font-bold text-white">{project.title}</h3>
+                        <span className="mt-1 text-xs font-mono text-muted">{project.year}</span>
                       </div>
+                      <p className="mt-1 text-xs font-medium text-white/50">{project.subtitle}</p>
                       <p className="mt-3 text-sm text-muted line-clamp-3 leading-relaxed">
                         {project.solution}
                       </p>
@@ -99,7 +115,7 @@ export function ProjectGrid() {
                         Live Product <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     ) : (
-                      <span className="text-xs text-muted font-mono">Case Study Only</span>
+                      <span className="text-xs text-muted font-mono">Private build</span>
                     )}
                     <Link
                       href={`/portfolio/${project.slug}`}

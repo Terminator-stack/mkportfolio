@@ -1,10 +1,11 @@
 import { Reveal } from "./Reveal";
 import { Counter } from "./Counter";
+import { PROJECTS } from "@/data/projects";
 
 const STATS = [
-  { value: 5, suffix: "+", label: "Verified Real Products" },
-  { value: 6, suffix: "", label: "Engineering Disciplines" },
-  { value: 100, suffix: "%", label: "Type-Safe Architecture" },
+  { value: PROJECTS.length, suffix: "", label: "Shipped Products" },
+  { value: PROJECTS.filter((p) => p.liveUrl).length, suffix: "", label: "Live Demos To Try" },
+  { value: 3, suffix: "", label: "Platforms: Web, Mobile, Desktop" },
   { value: 15, suffix: "+", label: "Modern Stack Tools" },
 ];
 

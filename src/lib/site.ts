@@ -1,3 +1,6 @@
+/** Public address of the deployed site. Used for canonical URLs, the sitemap and social previews. */
+export const SITE_URL = "https://mkportfolio-dun.vercel.app";
+
 export const SITE = {
   name: "Mirsub Javed",
   brand: "Mirsub Javed",

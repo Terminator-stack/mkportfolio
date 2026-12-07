@@ -8,6 +8,8 @@ import { Reveal } from "@/components/Reveal";
 import { TiltCard } from "@/components/TiltCard";
 import { Counter } from "@/components/Counter";
 import { MagneticButton } from "@/components/MagneticButton";
+import { BrowserFrame, PhoneFrame } from "@/components/DeviceFrames";
+import Image from "next/image";
 import { PROJECTS, getProjectBySlug } from "@/data/projects";
 
 export function generateStaticParams() {
@@ -26,6 +28,9 @@ export async function generateMetadata({
   return {
     title: `${project.title} — Case Study`,
     description: project.solution,
+    openGraph: project.cover
+      ? { images: [{ url: project.cover, width: 1600, height: 1000, alt: project.title }] }
+      : undefined,
   };
 }
 
@@ -111,6 +116,43 @@ export default async function CaseStudyPage({
             </div>
           </div>
         </section>
+
+        {project.cover && (
+          <section className="relative border-b border-white/5 pb-20 md:pb-28">
+            <div className="mx-auto max-w-6xl px-6 md:px-10 lg:px-16">
+              <Reveal>
+                <div className="group relative -mt-10 md:-mt-16">
+                  <div
+                    aria-hidden
+                    className="absolute -inset-6 rounded-[2rem] bg-[radial-gradient(60%_60%_at_50%_40%,color-mix(in_srgb,var(--accent-glow)_22%,transparent),transparent)] blur-2xl"
+                  />
+                  <BrowserFrame
+                    src={project.cover}
+                    fullPage={project.fullPage}
+                    alt={`${project.title} — ${project.subtitle}`}
+                    url={project.displayUrl}
+                    priority
+                    sizes="(min-width: 1152px) 1100px, 100vw"
+                    className="relative"
+                  />
+                  {project.mobile && (
+                    <PhoneFrame
+                      src={project.mobile}
+                      alt={`${project.title} on mobile`}
+                      sizes="220px"
+                      className="absolute -bottom-10 -right-2 hidden w-[19%] sm:block md:-right-10"
+                    />
+                  )}
+                </div>
+                {project.fullPage && (
+                  <p className="mt-6 hidden text-center text-xs text-muted md:block">
+                    Hover the preview to scroll through the full page.
+                  </p>
+                )}
+              </Reveal>
+            </div>
+          </section>
+        )}
 
         <section className="relative border-b border-white/5 py-20 md:py-28">
           <div className="mx-auto grid max-w-7xl gap-10 px-6 md:px-10 lg:grid-cols-2 lg:px-16 lg:gap-16">
@@ -267,12 +309,22 @@ export default async function CaseStudyPage({
               {project.gallery.map((image, i) => (
                 <Reveal key={image.alt} delay={0.06 * i}>
                   <div
-                    className={`relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br ${project.tint} to-black`}
+                    className={`group relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br ${project.tint} to-black`}
                   >
                     <div aria-hidden className="absolute inset-0 noise-grid opacity-30" />
-                    <span className="relative px-6 text-center text-xs text-white/60">
-                      {image.alt}
-                    </span>
+                    {image.src ? (
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        fill
+                        sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                        className={`transition-transform duration-700 group-hover:scale-[1.04] ${
+                          image.src.includes("mobile") ? "object-contain p-4" : "object-cover object-top"
+                        }`}
+                      />
+                    ) : (
+                      <span className="relative px-6 text-center text-xs text-white/60">{image.alt}</span>
+                    )}
                   </div>
                 </Reveal>
               ))}

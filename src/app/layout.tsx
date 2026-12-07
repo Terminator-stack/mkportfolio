@@ -4,6 +4,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { CustomCursor } from "@/components/CustomCursor";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -17,7 +18,6 @@ const geist = Geist({
   weight: ["500", "600", "700", "800", "900"],
 });
 
-const SITE_URL = "https://mirsubkhan.dev";
 const SITE_NAME = "Mirsub Khan — Portfolio";
 const SITE_TITLE =
   "Mirsub Khan | Full-Stack Developer & Software Engineer";
@@ -51,20 +51,11 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: SITE_NAME,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/og-image.jpg"],
   },
   robots: {
     index: true,
