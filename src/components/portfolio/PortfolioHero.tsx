@@ -1,56 +1,26 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { PhotoFrame } from "../PhotoFrame";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { PageHero } from "../heroes/PageHero";
+import { PortfolioVisual } from "../heroes/HeroVisuals";
+import { PROJECTS } from "@/data/projects";
 
 export function PortfolioHero() {
   return (
-    <section className="relative min-h-[70vh] overflow-hidden border-b border-white/5 noise-grid">
-      <div className="absolute inset-y-0 right-0 hidden w-3/5 lg:block">
-        <PhotoFrame
-          src="/images/portfolio-hero-render.jpg"
-          alt="Visual representing full stack, SaaS, and AI case studies"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-r from-black via-black/40 to-transparent"
-        />
-      </div>
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40"
-      />
-
-      <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-7xl flex-col justify-center px-6 pb-20 pt-32 md:px-10 lg:px-16">
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-xs font-semibold uppercase tracking-[0.25em] text-accent"
-        >
-          My Portfolio
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="text-balance mt-5 max-w-2xl text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl"
-        >
-          Featured projects.
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="mt-6 max-w-xl text-base text-muted sm:text-lg"
-        >
-          A selection of SaaS platforms, AI tools, CRM dashboards and
-          business websites I&apos;ve designed and built for clients across
-          industries — each one engineered with the same attention to
-          performance, security and craft, from first sprint to final
-          deployment.
-        </motion.p>
-      </div>
-    </section>
+    <PageHero
+      eyebrow="My Portfolio"
+      title={<>Real products, <span className="text-accent-gradient">built to be used</span>.</>}
+      description={<>SaaS platforms, desktop software, storefronts and browser tools I&apos;ve designed and built — most of them live, so you can open them and try them yourself.</>}
+      stats={[{ value: `${PROJECTS.length}`, label: "Projects" }, { value: `${PROJECTS.filter((p) => p.liveUrl).length}`, label: "Live demos" }, { value: "2024", label: "Building since" }]}
+      visual={<PortfolioVisual />}
+    >
+      <a href="#work" className="inline-flex items-center gap-2 rounded-xl bg-accent-gradient px-6 py-3 text-sm font-semibold text-white">
+        Browse Projects <ArrowRight className="h-4 w-4" />
+      </a>
+      <Link href="/contact" className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/10">
+        Start a Project
+      </Link>
+    </PageHero>
   );
 }

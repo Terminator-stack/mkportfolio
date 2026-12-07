@@ -22,7 +22,7 @@ export function ProjectGrid() {
       : PROJECTS.filter((p) => p.category === filter);
 
   return (
-    <section className="relative py-24 md:py-32">
+    <section id="work" className="relative scroll-mt-24 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
         <Reveal>
           <div className="flex flex-wrap gap-3">

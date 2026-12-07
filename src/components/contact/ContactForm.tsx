@@ -82,7 +82,7 @@ export function ContactForm() {
   }
 
   return (
-    <section className="relative py-24 md:py-32">
+    <section id="contact-form" className="relative scroll-mt-24 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <Reveal>
