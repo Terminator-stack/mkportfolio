@@ -4,7 +4,7 @@ import { PROJECTS } from "@/data/projects";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/about", "/services", "/portfolio", "/contact"];
+  const staticRoutes = ["", "/about", "/services", "/portfolio", "/contact", "/privacy"];
   const projectRoutes = PROJECTS.map((p) => `/portfolio/${p.slug}`);
 
   return [...staticRoutes, ...projectRoutes].map((route) => ({

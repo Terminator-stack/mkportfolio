@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   SiJavascript,
@@ -15,7 +17,11 @@ import {
   SiClaude,
 } from "react-icons/si";
 import { Code2, Bot, Sparkles, Monitor, Palette, FileCode } from "lucide-react";
-import { Reveal } from "./Reveal";
+import { Reveal, Words } from "./Reveal";
+import { SceneMount } from "./three/SceneMount";
+import type { Tool } from "./three/KeyboardScene";
+
+const KeyboardScene = dynamic(() => import("./three/KeyboardScene"), { ssr: false });
 
 const TOOLS = [
   { name: "HTML5", icon: FileCode, color: "#E34F26" },
@@ -38,7 +44,18 @@ const TOOLS = [
   { name: "Claude AI", icon: SiClaude, color: "#D97757" },
 ];
 
+/** Every tool as a key on a 3D keyboard; the card grid shows while it loads and without WebGL. */
 export function ToolStack() {
+  const grid = useRef<HTMLDivElement>(null);
+  const [tools, setTools] = useState<Tool[]>();
+  const [active, setActive] = useState<number | null>(null);
+
+  // The key legends are drawn from the same icons as the cards.
+  useEffect(() => {
+    const icons = grid.current?.querySelectorAll("svg");
+    if (icons) setTools(TOOLS.map((t, i) => ({ name: t.name, color: t.color, svg: new XMLSerializer().serializeToString(icons[i]) })));
+  }, []);
+
   return (
     <section className="relative border-t border-white/5 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
@@ -46,13 +63,18 @@ export function ToolStack() {
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
             My Toolkit &amp; Skills
           </p>
-          <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
+          <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl"><Words>
             Technologies &amp; Capabilities
-          </h2>
+          </Words></h2>
         </Reveal>
-
-        <Reveal delay={0.15}>
-          <div className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 sm:gap-5">
+      </div>
+      <SceneMount
+        className="mt-6 h-[46rem] overflow-hidden sm:h-[52rem] md:h-[34rem] lg:h-[42rem]"
+        canvasClassName="inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_84%,transparent)]"
+        label={`A keyboard with one key per tool: ${TOOLS.map((t) => t.name).join(", ")}`}
+        fallback={
+          <div className="mx-auto max-w-7xl px-6 pt-10 md:px-10 lg:px-16">
+          <div ref={grid} className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 sm:gap-5">
             {TOOLS.map((tool, i) => {
               const Icon = tool.icon;
               return (
@@ -83,8 +105,14 @@ export function ToolStack() {
               );
             })}
           </div>
-        </Reveal>
-      </div>
+          </div>
+        }
+      >
+        {(state) => tools && <KeyboardScene {...state} tools={tools} onActive={setActive} />}
+      </SceneMount>
+      <p aria-hidden className="pointer-events-none -mt-6 h-7 text-center font-display text-lg font-bold text-white">
+        {active !== null && TOOLS[active].name}
+      </p>
     </section>
   );
 }

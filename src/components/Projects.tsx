@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
-import { Reveal } from "./Reveal";
+import { Reveal, StandUp, Stagger, Words } from "./Reveal";
 import { MagneticButton } from "./MagneticButton";
 import { BrowserFrame, PhoneFrame } from "./DeviceFrames";
 import { FEATURED_PROJECTS, PROJECTS } from "@/data/projects";
@@ -19,9 +19,9 @@ export function Projects() {
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
               Flagship Products
             </p>
-            <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
+            <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl"><Words>
               Real software that <span className="text-accent-gradient">delivers product impact</span>
-            </h2>
+            </Words></h2>
             <p className="mt-6 text-base text-muted sm:text-lg">
               Real products you can open right now — a lead-generation SaaS, a Minecraft launcher, a peer-to-peer sharing app and an inventory manager.
             </p>
@@ -41,7 +41,7 @@ export function Projects() {
           {featured.map((project, i) => {
             const reversed = i % 2 === 1;
             return (
-              <Reveal key={project.slug} delay={0.08 * i}>
+              <Reveal key={project.slug} from={reversed ? "right" : "left"}>
                 <motion.div
                   whileHover={{ y: -4 }}
                   transition={{ type: "spring", stiffness: 250, damping: 20 }}
@@ -59,7 +59,7 @@ export function Projects() {
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <div className="relative">
+                    <StandUp className="relative" turn={reversed ? -10 : 10}>
                       <BrowserFrame
                         src={project.cover!}
                         fullPage={project.fullPage}
@@ -76,7 +76,7 @@ export function Projects() {
                           }`}
                         />
                       )}
-                    </div>
+                    </StandUp>
                   </div>
 
                   <div className="flex w-full flex-col justify-center p-8 lg:w-[44%] sm:p-10">
@@ -95,7 +95,7 @@ export function Projects() {
                     <p className="mt-3 text-sm text-muted sm:text-base leading-relaxed">
                       {project.solution}
                     </p>
-                    <div className="mt-5 flex flex-wrap gap-2">
+                    <Stagger className="mt-5 flex flex-wrap gap-2">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
@@ -104,7 +104,7 @@ export function Projects() {
                           {tag}
                         </span>
                       ))}
-                    </div>
+                    </Stagger>
                     <div className="mt-7 flex flex-wrap gap-3">
                       {project.liveUrl && (
                         <a

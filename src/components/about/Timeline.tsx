@@ -1,5 +1,5 @@
 import { GraduationCap, BookOpen, Award } from "lucide-react";
-import { Reveal } from "../Reveal";
+import { GrowLine, Reveal, Words } from "../Reveal";
 import { SITE } from "@/lib/site";
 
 const EDUCATION_ITEMS = [
@@ -34,16 +34,21 @@ export function Timeline() {
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
             Education &amp; Credentials
           </p>
-          <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
+          <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl"><Words>
             Academic &amp; Software Foundations
-          </h2>
+          </Words></h2>
         </Reveal>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-3">
+        <div className="relative mt-16 grid gap-6 pl-6 md:grid-cols-3 md:pl-0 md:pt-8">
+          {/* The path between the stages: down the side on phones, across the top on wider screens. */}
+          <span aria-hidden className="absolute inset-y-0 left-0 w-px bg-white/10 md:inset-x-0 md:bottom-auto md:h-px md:w-auto" />
+          <GrowLine className="inset-y-0 left-0 w-px md:hidden" />
+          <GrowLine axis="x" className="inset-x-0 top-0 h-px max-md:hidden" />
           {EDUCATION_ITEMS.map((item, i) => {
             const Icon = item.icon;
             return (
-              <Reveal key={item.title} delay={0.08 * i}>
+              <Reveal key={item.title} delay={0.14 * i} from="flip" className="relative h-full">
+                <span aria-hidden className="absolute -left-6 top-9 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-accent ring-4 ring-background md:-top-8 md:left-8 md:-translate-y-1/2" />
                 <div className={`relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border p-8 transition-colors ${
                   item.highlight
                     ? "border-accent/50 bg-surface-2 shadow-[0_0_30px_rgba(128,194,0,0.1)]"
@@ -80,7 +85,7 @@ export function Timeline() {
           })}
         </div>
 
-        <Reveal delay={0.2}>
+        <Reveal delay={0.1} from="zoom">
           <div className="mt-12 rounded-2xl border border-white/10 bg-surface-2 p-8 text-center max-w-3xl mx-auto">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
               Career Objective

@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
-import { SITE } from "@/lib/site";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -42,13 +41,13 @@ export function Navbar() {
           <span className="relative flex h-10 w-10 overflow-hidden rounded-full border-2 border-accent/60 shadow-[0_0_15px_rgba(128,194,0,0.3)]">
             <img
               src="/images/mirsub-portrait.jpg"
-              alt="Mirsub Javed"
+              alt="Mirsub Khan"
               className="h-full w-full object-cover object-top"
             />
           </span>
           <span className="flex flex-col leading-none">
             <span className="font-extrabold tracking-tight text-white text-base font-display uppercase">
-              MIRSUB JAVED
+              MIRSUB KHAN
             </span>
             <span className="text-[10px] font-medium tracking-[0.2em] text-muted uppercase">
               Software Engineer

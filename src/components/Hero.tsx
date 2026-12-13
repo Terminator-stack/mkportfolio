@@ -2,8 +2,10 @@
 
 import { motion, type Variants } from "framer-motion";
 import { ArrowRight, Volume2, VolumeX } from "lucide-react";
-import { useRef, useState } from "react";
+import { Fragment, useState } from "react";
 import { MagneticButton } from "./MagneticButton";
+import { DeskView } from "./three/DeskView";
+import { useWebGL } from "./three/hooks";
 
 const LINE_1 = ["Hi,", "I'm"];
 const TITLE_WORDS = [
@@ -36,63 +38,65 @@ function HeadingLine({ words, className }: { words: string[]; className?: string
   return (
     <span className={`block ${className ?? ""}`}>
       {words.map((word, i) => (
-        <motion.span
-          key={`${word}-${i}`}
-          variants={wordVariant}
-          className="mr-[0.25em] inline-block"
-        >
-          {word}
-        </motion.span>
+        <Fragment key={`${word}-${i}`}>
+          <motion.span variants={wordVariant} className="inline-block">
+            {word}
+          </motion.span>{" "}
+        </Fragment>
       ))}
     </span>
   );
 }
 
 export function Hero() {
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [video, setVideo] = useState<HTMLVideoElement | null>(null);
+  const webgl = useWebGL();
   const [muted, setMuted] = useState(true);
   const [videoErrored, setVideoErrored] = useState(false);
 
   function toggleMute() {
-    setMuted((v) => {
-      const next = !v;
-      if (videoRef.current) videoRef.current.muted = next;
-      return next;
-    });
+    setMuted((v) => !v);
   }
 
   return (
-    <section id="home" className="relative min-h-screen overflow-hidden">
-      {!videoErrored ? (
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          onError={() => setVideoErrored(true)}
-          className="absolute inset-0 h-full w-full object-cover"
-        >
-          <source src="/videos/hero-bg.mp4" type="video/mp4" />
-        </video>
-      ) : (
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-br from-white/5 via-surface-2 to-black noise-grid"
-        />
-      )}
-
+    <section id="home" className="relative overflow-hidden xl:min-h-screen">
+      {/* Feeds the laptop screen; shown directly only when WebGL is unavailable. */}
+      <video
+        ref={setVideo}
+        autoPlay
+        muted={muted}
+        loop
+        playsInline
+        onError={() => setVideoErrored(true)}
+        aria-hidden
+        className={`absolute inset-0 h-full w-full object-cover ${webgl ? "pointer-events-none opacity-0" : ""}`}
+      >
+        <source src="/videos/hero-bg.mp4" type="video/mp4" />
+      </video>
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/20"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/50"
+        className={`absolute inset-0 ${webgl ? "noise-grid opacity-60 [mask-image:radial-gradient(60%_60%_at_30%_40%,black,transparent)]" : "bg-gradient-to-r from-black via-black/75 to-black/20"}`}
       />
 
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-6 pb-12 pt-24 md:px-10 lg:px-16">
-        <div className="max-w-2xl">
+      <div className="max-xl:relative max-xl:pt-20">
+        {video && webgl ? (
+          <DeskView scene={{ set: "hero", video }} label="A laptop on a desk playing Mirsub Khan's introduction, next to a phone running Stockroom" />
+        ) : (
+          <div className={webgl ? "h-[21rem] sm:h-[30rem] xl:hidden" : ""} />
+        )}
+        {!videoErrored && (
+          <button
+            onClick={toggleMute}
+            aria-label={muted ? "Unmute introduction video" : "Mute introduction video"}
+            className="absolute bottom-3 right-6 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white backdrop-blur-md transition-colors hover:bg-black/70 xl:bottom-6"
+          >
+            {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+          </button>
+        )}
+      </div>
+
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-center px-6 pb-12 pt-2 md:px-10 lg:px-16 xl:pointer-events-none xl:min-h-screen xl:pt-24">
+        <div className="max-w-2xl xl:pointer-events-auto xl:max-w-[34rem]">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -111,16 +115,18 @@ export function Hero() {
             initial="hidden"
             animate="visible"
             style={{ perspective: 800, WebkitTextStroke: "0.6px currentColor" }}
-            className="font-display text-balance mt-3 text-5xl font-black leading-[1.22] tracking-tight text-white sm:text-6xl lg:text-6xl"
+            className="font-display text-balance mt-3 text-[2.6rem] font-black leading-[1.22] tracking-tight text-white sm:text-6xl xl:text-[3.1rem]"
           >
             <span className="block pb-1">
               {LINE_1.map((word) => (
-                <motion.span key={word} variants={wordVariant} className="mr-[0.25em] inline-block">
-                  {word}
-                </motion.span>
+                <Fragment key={word}>
+                  <motion.span variants={wordVariant} className="inline-block">
+                    {word}
+                  </motion.span>{" "}
+                </Fragment>
               ))}
               <motion.span variants={wordVariant} className="inline-block text-accent-gradient">
-                Mirsub Javed.
+                Mirsub Khan.
               </motion.span>
             </span>
             <HeadingLine words={TITLE_WORDS} className="pt-1" />
@@ -130,7 +136,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.6 }}
-            className="text-balance mt-3 max-w-xl text-base text-muted sm:text-lg"
+            className="text-balance mt-3 max-w-xl text-base text-muted sm:text-lg xl:max-w-[30rem]"
           >
             Software Engineer specializing in AI systems, SaaS platforms, custom gaming software, developer tools, and high-performance web products.
           </motion.p>
@@ -161,7 +167,7 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.9 }}
             className="mt-8 flex flex-wrap items-center gap-2 text-xs text-muted"
           >
-            <span className="font-semibold text-white uppercase tracking-wider">Featured Real Work:</span>
+            <span className="w-full font-semibold uppercase tracking-wider text-white">Featured Real Work</span>
             <a
               href="https://instaleadflow.vercel.app/"
               target="_blank"
@@ -213,20 +219,6 @@ export function Hero() {
           </motion.div>
         </div>
       </div>
-
-      {!videoErrored && (
-        <button
-          onClick={toggleMute}
-          aria-label={muted ? "Unmute" : "Mute"}
-          className="absolute bottom-6 right-6 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white backdrop-blur-md transition-colors hover:bg-black/70"
-        >
-          {muted ? (
-            <VolumeX className="h-4 w-4" />
-          ) : (
-            <Volume2 className="h-4 w-4" />
-          )}
-        </button>
-      )}
     </section>
   );
 }

@@ -2,9 +2,9 @@
 export const SITE_URL = "https://mkportfolio-dun.vercel.app";
 
 export const SITE = {
-  name: "Mirsub Javed",
-  brand: "Mirsub Javed",
-  initials: "MJ",
+  name: "Mirsub Khan",
+  brand: "Mirsub Khan",
+  initials: "MK",
   role: "Aspiring Software Engineer • Web Developer • AI Content Creator",
   tagline:
     "Motivated technology enthusiast skilled in web development, AI content creation, modern AI-assisted vibe coding, and building innovative digital solutions.",
@@ -14,7 +14,7 @@ export const SITE = {
   location: "Nazimabad, Karachi, Pakistan",
   locationShort: "Karachi, Pakistan",
   email: "mirsubkhan12@gmail.com",
-  phoneDisplay: "03125303411",
+  phoneDisplay: "+92 312 5303411",
   phoneHref: "+923125303411",
   github: "https://github.com/Terminator-stack",
   education: [

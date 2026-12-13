@@ -1,52 +1,45 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Reveal } from "../Reveal";
+import { BrainCircuit, Layers, PenTool, Server } from "lucide-react";
+import { Reveal, Words } from "../Reveal";
 import { TiltCard } from "../TiltCard";
 
 const SKILLS = [
-  { value: 96, label: "Full Stack Development" },
-  { value: 92, label: "Backend & API Architecture" },
-  { value: 90, label: "AI Development & Automation" },
-  { value: 94, label: "Frontend Engineering & UI/UX" },
+  { icon: Layers, label: "Full Stack Development" },
+  { icon: Server, label: "Backend & API Architecture" },
+  { icon: BrainCircuit, label: "AI Development & Automation" },
+  { icon: PenTool, label: "Frontend Engineering & UI/UX" },
 ];
 
-const RADIUS = 45;
+const RADIUS = 41;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
-function Ring({ value }: { value: number }) {
+/** Instrument-style dial: a ring of ticks that turns slowly around a fine line that draws itself. */
+function Ring({ icon: Icon }: { icon: typeof Layers }) {
   return (
-    <div className="relative h-28 w-28">
-      <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
-        <circle
-          cx="50"
-          cy="50"
-          r={RADIUS}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="7"
-          className="text-white/10"
-        />
+    <div className="relative h-32 w-32">
+      <svg viewBox="0 0 100 100" aria-hidden className="h-full w-full -rotate-90">
+        <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" strokeWidth="2.5" strokeDasharray="0.5 2.516" className="dial-turn origin-center text-white/30" />
+        <circle cx="50" cy="50" r={RADIUS} fill="none" stroke="currentColor" strokeWidth="1" className="text-white/10" />
         <motion.circle
           cx="50"
           cy="50"
           r={RADIUS}
           fill="none"
           stroke="currentColor"
-          strokeWidth="7"
+          strokeWidth="1.6"
           strokeLinecap="round"
-          className="text-accent"
+          className="text-accent-light"
           strokeDasharray={CIRCUMFERENCE}
           initial={{ strokeDashoffset: CIRCUMFERENCE }}
-          whileInView={{
-            strokeDashoffset: CIRCUMFERENCE * (1 - value / 100),
-          }}
+          whileInView={{ strokeDashoffset: CIRCUMFERENCE * 0.28 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
         />
       </svg>
-      <div className="absolute inset-0 flex items-center justify-center text-xl font-extrabold text-white">
-        {value}%
+      <div className="absolute inset-[19%] flex items-center justify-center rounded-full border border-white/10 bg-gradient-to-b from-white/10 to-black/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_12px_24px_-10px_rgba(0,0,0,0.9)]">
+        <Icon className="h-7 w-7" />
       </div>
     </div>
   );
@@ -60,17 +53,17 @@ export function SkillRings() {
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
             My Expertise
           </p>
-          <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
+          <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl"><Words>
             What I bring to every project.
-          </h2>
+          </Words></h2>
         </Reveal>
 
         <div className="mt-16 grid grid-cols-2 gap-6 lg:grid-cols-4">
           {SKILLS.map((skill, i) => (
-            <Reveal key={skill.label} delay={0.08 * i}>
+            <Reveal key={skill.label} delay={0.1 * i} from="zoom" className="h-full">
               <TiltCard className="flex flex-col items-center gap-5 rounded-2xl border border-white/10 bg-surface-2 p-6 text-center sm:p-8">
-                <Ring value={skill.value} />
-                <p className="text-sm text-muted sm:text-base">
+                <Ring icon={skill.icon} />
+                <p className="text-sm font-semibold text-white sm:text-base">
                   {skill.label}
                 </p>
               </TiltCard>

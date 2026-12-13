@@ -1,7 +1,7 @@
 "use client";
 
 import { BrainCircuit, Cpu, Gamepad2, Wrench, Zap, Server, ArrowUpRight } from "lucide-react";
-import { Reveal } from "./Reveal";
+import { Reveal, Words } from "./Reveal";
 import { MagneticButton } from "./MagneticButton";
 import { TiltCard } from "./TiltCard";
 
@@ -64,16 +64,16 @@ export function Services() {
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
             Core Capabilities
           </p>
-          <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
+          <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl"><Words>
             Technical services backed by real products.
-          </h2>
+          </Words></h2>
         </Reveal>
 
         <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((service, i) => {
             const Icon = service.icon;
             return (
-              <Reveal key={service.title} delay={0.06 * i}>
+              <Reveal key={service.title} delay={0.09 * (i % 3)} from="flip" className="h-full">
                 <TiltCard className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-surface-2 p-8 transition-colors hover:border-accent/40">
                   <div
                     aria-hidden

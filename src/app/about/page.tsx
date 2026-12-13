@@ -8,9 +8,9 @@ import { ToolStack } from "@/components/ToolStack";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "About — Mirsub Javed",
+  title: "About",
   description:
-    "Mirsub Javed — Software Engineer & AI Developer based in Karachi, Pakistan, building scalable web apps, SaaS platforms, custom software, and AI-powered tools.",
+    "Mirsub Khan — Software Engineer & AI Developer based in Karachi, Pakistan, building scalable web apps, SaaS platforms, custom software, and AI-powered tools.",
 };
 
 export default function AboutPage() {

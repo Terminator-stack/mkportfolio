@@ -13,7 +13,7 @@ import {
   CheckCircle2,
   ArrowRight,
 } from "lucide-react";
-import { Reveal } from "../Reveal";
+import { Drift, Reveal, Stagger, Words } from "../Reveal";
 import { PhotoFrame } from "../PhotoFrame";
 
 const SERVICES = [
@@ -30,7 +30,7 @@ const SERVICES = [
       "Exact Product Matching AI",
       "Automated Campaign Queues",
     ],
-    image: "/images/service-ai.jpg",
+    image: "/projects/instaleadflow/cover.jpg",
   },
   {
     number: "02 /",
@@ -45,7 +45,7 @@ const SERVICES = [
       "Client-Side PDF Generation",
       "Responsive SaaS Dashboards",
     ],
-    image: "/images/service-fullstack.jpg",
+    image: "/projects/cv-craft/cover.jpg",
   },
   {
     number: "03 /",
@@ -60,7 +60,7 @@ const SERVICES = [
       "Desktop & Web Integration",
       "Gaming Software UX",
     ],
-    image: "/images/service-web.jpg",
+    image: "/projects/swordyslauncher/cover.jpg",
   },
   {
     number: "04 /",
@@ -75,7 +75,7 @@ const SERVICES = [
       "Minimalist Developer UX",
       "Fast Edge Delivery",
     ],
-    image: "/images/service-backend.jpg",
+    image: "/projects/fiile-x/cover.jpg",
   },
   {
     number: "05 /",
@@ -89,7 +89,7 @@ const SERVICES = [
       "Webhook & API Integrations",
       "Safety Scoped Automation",
     ],
-    image: "/images/service-ai.jpg",
+    image: "/projects/stockroom/cover.jpg",
   },
   {
     number: "06 /",
@@ -103,7 +103,7 @@ const SERVICES = [
       "Database Schema Design",
       "Vercel Production Deployments",
     ],
-    image: "/images/service-backend.jpg",
+    image: "/projects/droplink/cover.jpg",
   },
 ];
 
@@ -119,14 +119,13 @@ export function ServiceExplorer() {
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
             Detailed Capabilities
           </p>
-          <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
+          <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl"><Words>
             Six specialized disciplines. Verified execution.
-          </h2>
+          </Words></h2>
           <span className="mt-6 block h-1 w-14 rounded-full bg-accent" />
         </Reveal>
 
-        <Reveal delay={0.1}>
-          <div className="mt-12 flex flex-wrap gap-3">
+          <Stagger className="mt-12 flex flex-wrap gap-3">
             {SERVICES.map((s, i) => {
               const TabIcon = s.icon;
               const isActive = i === active;
@@ -140,28 +139,30 @@ export function ServiceExplorer() {
                       : "border-white/10 bg-surface-2 text-muted hover:border-white/20 hover:text-white"
                   }`}
                 >
-                  <span className="font-mono text-xs font-bold text-accent">{s.number}</span>
+                  <span className={`font-mono text-xs font-bold ${isActive ? "text-white" : "text-accent"}`}>{s.number}</span>
                   <TabIcon className="h-4 w-4" />
                   <span className="hidden sm:inline">{s.title}</span>
                   <span className="sm:hidden">{s.title.split(" ")[0]}</span>
                 </button>
               );
             })}
-          </div>
-        </Reveal>
+          </Stagger>
 
         <div className="relative mt-10 min-h-[460px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={service.title}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, rotateY: 24, x: 70 }}
+              animate={{ opacity: 1, rotateY: 0, x: 0 }}
+              exit={{ opacity: 0, rotateY: -18, x: -50, transition: { duration: 0.22 } }}
+              style={{ transformPerspective: 1300 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10">
-                <PhotoFrame src={service.image} alt={service.title} />
+                <Drift>
+                  <PhotoFrame src={service.image} alt={service.title} />
+                </Drift>
                 <div className="absolute bottom-4 left-4 flex items-center gap-3 rounded-xl border border-white/10 bg-black/70 px-4 py-2.5 backdrop-blur-md">
                   <span className="font-mono text-xs font-bold text-accent">{service.number}</span>
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/20 text-accent">
@@ -181,7 +182,7 @@ export function ServiceExplorer() {
                 <p className="mt-4 text-base leading-relaxed text-muted">
                   {service.description}
                 </p>
-                <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                <Stagger as="ul" className="mt-6 grid gap-3 sm:grid-cols-2">
                   {service.features.map((feature) => (
                     <li
                       key={feature}
@@ -191,7 +192,7 @@ export function ServiceExplorer() {
                       {feature}
                     </li>
                   ))}
-                </ul>
+                </Stagger>
                 <Link
                   href="/contact"
                   className="mt-8 inline-flex items-center gap-2 rounded-xl bg-accent-gradient px-7 py-3 text-sm font-semibold text-white"

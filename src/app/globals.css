@@ -238,3 +238,95 @@ html.lenis body {
   .marquee-row { animation: none; }
   .marquee-mask { overflow-x: auto; }
 }
+
+/* Sideways entrances must not widen the page. `clip` keeps sticky sections working. */
+main {
+  overflow-x: clip;
+}
+
+/* Children appear one after another once the container is in view (see Stagger). */
+.stagger > * {
+  --i: 0;
+  opacity: 0;
+}
+.stagger > :nth-child(2) { --i: 1; }
+.stagger > :nth-child(3) { --i: 2; }
+.stagger > :nth-child(4) { --i: 3; }
+.stagger > :nth-child(5) { --i: 4; }
+.stagger > :nth-child(6) { --i: 5; }
+.stagger > :nth-child(7) { --i: 6; }
+.stagger > :nth-child(8) { --i: 7; }
+.stagger > :nth-child(n + 9) { --i: 8; }
+.stagger[data-in] > * {
+  opacity: 1;
+  animation: stagger-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--i) * 75ms);
+}
+@keyframes stagger-in {
+  from { opacity: 0; transform: perspective(900px) translateY(34px) rotateX(-28deg) scale(0.96); }
+}
+
+/* Curtain that lifts off a newly opened page */
+.page-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+}
+.page-wipe span {
+  position: absolute;
+  inset: 0;
+  transform: translateY(-101%);
+  animation: wipe-up 0.75s cubic-bezier(0.76, 0, 0.24, 1) backwards;
+}
+.page-wipe span:first-child {
+  background: linear-gradient(to top, var(--accent-light), var(--accent-light) 3px, var(--accent-dark) 4px, var(--surface) 11rem);
+  animation-delay: 0.07s;
+}
+.page-wipe span:last-child {
+  background: var(--background);
+}
+@keyframes wipe-up {
+  from { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger > * { opacity: 1; }
+  .stagger[data-in] > * { animation: none; }
+  .page-wipe { display: none; }
+}
+
+/* Card finish: light falls on the top edge and fades down the face */
+.bg-surface-2:is(.rounded-2xl, .rounded-3xl) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 42%, rgba(0, 0, 0, 0.22));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 28px 60px -34px rgba(0, 0, 0, 0.95);
+}
+
+/* Dot travelling along the direct line */
+.line-pulse {
+  animation: line-pulse 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+@keyframes line-pulse {
+  from { left: 0; }
+  to { left: calc(100% - 7px); }
+}
+.dial-turn {
+  animation: dial-turn 60s linear infinite;
+}
+@keyframes dial-turn {
+  to { transform: rotate(360deg); }
+}
+
+.footer-mark {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.015) 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transform: translateY(9%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .line-pulse,
+  .dial-turn { animation: none; }
+}

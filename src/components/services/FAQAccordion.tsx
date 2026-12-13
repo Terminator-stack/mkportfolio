@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
-import { Reveal } from "../Reveal";
+import { Reveal, Stagger, Words } from "../Reveal";
 
 const FAQS = [
   {
@@ -48,13 +48,12 @@ export function FAQAccordion() {
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
             FAQ
           </p>
-          <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
+          <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl"><Words>
             Common questions.
-          </h2>
+          </Words></h2>
         </Reveal>
 
-        <Reveal delay={0.1}>
-          <div className="mt-12 divide-y divide-white/10 border-t border-white/10">
+          <Stagger className="mt-12 divide-y divide-white/10 border-t border-white/10">
             {FAQS.map((faq, i) => {
               const isOpen = open === i;
               return (
@@ -96,8 +95,7 @@ export function FAQAccordion() {
                 </div>
               );
             })}
-          </div>
-        </Reveal>
+          </Stagger>
       </div>
     </section>
   );

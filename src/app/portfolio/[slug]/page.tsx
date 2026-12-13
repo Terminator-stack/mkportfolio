@@ -15,11 +15,12 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { Reveal } from "@/components/Reveal";
+import { GrowLine, Reveal, Stagger, Words } from "@/components/Reveal";
 import { TiltCard } from "@/components/TiltCard";
 import { Counter } from "@/components/Counter";
 import { MagneticButton } from "@/components/MagneticButton";
 import { BrowserFrame, PhoneFrame } from "@/components/DeviceFrames";
+import { DeviceShowcase } from "@/components/three/DeviceShowcase";
 import { PROJECTS, getProjectBySlug } from "@/data/projects";
 
 export function generateStaticParams() {
@@ -117,7 +118,7 @@ export default async function CaseStudyPage({
                 <div>
                   <p className={eyebrow}>Case Study · {String(index + 1).padStart(2, "0")}</p>
                   <h1 className="font-display mt-4 text-balance text-5xl font-extrabold leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-7xl">
-                    {project.title}
+                    <Words>{project.title}</Words>
                   </h1>
                   <p className="mt-5 max-w-2xl text-lg text-white/70 sm:text-xl">{project.subtitle}</p>
                   <div className="mt-8 flex flex-wrap gap-3">
@@ -172,29 +173,23 @@ export default async function CaseStudyPage({
                     aria-hidden
                     className="absolute -inset-8 rounded-[2.5rem] bg-[radial-gradient(60%_60%_at_50%_40%,color-mix(in_srgb,var(--accent-glow)_22%,transparent),transparent)] blur-2xl"
                   />
-                  <BrowserFrame
-                    src={project.cover}
-                    fullPage={project.fullPage}
-                    alt={`${project.title} — ${project.subtitle}`}
-                    url={project.displayUrl}
-                    priority
-                    sizes="(min-width: 1152px) 1100px, 100vw"
-                    className="relative"
+                  <DeviceShowcase
+                    screen={project.fullPage ?? project.cover}
+                    tall={Boolean(project.fullPage)}
+                    mobile={project.mobile}
+                    label={`${project.title} shown on a laptop${project.mobile ? " and phone" : ""}`}
+                    fallback={
+                      <BrowserFrame
+                        src={project.cover}
+                        alt={`${project.title} — ${project.subtitle}`}
+                        url={project.displayUrl}
+                        priority
+                        sizes="(min-width: 1152px) 1100px, 100vw"
+                        className="relative"
+                      />
+                    }
                   />
-                  {project.mobile && (
-                    <PhoneFrame
-                      src={project.mobile}
-                      alt={`${project.title} on mobile`}
-                      sizes="220px"
-                      className="absolute -bottom-10 -right-2 hidden w-[19%] sm:block md:-right-10"
-                    />
-                  )}
                 </div>
-                {project.fullPage && (
-                  <p className="mt-6 hidden text-center text-xs text-muted md:block">
-                    Hover the preview to scroll through the full page.
-                  </p>
-                )}
               </Reveal>
             </div>
           )}
@@ -206,7 +201,7 @@ export default async function CaseStudyPage({
             {project.results.map((result, i) => {
               const parsed = parseResultValue(result.value);
               return (
-                <Reveal key={result.label} delay={0.06 * i}>
+                <Reveal key={result.label} delay={0.1 * i} from="zoom">
                   <div className="px-2 py-10 text-center sm:px-6 sm:py-12">
                     <div className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
                       {parsed ? (
@@ -235,7 +230,7 @@ export default async function CaseStudyPage({
               { icon: Target, label: "The Challenge", text: project.problem },
               { icon: Lightbulb, label: "The Solution", text: project.solution },
             ].map(({ icon: Icon, label, text }, i) => (
-              <Reveal key={label} delay={0.08 * i}>
+              <Reveal key={label} delay={0.08 * i} from={i ? "right" : "left"} className="h-full">
                 <TiltCard
                   tiltStrength={4}
                   className="relative h-full overflow-hidden rounded-3xl border border-white/10 bg-surface-2 p-8 sm:p-10"
@@ -262,15 +257,16 @@ export default async function CaseStudyPage({
           <div className="mx-auto grid max-w-7xl gap-12 px-6 md:px-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20 lg:px-16">
             <Reveal className="lg:sticky lg:top-32 lg:self-start">
               <p className={eyebrow}>The Process</p>
-              <h2 className={sectionTitle}>How it came together.</h2>
+              <h2 className={sectionTitle}><Words>How it came together.</Words></h2>
               <p className="mt-5 max-w-md text-base text-muted">
                 The key steps from first idea to a working product.
               </p>
             </Reveal>
             <ol className="relative border-l border-white/10 pl-8 sm:pl-10">
+              <GrowLine className="-left-px inset-y-0 w-px" />
               {project.process.map((step, i) => (
                 <li key={step} className="relative pb-10 last:pb-0">
-                  <Reveal delay={0.05 * i}>
+                  <Reveal from="right">
                     <span className="absolute -left-[calc(2rem+15px)] flex h-[30px] w-[30px] items-center justify-center rounded-full border border-accent/40 bg-background text-[11px] font-bold text-accent-light sm:-left-[calc(2.5rem+15px)]">
                       {String(i + 1).padStart(2, "0")}
                     </span>
@@ -287,10 +283,9 @@ export default async function CaseStudyPage({
           <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
             <Reveal className="max-w-2xl">
               <p className={eyebrow}>Under the hood</p>
-              <h2 className={sectionTitle}>Built with the right tools.</h2>
+              <h2 className={sectionTitle}><Words>Built with the right tools.</Words></h2>
             </Reveal>
-            <Reveal delay={0.1}>
-              <div className="mt-10 flex flex-wrap gap-3">
+              <Stagger className="mt-10 flex flex-wrap gap-3">
                 {project.technology.map((tech) => (
                   <span
                     key={tech}
@@ -300,15 +295,14 @@ export default async function CaseStudyPage({
                     {tech}
                   </span>
                 ))}
-              </div>
-            </Reveal>
+              </Stagger>
 
             {project.architecture && project.architecture.length > 0 && (
               <div className="mt-12 grid gap-4 md:grid-cols-3">
                 {project.architecture.map((item, idx) => {
                   const [head, ...rest] = item.split(":");
                   return (
-                    <Reveal key={item} delay={0.06 * idx}>
+                    <Reveal key={item} delay={0.1 * idx} from="flip" className="h-full">
                       <div className="h-full rounded-2xl border border-white/10 bg-gradient-to-b from-surface-2 to-surface p-6">
                         <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
                           Layer {String(idx + 1).padStart(2, "0")}
@@ -334,17 +328,17 @@ export default async function CaseStudyPage({
             <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
               <Reveal className="max-w-2xl">
                 <p className={eyebrow}>Gallery</p>
-                <h2 className={sectionTitle}>A closer look.</h2>
+                <h2 className={sectionTitle}><Words>A closer look.</Words></h2>
               </Reveal>
-              <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className={`mt-12 grid gap-6 ${gallery.length > 1 ? "sm:grid-cols-2" : ""} ${gallery.length > 2 ? "lg:grid-cols-3" : ""}`}>
                 {gallery.map((image, i) => (
-                  <Reveal key={image.alt} delay={0.06 * i}>
+                  <Reveal key={image.alt} delay={0.1 * (i % 3)} from="flip">
                     <div
-                      className={`group relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br ${project.tint} to-black`}
+                      className={`group relative flex ${gallery.length > 1 ? "aspect-[4/3]" : "aspect-[4/5] sm:aspect-[2/1]"} items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br ${project.tint} to-black`}
                     >
                       <div aria-hidden className="absolute inset-0 noise-grid opacity-30" />
                       {image.src?.includes("mobile") ? (
-                        <PhoneFrame src={image.src} alt={image.alt} className="relative w-[34%] transition-transform duration-500 group-hover:-translate-y-1" />
+                        <PhoneFrame src={image.src} alt={image.alt} className={`relative ${gallery.length > 1 ? "w-[34%]" : "w-[52%] sm:w-[19%]"} transition-transform duration-500 group-hover:-translate-y-1`} />
                       ) : (
                         <Image
                           src={image.src!}
@@ -365,7 +359,7 @@ export default async function CaseStudyPage({
         {/* ---------------------------- Next project ------------------------ */}
         <section className="relative border-t border-white/5 py-20 md:py-28">
           <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
-            <Reveal>
+            <Reveal from="zoom">
               <Link
                 href={`/portfolio/${next.slug}`}
                 className="group relative block overflow-hidden rounded-3xl border border-white/10 bg-surface-2"

@@ -1,7 +1,7 @@
 "use client";
 
 import { ShieldCheck, Cpu, Code2, Rocket, Zap, HeartHandshake } from "lucide-react";
-import { Reveal } from "./Reveal";
+import { Reveal, Words } from "./Reveal";
 import { TiltCard } from "./TiltCard";
 
 const PRINCIPLES = [
@@ -51,16 +51,16 @@ export function Testimonials() {
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
             Engineering Standard
           </p>
-          <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
+          <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl"><Words>
             Core principles built into every product.
-          </h2>
+          </Words></h2>
         </Reveal>
 
         <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {PRINCIPLES.map((p, i) => {
             const Icon = p.icon;
             return (
-              <Reveal key={p.title} delay={0.06 * i}>
+              <Reveal key={p.title} delay={0.09 * (i % 3)} from="zoom" className="h-full">
                 <TiltCard className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-surface-2 p-7">
                   <div>
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-black/60 text-accent border border-white/10">

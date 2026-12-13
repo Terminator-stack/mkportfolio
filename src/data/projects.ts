@@ -113,15 +113,11 @@ export const PROJECTS: CaseStudy[] = [
       "Interface: High-speed Product Discovery Dashboard",
     ],
     results: [
-      { label: "Marketplace Data Sources", value: "4+" },
-      { label: "Product Matching Precision", value: "98%" },
-      { label: "Research Time Reduction", value: "-90%" },
+      { label: "Marketplaces searched", value: "4" },
+      { label: "AI models through", value: "OpenRouter" },
+      { label: "Availability", value: "Private" },
     ],
-    gallery: [
-      { alt: "ProductHunt AI Multi-Marketplace Search & Match Dashboard" },
-      { alt: "Cross-Platform Price Comparison & Opportunity Score View" },
-      { alt: "AI Product Intelligence Analytics & Market Insights" },
-    ],
+    gallery: [],
   },
   {
     slug: "swordyslauncher",

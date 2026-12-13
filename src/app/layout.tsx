@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Geist } from "next/font/google";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { CustomCursor } from "@/components/CustomCursor";
+import { PageMotion } from "@/components/PageMotion";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
@@ -123,7 +124,9 @@ export default function RootLayout({
         <div aria-hidden className="film-grain" />
         <ScrollProgress />
         <CustomCursor />
-        <SmoothScroll>{children}</SmoothScroll>
+        <PageMotion>
+          <SmoothScroll>{children}</SmoothScroll>
+        </PageMotion>
       </body>
     </html>
   );

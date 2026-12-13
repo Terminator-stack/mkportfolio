@@ -1,4 +1,4 @@
-import { Reveal } from "./Reveal";
+import { Reveal, Stagger, Words } from "./Reveal";
 import { Counter } from "./Counter";
 import { PROJECTS } from "@/data/projects";
 
@@ -18,19 +18,18 @@ export function StatsValue() {
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
             Product Excellence
           </p>
-          <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
+          <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl"><Words>
             Software built for{" "}
             <span className="text-accent-gradient">
               speed, scalability &amp; impact
             </span>
-          </h2>
+          </Words></h2>
           <p className="mt-6 text-base text-muted sm:text-lg">
             I blend software engineering, AI system architecture, and product thinking to craft tools that look sharp and perform under load — one point of contact, end-to-end delivery.
           </p>
         </Reveal>
 
-        <Reveal delay={0.15}>
-          <div className="mt-16 grid grid-cols-2 gap-6 md:grid-cols-4">
+          <Stagger className="mt-16 grid grid-cols-2 gap-6 md:grid-cols-4">
             {STATS.map((stat) => (
               <div
                 key={stat.label}
@@ -44,8 +43,7 @@ export function StatsValue() {
                 </div>
               </div>
             ))}
-          </div>
-        </Reveal>
+          </Stagger>
       </div>
     </section>
   );

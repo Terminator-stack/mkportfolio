@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -8,13 +8,15 @@ import emailjs from "@emailjs/browser";
 import {
   Mail,
   MapPin,
+  Phone,
   Send,
   Loader2,
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-import { Reveal } from "../Reveal";
+import { KarachiTime } from "../KarachiTime";
+import { Reveal, Stagger } from "../Reveal";
 import { SITE } from "@/lib/site";
 
 const contactSchema = z.object({
@@ -28,23 +30,36 @@ type ContactFormValues = z.infer<typeof contactSchema>;
 
 const CONTACT_INFO = [
   { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
-  { icon: MapPin, label: "Phone", value: SITE.phoneDisplay, href: `tel:${SITE.phoneHref}` },
+  { icon: Phone, label: "Phone", value: SITE.phoneDisplay, href: `tel:${SITE.phoneHref}` },
   { icon: FaGithub, label: "GitHub", value: "Terminator-stack", href: SITE.github },
   { icon: MapPin, label: "Location", value: SITE.location, href: undefined },
 ];
 
 export function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "mail-app" | "error">(
     "idle"
   );
   const {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
   });
+
+  // An address typed in the footer form is waiting here.
+  useEffect(() => {
+    function fill() {
+      const email = sessionStorage.getItem("contact-email");
+      if (email) setValue("email", email);
+      sessionStorage.removeItem("contact-email");
+    }
+    fill();
+    window.addEventListener("contact-email", fill);
+    return () => window.removeEventListener("contact-email", fill);
+  }, [setValue]);
 
   async function onSubmit(data: ContactFormValues) {
     setStatus("loading");
@@ -73,6 +88,8 @@ export function ContactForm() {
           data.subject
         )}&body=${encodeURIComponent(body)}`;
         window.location.assign(mailto);
+        setStatus("mail-app");
+        return;
       }
       setStatus("success");
       reset();
@@ -85,12 +102,12 @@ export function ContactForm() {
     <section id="contact-form" className="relative scroll-mt-24 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <Reveal>
-            <div className="h-full rounded-3xl border border-white/10 bg-surface-2 p-8 sm:p-10">
+          <Reveal from="left">
+            <div className="flex h-full flex-col rounded-3xl border border-white/10 bg-surface-2 p-8 sm:p-10">
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
                 Contact Info
               </p>
-              <div className="mt-8 flex flex-col gap-8">
+              <Stagger className="mt-8 flex flex-col gap-8">
                 {CONTACT_INFO.map((item) => {
                   const Icon = item.icon;
                   const content = (
@@ -124,11 +141,22 @@ export function ContactForm() {
                     </div>
                   );
                 })}
+              </Stagger>
+              <div className="mt-auto pt-10">
+                <div className="border-t border-white/10 pt-6">
+                  <p className="text-xs uppercase tracking-wider text-muted">My time in Karachi</p>
+                  <p className="font-display mt-1 text-5xl font-extrabold tracking-tight text-white">
+                    <KarachiTime />
+                  </p>
+                  <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-accent-light">
+                    <span aria-hidden className="h-2 w-2 animate-pulse rounded-full bg-accent-light" /> Available for new projects
+                  </p>
+                </div>
               </div>
             </div>
           </Reveal>
 
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} from="right">
             <form
               onSubmit={handleSubmit(onSubmit)}
               noValidate
@@ -138,7 +166,7 @@ export function ContactForm() {
                 Send A Message
               </p>
 
-              <div className="mt-8 grid gap-6 sm:grid-cols-2">
+              <Stagger className="mt-8 grid gap-6 sm:grid-cols-2">
                 <label className="flex flex-col gap-2">
                   <span className="text-sm text-muted">Name</span>
                   <input
@@ -169,7 +197,7 @@ export function ContactForm() {
                     </span>
                   )}
                 </label>
-              </div>
+              </Stagger>
 
               <label className="mt-6 flex flex-col gap-2">
                 <span className="text-sm text-muted">Subject</span>
@@ -206,7 +234,7 @@ export function ContactForm() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-70"
+                className="group mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {status === "loading" ? (
                   <>
@@ -214,7 +242,7 @@ export function ContactForm() {
                   </>
                 ) : (
                   <>
-                    Send Message <Send className="h-4 w-4" />
+                    Send Message <Send className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1 group-hover:rotate-12" />
                   </>
                 )}
               </button>
@@ -223,6 +251,12 @@ export function ContactForm() {
                 <p className="mt-4 flex items-center gap-2 text-sm text-white">
                   <CheckCircle2 className="h-4 w-4 text-accent" />
                   Thanks — your message is on its way. I&apos;ll reply soon.
+                </p>
+              )}
+              {status === "mail-app" && (
+                <p className="mt-4 flex items-center gap-2 text-sm text-white">
+                  <Mail className="h-4 w-4 shrink-0 text-accent" />
+                  Your mail app should now be open with this message. Press send there to finish, or write to {SITE.email}.
                 </p>
               )}
               {status === "error" && (

@@ -4,8 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, ArrowRight, ExternalLink } from "lucide-react";
-import { Reveal } from "../Reveal";
+import { Reveal, Stagger } from "../Reveal";
 import { MagneticButton } from "../MagneticButton";
+import { ProjectPoster } from "../ProjectPoster";
 import { TiltCard } from "../TiltCard";
 import Image from "next/image";
 import { FILTERS, PROJECTS } from "@/data/projects";
@@ -24,8 +25,7 @@ export function ProjectGrid() {
   return (
     <section id="work" className="relative scroll-mt-24 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
-        <Reveal>
-          <div className="flex flex-wrap gap-3">
+          <Stagger className="flex flex-wrap gap-3">
             {ACTIVE_FILTERS.map((f) => {
               const isActive = f === filter;
               return (
@@ -42,19 +42,20 @@ export function ProjectGrid() {
                 </button>
               );
             })}
-          </div>
-        </Reveal>
+          </Stagger>
 
         <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
-            {filtered.map((project) => (
+            {filtered.map((project, i) => (
               <motion.div
                 key={project.slug}
                 layout
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, scale: 0.92, rotateX: -32, y: 50 }}
+                whileInView={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                style={{ transformPerspective: 1100 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.75, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1], layout: { duration: 0.45 } }}
               >
                 <TiltCard className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-surface-2">
                   <div>
@@ -73,9 +74,7 @@ export function ProjectGrid() {
                           />
                         </div>
                       ) : (
-                        <div className="relative z-10 flex h-full items-center justify-center p-6 text-center">
-                          <h4 className="text-lg font-bold text-white">{project.title}</h4>
-                        </div>
+                        <ProjectPoster title={project.title} />
                       )}
                       <span className="absolute left-3 top-3 z-10 rounded-full border border-white/15 bg-black/60 px-3 py-1 text-[11px] font-semibold tracking-wider text-white backdrop-blur-md">
                         {project.category}
