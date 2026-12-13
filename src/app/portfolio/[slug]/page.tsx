@@ -127,7 +127,7 @@ export default async function CaseStudyPage({
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-xl bg-accent-gradient px-6 py-3 text-sm font-semibold text-white"
+                        className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-6 py-3 text-sm font-semibold text-white"
                       >
                         Visit Live Product <ArrowUpRight className="h-4 w-4" />
                       </a>
@@ -400,7 +400,7 @@ export default async function CaseStudyPage({
               </Link>
               <MagneticButton
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white"
               >
                 Start A Similar Project <ArrowRight className="h-4 w-4" />
               </MagneticButton>

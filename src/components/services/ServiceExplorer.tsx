@@ -195,7 +195,7 @@ export function ServiceExplorer() {
                 </Stagger>
                 <Link
                   href="/contact"
-                  className="mt-8 inline-flex items-center gap-2 rounded-xl bg-accent-gradient px-7 py-3 text-sm font-semibold text-white"
+                  className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent-gradient px-7 py-3 text-sm font-semibold text-white"
                 >
                   Request Consultation <ArrowRight className="h-4 w-4" />
                 </Link>

@@ -8,6 +8,7 @@ import { FaGithub } from "react-icons/fa";
 import { KarachiTime } from "./KarachiTime";
 import { Reveal } from "./Reveal";
 import { SITE } from "@/lib/site";
+import { Monogram } from "@/components/Monogram";
 
 const QUICK_LINKS = [
   { label: "Home", href: "/" },
@@ -47,19 +48,13 @@ export function Footer() {
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-4">
               <Link href="/" className="flex items-center gap-3">
-                <span className="relative flex h-11 w-11 overflow-hidden rounded-full border-2 border-accent/60 shadow-[0_0_15px_rgba(128,194,0,0.3)]">
-                  <img
-                    src="/images/mirsub-portrait.jpg"
-                    alt="Mirsub Khan"
-                    className="h-full w-full object-cover object-top"
-                  />
-                </span>
+                <Monogram className="h-11 w-11 text-xl" />
                 <span className="flex flex-col leading-none">
-                  <span className="font-display text-lg font-extrabold tracking-tight text-white uppercase">
-                    MIRSUB KHAN
+                  <span className="font-display text-lg font-semibold tracking-tight text-white">
+                    Mirsub Khan
                   </span>
-                  <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-muted">
-                    Software Engineer
+                  <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.24em] text-white/45">
+                    Full-stack developer
                   </span>
                 </span>
               </Link>

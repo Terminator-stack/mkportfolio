@@ -7,7 +7,6 @@ import { Services } from "@/components/Services";
 import { WhyChooseMe } from "@/components/WhyChooseMe";
 import { Roadmap } from "@/components/three/Roadmap";
 import { Projects } from "@/components/Projects";
-import { Testimonials } from "@/components/Testimonials";
 import { QualityBanner } from "@/components/QualityBanner";
 import { Footer } from "@/components/Footer";
 
@@ -24,7 +23,6 @@ export default function Home() {
         <WhyChooseMe />
         <Roadmap />
         <Projects />
-        <Testimonials />
         <QualityBanner />
       </main>
       <Footer />

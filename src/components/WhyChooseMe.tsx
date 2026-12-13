@@ -7,6 +7,7 @@ import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { PROJECTS } from "@/data/projects";
 import { Reveal, Words } from "./Reveal";
 import { TiltCard } from "./TiltCard";
+import { Monogram } from "@/components/Monogram";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const ALSO = ["Scalable Architecture", "AI Integration", "SEO Optimized", "Clean Code", "Modern Technologies", "Long-Term Support", "Business-Oriented Solutions"];
@@ -192,9 +193,7 @@ function DirectLine() {
       <span aria-hidden className="relative h-px flex-1 bg-white/20">
         <span className="line-pulse absolute -top-[3px] h-[7px] w-[7px] rounded-full bg-accent-light" />
       </span>
-      <span className={`${face} border-accent/60`}>
-        <Image src="/images/mirsub-portrait.jpg" alt="Mirsub Khan" fill sizes="80px" className="object-cover object-top" />
-      </span>
+      <Monogram className="h-20 w-20 text-3xl" />
     </div>
   );
 }

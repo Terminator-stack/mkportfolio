@@ -100,7 +100,7 @@ function RoadmapJourney() {
         </a>
       </div>
 
-      <div ref={ref} style={{ height: `${SPAN * 95 + 100}vh` }} className="relative">
+      <div ref={ref} style={{ height: `${SPAN * 48 + 70}vh` }} className="relative">
         <div className="sticky top-0 h-svh overflow-clip">
           <SceneMount className="h-full">
             {(state) => (

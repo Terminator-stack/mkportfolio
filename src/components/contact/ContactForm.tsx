@@ -234,7 +234,7 @@ export function ContactForm() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="group mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-70"
+                className="group mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {status === "loading" ? (
                   <>

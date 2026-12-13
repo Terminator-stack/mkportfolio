@@ -30,16 +30,10 @@ export function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden border-b border-white/5">
-      <div aria-hidden className="absolute inset-0 noise-grid opacity-60 [mask-image:radial-gradient(70%_60%_at_60%_40%,black,transparent)]" />
-      <motion.div
-        aria-hidden
-        animate={{ x: [0, -30, 20, 0], y: [0, 20, -15, 0] }}
-        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -top-32 right-[-10%] h-[520px] w-[520px] rounded-full bg-accent/20 blur-[140px]"
-      />
+      <div aria-hidden className="absolute inset-0 noise-grid opacity-40 [mask-image:radial-gradient(60%_55%_at_30%_35%,black,transparent)]" />
       <div
         aria-hidden
-        className="pointer-events-none absolute -bottom-40 left-[-10%] h-[420px] w-[420px] rounded-full bg-accent-dark/30 blur-[140px]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[60%] bg-[radial-gradient(50%_60%_at_25%_0%,color-mix(in_srgb,var(--accent)_9%,transparent),transparent)]"
       />
 
       <div className={`relative z-10 mx-auto grid max-w-7xl items-center gap-14 px-6 ${scene ? "pb-6 xl:pointer-events-none xl:pb-24" : "pb-20 lg:grid-cols-[1.05fr_1fr] lg:pb-24"} pt-32 md:px-10 md:pt-36 lg:min-h-[88vh] lg:gap-10 lg:px-16`}>
@@ -48,16 +42,16 @@ export function PageHero({
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease }}
-            className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-light"
+            className="inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.3em] text-white/50"
           >
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-light" />
+            <span aria-hidden className="h-px w-8 bg-accent" />
             {eyebrow}
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.8, delay: 0.08, ease }}
-            className={`font-display text-balance mt-6 text-[2.6rem] font-extrabold leading-[1.04] tracking-tight text-white sm:text-6xl ${scene ? "xl:text-[3.7rem]" : "lg:text-[4.2rem]"}`}
+            className={`font-display text-balance mt-7 text-[2.5rem] leading-[1.03] text-white sm:text-6xl ${scene ? "xl:text-[3.9rem]" : "lg:text-[4.3rem]"}`}
           >
             {title}
           </motion.h1>
@@ -65,7 +59,7 @@ export function PageHero({
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.18, ease }}
-            className={`mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg ${scene ? "xl:max-w-[29rem]" : ""}`}
+            className={`text-pretty mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg ${scene ? "xl:max-w-[29rem]" : ""}`}
           >
             {description}
           </motion.p>
@@ -74,7 +68,7 @@ export function PageHero({
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.26, ease }}
-              className="mt-8 flex flex-wrap gap-3"
+              className="mt-9 flex flex-wrap gap-3"
             >
               {children}
             </motion.div>
@@ -84,13 +78,13 @@ export function PageHero({
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.34, ease }}
-              className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6"
+              className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6"
             >
               {stats.map((s) => (
                 <div key={s.label}>
                   <dt className="sr-only">{s.label}</dt>
-                  <dd className="font-display text-2xl font-extrabold text-white sm:text-3xl">{s.value}</dd>
-                  <dd className="mt-1 text-[11px] uppercase tracking-[0.14em] text-muted">{s.label}</dd>
+                  <dd className="font-display text-3xl font-medium tracking-tight text-white sm:text-4xl">{s.value}</dd>
+                  <dd className="mt-2 text-[10px] uppercase tracking-[0.24em] text-white/45">{s.label}</dd>
                 </div>
               ))}
             </motion.dl>

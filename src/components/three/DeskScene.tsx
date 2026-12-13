@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, type RefObject } from "react";
+import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
@@ -102,13 +102,65 @@ function PortfolioSet({ covers, index, still }: { covers: string[]; index: numbe
   );
 }
 
-const PORTRAIT = "/_next/image?url=%2Fimages%2Fmirsub-portrait.jpg&w=1080&q=75";
+/** Tells three.js the canvas behind a texture has been redrawn. */
+function refresh(t: THREE.Texture) {
+  t.needsUpdate = true;
+}
+
+/** A framed "MK" plaque, drawn on a canvas in the site's serif. */
+function usePlaque() {
+  const texture = useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = 1000;
+    c.height = 1240;
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    return t;
+  }, []);
+  useEffect(() => {
+    const c = texture.image as HTMLCanvasElement;
+    const ctx = c.getContext("2d")!;
+    const css = getComputedStyle(document.documentElement);
+    const serif = css.getPropertyValue("--font-serif").trim() || "Georgia, serif";
+    const accent = css.getPropertyValue("--accent-light").trim() || "#9CE61A";
+    let live = true;
+    function draw() {
+      if (!live) return;
+      const { width: w, height: h } = c;
+      const bg = ctx.createRadialGradient(w * 0.5, h * 0.25, 40, w * 0.5, h * 0.45, h * 0.8);
+      bg.addColorStop(0, "#1e1e1c");
+      bg.addColorStop(1, "#0a0a09");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "rgba(255,255,255,0.12)";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(60, 60, w - 120, h - 120);
+      ctx.textAlign = "center";
+      ctx.fillStyle = accent;
+      ctx.font = `italic 400 420px ${serif}`;
+      ctx.fillText("MK", w / 2, h * 0.56);
+      ctx.fillStyle = "rgba(255,255,255,0.55)";
+      ctx.font = `500 38px ui-sans-serif, system-ui, sans-serif`;
+      ctx.letterSpacing = "12px";
+      ctx.fillText("KARACHI · EST. 2024", w / 2, h * 0.78);
+      refresh(texture);
+    }
+    draw();
+    document.fonts.ready.then(draw);
+    return () => {
+      live = false;
+    };
+  }, [texture]);
+  useEffect(() => () => texture.dispose(), [texture]);
+  return texture;
+}
 
 function AboutSet({ still }: { still: boolean }) {
-  const portrait = useTexture(PORTRAIT, crisp);
+  const plaque = usePlaque();
   return (
     <>
-      <PhotoStand map={portrait} position={[-0.1, 0, -0.2]} rotation-y={0.16} />
+      <PhotoStand map={plaque} position={[-0.1, 0, -0.2]} rotation-y={0.16} />
       <Headphones position={[2.45, 0, -0.35]} rotation-y={-0.5} />
       <Settle still={still} delay={0.35}>
         <Notebook position={[1.75, 0, 1.75]} rotation-y={-1.25} />

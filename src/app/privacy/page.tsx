@@ -22,7 +22,7 @@ export default function PrivacyPage() {
       <main className="flex-1 bg-background">
         <PageHero
           eyebrow="Privacy"
-          title={<>Privacy, in <span className="text-accent-gradient">plain words</span>.</>}
+          title={<>Privacy, in <span className="text-accent-gradient">plain words.</span></>}
           description="What this site does, and does not do, with your information."
           scene={<DeskView scene={{ set: "privacy" }} label="A brass padlock closing on a desk, next to a sealed letter" />}
         />

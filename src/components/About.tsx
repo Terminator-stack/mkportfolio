@@ -35,7 +35,7 @@ export function About() {
           <div className="mt-10">
             <MagneticButton
               href="/about"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white"
             >
               More About Me <ArrowUpRight className="h-4 w-4" />
             </MagneticButton>

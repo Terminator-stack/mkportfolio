@@ -21,8 +21,8 @@ export function TalkBanner({ children, second }: { children: ReactNode; second?:
           {children}
           <div className="mt-9 flex flex-wrap gap-3">
             <span onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
-              <MagneticButton href="/contact" className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white">
-                Let&apos;s Talk <ArrowRight className="h-4 w-4" />
+              <MagneticButton href="/contact" className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white">
+                Let&apos;s talk <ArrowRight className="h-4 w-4" />
               </MagneticButton>
             </span>
             {second && (

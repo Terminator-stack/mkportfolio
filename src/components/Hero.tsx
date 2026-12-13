@@ -7,14 +7,8 @@ import { MagneticButton } from "./MagneticButton";
 import { DeskView } from "./three/DeskView";
 import { useWebGL } from "./three/hooks";
 
-const LINE_1 = ["Hi,", "I'm"];
-const TITLE_WORDS = [
-  "Full-Stack",
-  "Developer",
-  "&",
-  "Software",
-  "Engineer.",
-];
+const LINE_1 = ["Web", "products,"];
+const LINE_2 = ["designed", "and", "built"];
 
 const headingContainer: Variants = {
   hidden: {},
@@ -107,57 +101,53 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
-            Available For Freelance &amp; Full-Time Work
+            Available for freelance &amp; full-time work
           </motion.div>
 
           <motion.h1
             variants={headingContainer}
             initial="hidden"
             animate="visible"
-            style={{ perspective: 800, WebkitTextStroke: "0.6px currentColor" }}
-            className="font-display text-balance mt-3 text-[2.6rem] font-black leading-[1.22] tracking-tight text-white sm:text-6xl xl:text-[3.1rem]"
+            style={{ perspective: 800 }}
+            className="font-display mt-6 text-[2.3rem] leading-[1.04] min-[400px]:text-[2.6rem] text-white sm:text-[4rem] xl:text-[4.1rem]"
           >
-            <span className="block pb-1">
-              {LINE_1.map((word) => (
-                <Fragment key={word}>
-                  <motion.span variants={wordVariant} className="inline-block">
-                    {word}
-                  </motion.span>{" "}
-                </Fragment>
-              ))}
+            <span className="sr-only">Mirsub Khan, full-stack developer: </span>
+            <HeadingLine words={LINE_1} />
+            <HeadingLine words={LINE_2} />
+            <span className="block">
               <motion.span variants={wordVariant} className="inline-block text-accent-gradient">
-                Mirsub Khan.
+                end to end.
               </motion.span>
             </span>
-            <HeadingLine words={TITLE_WORDS} className="pt-1" />
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.6 }}
-            className="text-balance mt-3 max-w-xl text-base text-muted sm:text-lg xl:max-w-[30rem]"
+            className="text-pretty mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg xl:max-w-[30rem]"
           >
-            Software Engineer specializing in AI systems, SaaS platforms, custom gaming software, developer tools, and high-performance web products.
+            I&apos;m <span className="text-white">Mirsub Khan</span>, a full-stack developer in Karachi. I build SaaS apps, admin portals and
+            privacy-first browser tools with Next.js and TypeScript, from the database to the last hover state.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.75 }}
-            className="mt-6 flex flex-col items-center gap-4 sm:flex-row sm:items-start"
+            className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:items-start"
           >
             <MagneticButton
               href="/portfolio"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-gradient px-7 py-3.5 text-sm font-semibold text-white"
             >
-              View My Work <ArrowRight className="h-4 w-4" />
+              View my work <ArrowRight className="h-4 w-4" />
             </MagneticButton>
             <MagneticButton
               href="/contact"
-              className="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-8 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10"
+              className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-7 py-3.5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white/30 hover:bg-white/[0.07]"
             >
-              Let&apos;s Talk
+              Let&apos;s talk
             </MagneticButton>
           </motion.div>
 
@@ -165,14 +155,14 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.9 }}
-            className="mt-8 flex flex-wrap items-center gap-2 text-xs text-muted"
+            className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-5 text-[13px] text-muted"
           >
-            <span className="w-full font-semibold uppercase tracking-wider text-white">Featured Real Work</span>
+            <span className="w-full text-[11px] font-medium uppercase tracking-[0.28em] text-white/45">Live products</span>
             <a
               href="https://instaleadflow.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-white hover:border-accent hover:text-accent transition-colors"
+              className="text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline"
             >
               INSTALeadFlow ↗
             </a>
@@ -180,7 +170,7 @@ export function Hero() {
               href="https://swordyslauncher.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-white hover:border-accent hover:text-accent transition-colors"
+              className="text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline"
             >
               Swordy&apos;s Launcher ↗
             </a>
@@ -188,7 +178,7 @@ export function Hero() {
               href="https://cv-craft-rho.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-white hover:border-accent hover:text-accent transition-colors"
+              className="text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline"
             >
               CV Craft ↗
             </a>
@@ -196,27 +186,12 @@ export function Hero() {
               href="https://fiile-x.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-white hover:border-accent hover:text-accent transition-colors"
+              className="text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline"
             >
               Fiile-X ↗
             </a>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 1 }}
-            className="mt-5 flex flex-col items-start gap-2"
-          >
-            <span className="text-xs uppercase tracking-[0.3em] text-muted">
-              Scroll Down
-            </span>
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-              className="h-4 w-px bg-gradient-to-b from-accent to-transparent"
-            />
-          </motion.div>
         </div>
       </div>
     </section>

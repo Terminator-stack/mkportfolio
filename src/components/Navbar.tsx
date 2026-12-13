@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
+import { Monogram } from "@/components/Monogram";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -38,19 +39,13 @@ export function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16 h-20 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3 shrink-0">
-          <span className="relative flex h-10 w-10 overflow-hidden rounded-full border-2 border-accent/60 shadow-[0_0_15px_rgba(128,194,0,0.3)]">
-            <img
-              src="/images/mirsub-portrait.jpg"
-              alt="Mirsub Khan"
-              className="h-full w-full object-cover object-top"
-            />
-          </span>
+          <Monogram className="h-10 w-10 text-[1.15rem]" />
           <span className="flex flex-col leading-none">
-            <span className="font-extrabold tracking-tight text-white text-base font-display uppercase">
-              MIRSUB KHAN
+            <span className="font-display text-[15px] font-semibold tracking-tight text-white">
+              Mirsub Khan
             </span>
-            <span className="text-[10px] font-medium tracking-[0.2em] text-muted uppercase">
-              Software Engineer
+            <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.24em] text-white/45">
+              Full-stack developer
             </span>
           </span>
         </Link>
@@ -83,9 +78,9 @@ export function Navbar() {
           <div className="hidden lg:block">
             <MagneticButton
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-xl bg-accent-gradient px-6 py-2.5 text-sm font-semibold text-white"
+              className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-6 py-2.5 text-sm font-semibold text-white"
             >
-              Let&apos;s Talk <ArrowRight className="h-4 w-4" />
+              Let&apos;s talk <ArrowRight className="h-4 w-4" />
             </MagneticButton>
           </div>
 
@@ -127,9 +122,9 @@ export function Navbar() {
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}
-                className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-accent-gradient px-6 py-3 text-sm font-semibold text-white"
+                className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-accent-gradient px-6 py-3 text-sm font-semibold text-white"
               >
-                Let&apos;s Talk <ArrowRight className="h-4 w-4" />
+                Let&apos;s talk <ArrowRight className="h-4 w-4" />
               </Link>
             </nav>
           </motion.div>

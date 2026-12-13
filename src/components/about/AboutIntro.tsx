@@ -54,7 +54,7 @@ export function AboutIntro() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <MagneticButton
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white"
             >
               Contact Me <ArrowRight className="h-4 w-4" />
             </MagneticButton>
