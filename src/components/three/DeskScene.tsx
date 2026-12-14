@@ -184,7 +184,7 @@ function ContactSet({ still }: { still: boolean }) {
     <>
       <Laptop screen={chat} still={still} rotation-y={0.16} position={[-0.3, 0, -0.1]} />
       <Settle still={still} delay={0.35}>
-        <Clock still={still} position={[2.35, 0, -0.35]} rotation-y={-0.22} />
+        <Clock still={still} position={[2.45, 0, -0.55]} rotation-y={-0.22} scale={0.72} />
       </Settle>
       <Settle still={still} delay={0.6}>
         <Envelope position={[2.2, 0, 1.45]} rotation-y={0.28} />

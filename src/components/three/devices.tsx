@@ -61,11 +61,11 @@ export function crisp(t: THREE.Texture | THREE.Texture[]) {
 /** A lit display under glass: the picture glows and the room still reflects in it. */
 function Display({ map, roughness = 0.22 }: { map: THREE.Texture; roughness?: number }) {
   return (
-    <meshStandardMaterial key={map.uuid} color="#020202" emissive="#ffffff" emissiveMap={map} emissiveIntensity={0.96} envMapIntensity={0.14} roughness={roughness} />
+    <meshPhysicalMaterial key={map.uuid} color="#020202" emissive="#ffffff" emissiveMap={map} emissiveIntensity={0.9} envMapIntensity={0.35} roughness={roughness} clearcoat={1} clearcoatRoughness={0.04} />
   );
 }
 
-const Aluminium = () => <meshStandardMaterial color="#b4b6b8" metalness={0.92} roughness={0.36} />;
+const Aluminium = () => <meshPhysicalMaterial color="#aeb0b3" metalness={1} roughness={0.3} clearcoat={0.15} clearcoatRoughness={0.4} />;
 const W = 3.4;
 const D = 2.36;
 const LID_H = 2.2;

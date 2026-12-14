@@ -179,15 +179,15 @@ export function Mug(props: ThreeElements["group"]) {
     <group {...props}>
       <mesh castShadow receiveShadow>
         <latheGeometry args={[profile, 64]} />
-        <meshStandardMaterial color="#d8d2c4" roughness={0.42} side={THREE.DoubleSide} />
+        <meshPhysicalMaterial color="#d8d2c4" roughness={0.38} clearcoat={0.9} clearcoatRoughness={0.12} side={THREE.DoubleSide} />
       </mesh>
       <mesh position-y={0.8} rotation-x={-Math.PI / 2}>
         <circleGeometry args={[0.4, 48]} />
-        <meshStandardMaterial color="#1c0d06" roughness={0.08} />
+        <meshPhysicalMaterial color="#1c0d06" roughness={0.05} clearcoat={1} />
       </mesh>
       <mesh position={[0.42, 0.5, 0]} rotation-z={-Math.PI / 2} castShadow>
         <torusGeometry args={[0.24, 0.048, 14, 32, Math.PI]} />
-        <meshStandardMaterial color="#d8d2c4" roughness={0.42} />
+        <meshPhysicalMaterial color="#d8d2c4" roughness={0.38} clearcoat={0.9} clearcoatRoughness={0.12} />
       </mesh>
     </group>
   );
