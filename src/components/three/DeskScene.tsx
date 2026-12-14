@@ -8,9 +8,12 @@ import { Stage } from "./Stage";
 import type { SceneState } from "./SceneMount";
 import { Easel, Laptop, Phone, Tablet, crisp } from "./devices";
 import { Desk, Mug, Notebook, Pencil, WindowLight } from "./desk";
-import { Clock, Envelope, Headphones, Lamp, Motes, Padlock, PhotoStand, Plant, Settle, Steam, drawLost, easeOut, useChatScreen } from "./objects";
+import { Envelope, Headphones, Lamp, Motes, Padlock, PhotoStand, Settle, Steam, drawLost, easeOut, useChatScreen } from "./objects";
 import { useDrawing } from "./papers";
 import { frameShot, minWidth } from "./framing";
+import { Scanned, preloadScans } from "./scanned";
+
+preloadScans(["potted_plant_04", "alarm_clock_01", "round_spectacles"]);
 import { pointer } from "./hooks";
 
 type Shot = Omit<Parameters<typeof frameShot>[2], "eye"> & { eye: [number, number, number] };
@@ -79,6 +82,9 @@ function ServicesSet({ still }: { still: boolean }) {
       <Settle still={still} delay={0.7}>
         <Pencil position={[-1.3, 0, 1.6]} rotation-y={0.35} />
       </Settle>
+      <Settle still={still} delay={0.85}>
+        <Scanned name="round_spectacles" position={[-0.4, 0, 2.05]} rotation-y={-0.3} />
+      </Settle>
       <Headphones position={[2.2, 0, -2]} rotation-y={-0.35} />
       <Motes still={still} />
     </>
@@ -93,10 +99,7 @@ function PortfolioSet({ covers, index, still }: { covers: string[]; index: numbe
       <Settle still={still} delay={0.35}>
         <Notebook color="#3a2a22" position={[2.75, 0, 0.6]} rotation-y={-0.2} />
       </Settle>
-      <Settle still={still} delay={0.65}>
-        <Pencil position={[2.75, 0.2, 0.6]} rotation-y={1.2} color="#8c3b2a" />
-      </Settle>
-      <Plant still={still} position={[2.75, 0, -1.6]} rotation-y={1} />
+      <Scanned name="potted_plant_04" position={[2.75, 0, -1.6]} rotation-y={1} />
       <Motes still={still} />
     </>
   );
@@ -166,13 +169,13 @@ function AboutSet({ still }: { still: boolean }) {
         <Notebook position={[1.75, 0, 1.75]} rotation-y={-1.25} />
       </Settle>
       <Settle still={still} delay={0.6}>
-        <Pencil position={[1.75, 0.2, 1.75]} rotation-y={0.35} color="#b98b2e" />
+        <Scanned name="round_spectacles" position={[0.6, 0, 1.9]} rotation-y={0.5} />
       </Settle>
       <Settle still={still} delay={0.5}>
         <Mug position={[-1.05, 0, 1.6]} rotation-y={2.6} />
       </Settle>
       <Steam still={still} position={[-1.05, 0, 1.6]} />
-      <Plant still={still} position={[3.9, 0, -1.3]} rotation-y={2} />
+      <Scanned name="potted_plant_04" position={[3.9, 0, -1.3]} rotation-y={2} />
       <Motes still={still} />
     </>
   );
@@ -184,7 +187,7 @@ function ContactSet({ still }: { still: boolean }) {
     <>
       <Laptop screen={chat} still={still} rotation-y={0.16} position={[-0.3, 0, -0.1]} />
       <Settle still={still} delay={0.35}>
-        <Clock still={still} position={[2.45, 0, -0.55]} rotation-y={-0.22} scale={0.72} />
+        <Scanned name="alarm_clock_01" size={0.75} position={[2.45, 0, -0.55]} rotation-y={-0.5} />
       </Settle>
       <Settle still={still} delay={0.6}>
         <Envelope position={[2.2, 0, 1.45]} rotation-y={0.28} />
@@ -205,7 +208,7 @@ function PrivacySet({ still }: { still: boolean }) {
       <Settle still={still} delay={0.7}>
         <Pencil position={[-0.2, 0, 1.25]} rotation-y={0.25} />
       </Settle>
-      <Plant still={still} position={[2.35, 0, -2.4]} />
+      <Scanned name="potted_plant_04" position={[2.35, 0, -2.4]} />
       <Motes still={still} />
     </>
   );

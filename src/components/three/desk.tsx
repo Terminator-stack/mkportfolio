@@ -2,35 +2,53 @@
 
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { useFrame, type ThreeElements } from "@react-three/fiber";
-import { RoundedBox } from "@react-three/drei";
+import { RoundedBox, useTexture } from "@react-three/drei";
 import * as THREE from "three";
-
-const WOOD = `
-varying vec3 vWorld; uniform vec3 uDark; uniform vec3 uMid; uniform vec3 uFocus; uniform vec2 uFade;
-float h2(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
-float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
-  return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
-float woodTone(vec2 p){
-  float warp = vn(vec2(p.x*.16+3.,p.y*.7))*2.4 + vn(vec2(p.x*.5,p.y*2.1))*.55;
-  float line = p.y*1.5+warp*1.5;
-  float rings = abs(fract(line)-.5)*2.;
-  rings = mix(rings,.5,smoothstep(.25,.9,fwidth(line)));
-  float f1 = p.y*42.; float f2 = p.y*120.;
-  float fibre = mix(vn(vec2(p.x*1.6,f1)),.5,smoothstep(.4,1.4,fwidth(f1)));
-  float pore = mix(smoothstep(.66,.9,vn(vec2(p.x*4.,f2))),.12,smoothstep(.4,1.4,fwidth(f2)));
-  return clamp(rings*.5+fibre*.46+vn(p*.35)*.22-pore*.34,0.,1.);
-}`;
 
 export type Focus = RefObject<THREE.Vector3>;
 
-/** Oiled walnut desktop. The grain is computed per pixel, and the far desk falls into the dark. */
+const WOOD_SIZE = 9; // one repeat of the scanned veneer, in scene units (about 90 cm)
+
+/** Tiles the veneer maps across the 40 × 30 desktop. */
+function tileWood(map: THREE.Texture, normal: THREE.Texture, rough: THREE.Texture) {
+  for (const t of [map, normal, rough]) {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(40 / WOOD_SIZE, 30 / WOOD_SIZE);
+    t.anisotropy = 8;
+  }
+  map.colorSpace = THREE.SRGBColorSpace;
+  return [map, normal, rough] as const;
+}
+
+/** Keeps the grain fixed to the world while the desk plane follows the camera sideways. */
+function slideWood(maps: readonly THREE.Texture[], x: number) {
+  for (const t of maps) t.offset.x = (x / 40) * t.repeat.x;
+}
+
+/** Scanned black-walnut veneer (Poly Haven, CC0): real colour, grain relief and sheen. The far desk falls into the dark. */
 export function Desk({ focus, fade = [5, 10] }: { focus?: Focus; fade?: [number, number] }) {
   const [near, far] = fade;
+  const [map, normalMap, roughnessMap] = useTexture([
+    "/textures/walnut_diffuse_2k.jpg",
+    "/textures/walnut_nor_gl_1k.jpg",
+    "/textures/walnut_rough_1k.jpg",
+  ]);
+  const maps = useMemo(() => tileWood(map, normalMap, roughnessMap), [map, normalMap, roughnessMap]);
   const material = useMemo(() => {
-    const m = new THREE.MeshStandardMaterial({ roughness: 0.5, transparent: true });
+    const m = new THREE.MeshPhysicalMaterial({
+      map: maps[0],
+      // The scan is lit flat; this tints it to the deep brown of oiled walnut.
+      color: new THREE.Color("#7a5b45"),
+      normalMap: maps[1],
+      normalScale: new THREE.Vector2(0.6, 0.6),
+      roughnessMap: maps[2],
+      roughness: 0.9,
+      // Oiled finish: a thin, soft lacquer layer over the grain.
+      clearcoat: 0.35,
+      clearcoatRoughness: 0.38,
+      transparent: true,
+    });
     const uniforms = {
-      uDark: { value: new THREE.Color("#21170f") },
-      uMid: { value: new THREE.Color("#6b4c36") },
       uFocus: { value: new THREE.Vector3() },
       uFade: { value: new THREE.Vector2(near, far) },
     };
@@ -41,13 +59,11 @@ export function Desk({ focus, fade = [5, 10] }: { focus?: Focus; fade?: [number,
         .replace("#include <common>", "#include <common>\nvarying vec3 vWorld;")
         .replace("#include <begin_vertex>", "#include <begin_vertex>\nvWorld=(modelMatrix*vec4(position,1.)).xyz;");
       s.fragmentShader = s.fragmentShader
-        .replace("#include <common>", `#include <common>\n${WOOD}`)
-        .replace("#include <color_fragment>", "float tone=woodTone(vWorld.xz); diffuseColor.rgb=mix(uDark,uMid,tone);")
-        .replace("#include <roughnessmap_fragment>", "float roughnessFactor=roughness+.16*(1.-tone);")
+        .replace("#include <common>", "#include <common>\nvarying vec3 vWorld; uniform vec3 uFocus; uniform vec2 uFade;")
         .replace("#include <opaque_fragment>", "#include <opaque_fragment>\ngl_FragColor.a*=1.-smoothstep(uFade.x,uFade.y,length((vWorld.xz-uFocus.xz)*vec2(.8,1.)));");
     };
     return m;
-  }, [near, far]);
+  }, [maps, near, far]);
   const ref = useRef<THREE.Mesh>(null);
   useEffect(() => () => material.dispose(), [material]);
   useFrame(() => {
@@ -55,6 +71,8 @@ export function Desk({ focus, fade = [5, 10] }: { focus?: Focus; fade?: [number,
     const { uFocus } = (ref.current.material as THREE.Material).userData.uniforms;
     uFocus.value.copy(focus.current);
     ref.current.position.x = focus.current.x;
+    // The plank follows the camera, so slide the grain back to keep it fixed to the world.
+    slideWood(maps, focus.current.x);
   });
   return (
     <mesh ref={ref} rotation-x={-Math.PI / 2} material={material} receiveShadow>

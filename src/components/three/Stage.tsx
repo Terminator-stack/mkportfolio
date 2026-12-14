@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { Canvas, type CanvasProps } from "@react-three/fiber";
-import { Environment, Lightformer, PerformanceMonitor } from "@react-three/drei";
+import { Environment, PerformanceMonitor } from "@react-three/drei";
 import { Bloom, EffectComposer, N8AO, Noise, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { BlendFunction, ToneMappingMode } from "postprocessing";
 import * as THREE from "three";
@@ -66,12 +66,8 @@ export function Stage({
       <PerformanceMonitor onDecline={() => (effects ? setEffects(false) : setDpr(1))} />
       <Suspense fallback={null}>
         {/* A dim room: one tall window on the left, a soft ceiling bounce, a weak fill behind the viewer. */}
-        {room && <Environment resolution={256} frames={1}>
-          <Lightformer form="rect" color="#fff1dd" intensity={5} position={[-6, 3, -2]} scale={[3, 5, 1]} target={[0, 0, 0]} />
-          <Lightformer form="rect" color="#dbe4ec" intensity={2.2} position={[0, 6, 0]} scale={[9, 9, 1]} target={[0, 0, 0]} />
-          <Lightformer form="rect" color="#fff0dd" intensity={1.5} position={[3, 2, 8]} scale={[8, 4, 1]} target={[0, 0, 0]} />
-          <Lightformer form="rect" color="#dfe8f2" intensity={2.6} position={[7, 2, -1]} scale={[1, 5, 1]} target={[0, 0, 0]} />
-        </Environment>}
+        {/* A real photo studio, captured as an HDRI (Poly Haven, CC0): true reflections on metal, glass and lacquer. */}
+        {room && <Environment files="/hdri/studio_1k.hdr" environmentIntensity={0.45} environmentRotation={[0, 1.2, 0]} />}
         {children}
         {room && effects && <Camera />}
         <Ready onReady={onReady} />
