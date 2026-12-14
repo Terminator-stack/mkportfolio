@@ -93,7 +93,7 @@ export function WorkRing() {
       <div aria-hidden className="section-glow absolute inset-0" />
       <div className="relative mx-auto flex max-w-7xl items-end justify-between gap-6 px-6 md:px-10 lg:px-16">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">Selected Work</p>
+          <p className="eyebrow">Selected Work</p>
           <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl"><Words>
             {PROJECTS.length} products, designed &amp; shipped.
           </Words></h2>

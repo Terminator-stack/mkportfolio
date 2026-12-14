@@ -45,7 +45,7 @@ export function FAQAccordion() {
     <section className="relative border-b border-white/5 py-24 md:py-32">
       <div className="mx-auto max-w-4xl px-6 md:px-10 lg:px-16">
         <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+          <p className="eyebrow">
             FAQ
           </p>
           <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl"><Words>

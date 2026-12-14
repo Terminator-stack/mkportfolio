@@ -52,7 +52,7 @@ function parseResultValue(value: string) {
   return { prefix: sign, number: parseFloat(number), suffix };
 }
 
-const eyebrow = "text-xs font-semibold uppercase tracking-[0.25em] text-accent";
+const eyebrow = "eyebrow";
 const sectionTitle =
   "font-display mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl";
 

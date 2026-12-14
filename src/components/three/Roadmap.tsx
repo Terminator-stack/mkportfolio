@@ -47,7 +47,7 @@ function StepBody({ step }: { step: RoadmapStep }) {
 function Heading() {
   return (
     <Reveal className="max-w-2xl">
-      <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">How I Work</p>
+      <p className="eyebrow">How I Work</p>
       <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl"><Words>My process, from brief to launch.</Words></h2>
     </Reveal>
   );

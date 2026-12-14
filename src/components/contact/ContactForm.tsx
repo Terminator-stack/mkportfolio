@@ -104,7 +104,7 @@ export function ContactForm() {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <Reveal from="left">
             <div className="flex h-full flex-col rounded-3xl border border-white/10 bg-surface-2 p-8 sm:p-10">
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+              <p className="eyebrow">
                 Contact Info
               </p>
               <Stagger className="mt-8 flex flex-col gap-8">
@@ -162,7 +162,7 @@ export function ContactForm() {
               noValidate
               className="h-full rounded-3xl border border-white/10 bg-surface-2 p-8 sm:p-10"
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+              <p className="eyebrow">
                 Send A Message
               </p>
 

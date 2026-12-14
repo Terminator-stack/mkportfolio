@@ -254,11 +254,11 @@ main {
 .stagger > :nth-child(n + 9) { --i: 8; }
 .stagger[data-in] > * {
   opacity: 1;
-  animation: stagger-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  animation-delay: calc(var(--i) * 75ms);
+  animation: stagger-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--i) * 60ms);
 }
 @keyframes stagger-in {
-  from { opacity: 0; transform: perspective(900px) translateY(34px) rotateX(-28deg) scale(0.96); }
+  from { opacity: 0; transform: translateY(18px); }
 }
 
 /* Curtain that lifts off a newly opened page */
@@ -358,4 +358,38 @@ body {
 .tracking-\[0\.25em\].uppercase {
   font-weight: 500;
   letter-spacing: 0.28em;
+}
+
+/* ---------- Accessibility & reading comfort ---------- */
+body {
+  line-height: 1.65;
+}
+:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+a,
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/* Small label above a section heading: a short accent rule, then quiet caps. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: rgb(255 255 255 / 0.5);
+}
+.eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: var(--accent);
 }

@@ -12,7 +12,7 @@ export function TiltCard({
   children,
   className = "",
   spotlightColor = "color-mix(in srgb, var(--accent-glow) 16%, transparent)",
-  tiltStrength = 8,
+  tiltStrength = 2,
 }: {
   children: ReactNode;
   className?: string;
@@ -53,14 +53,14 @@ export function TiltCard({
       style={{ perspective: 900 }}
     >
       <motion.div
-        whileHover={{ y: -6 }}
+        whileHover={{ y: -3 }}
         transition={{ type: "spring", stiffness: 250, damping: 20 }}
         style={{
           rotateX: springRotateX,
           rotateY: springRotateY,
           transformStyle: "preserve-3d",
         }}
-        className={`card-hover-glow relative h-full shadow-[0_20px_45px_-25px_rgba(0,0,0,0.85)] ring-1 ring-inset ring-white/[0.04] transition-shadow duration-500 ${className}`}
+        className={`card-hover-glow relative h-full shadow-[0_20px_45px_-25px_rgba(0,0,0,0.85)] ring-1 ring-inset ring-white/[0.04] transition-shadow duration-300 ${className}`}
       >
         {children}
         <motion.div

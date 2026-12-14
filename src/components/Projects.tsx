@@ -16,7 +16,7 @@ export function Projects() {
       <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <Reveal className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+            <p className="eyebrow">
               Flagship Products
             </p>
             <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl"><Words>

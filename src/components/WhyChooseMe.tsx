@@ -204,8 +204,7 @@ export function WhyChooseMe() {
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
       <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+          <p className="eyebrow">
             Why Choose Me
           </p>
           <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
