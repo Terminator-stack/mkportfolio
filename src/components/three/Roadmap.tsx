@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { CheckCircle2 } from "lucide-react";
 import { useRef, useState } from "react";
-import { useMotionValueEvent, useScroll, useTransform, motion } from "framer-motion";
+import { AnimatePresence, useMotionValueEvent, useScroll, useTransform, motion, type Variants } from "framer-motion";
 import { ROADMAP, type RoadmapStep } from "@/data/roadmap";
 import { Reveal, Words } from "../Reveal";
 import { SceneMount } from "./SceneMount";
@@ -24,22 +24,33 @@ function toStop(progress: number) {
   return i + f * f * (3 - 2 * f);
 }
 
+const EASE = [0.16, 1, 0.3, 1] as const;
+const card: Variants = {
+  hidden: { opacity: 0, y: 34, rotateX: 12, filter: "blur(10px)" },
+  show: { opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)", transition: { duration: 0.75, ease: EASE, staggerChildren: 0.06, delayChildren: 0.08 } },
+  gone: { opacity: 0, y: -22, filter: "blur(8px)", transition: { duration: 0.3, ease: "easeIn" } },
+};
+const line: Variants = {
+  hidden: { opacity: 0, y: 14 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE } },
+};
+
 function StepBody({ step }: { step: RoadmapStep }) {
   return (
     <>
-      <p className="mt-2 text-[14px] leading-relaxed text-muted sm:mt-3 sm:text-base">{step.detail}</p>
+      <motion.p variants={line} className="mt-2 text-[14px] leading-relaxed text-muted sm:mt-3 sm:text-base">{step.detail}</motion.p>
       <ul className="mt-3 space-y-1.5 sm:mt-5 sm:space-y-2.5">
         {step.work.map((w) => (
-          <li key={w} className="flex items-center gap-2.5 text-[14px] text-white sm:text-sm">
+          <motion.li variants={line} key={w} className="flex items-center gap-2.5 text-[14px] text-white sm:text-sm">
             <CheckCircle2 aria-hidden className="h-4 w-4 shrink-0 text-accent" />
             {w}
-          </li>
+          </motion.li>
         ))}
       </ul>
-      <p className="mt-3 border-t border-white/10 pt-3 text-[14px] leading-relaxed text-white sm:mt-5 sm:pt-4 sm:text-sm">
+      <motion.p variants={line} className="mt-3 border-t border-white/10 pt-3 text-[14px] leading-relaxed text-white sm:mt-5 sm:pt-4 sm:text-sm">
         <span className="text-muted">You get: </span>
         <span className="font-semibold">{step.outcome}</span>
-      </p>
+      </motion.p>
     </>
   );
 }
@@ -102,7 +113,7 @@ function RoadmapJourney() {
 
       <div ref={ref} style={{ height: `${SPAN * 48 + 70}vh` }} className="relative">
         <div className="sticky top-0 h-svh overflow-clip">
-          <SceneMount className="h-full">
+          <SceneMount className="h-full" ahead={4200}>
             {(state) => (
               <RoadmapScene
                 {...state}
@@ -118,27 +129,32 @@ function RoadmapJourney() {
 
           <div className="pointer-events-none absolute inset-0 mx-auto flex max-w-7xl px-6 pb-5 pt-20 md:px-10 lg:items-center lg:px-16 lg:pb-0">
             <div className="relative h-full w-full lg:max-w-[24rem] xl:max-w-[30rem]">
-              {ROADMAP.map((step, i) => (
-                <article
-                  key={step.title}
-                  className={`absolute inset-x-0 bottom-0 pr-9 transition-[opacity,visibility] duration-300 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:rounded-2xl lg:border lg:border-white/10 lg:bg-surface-2 lg:p-7 xl:p-8 ${
-                    i === active
-                      ? "visible opacity-100"
-                      : "invisible opacity-0"
-                  }`}
-                >
-                  <p className="flex items-baseline justify-between text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-                    Step {i + 1} of {ROADMAP.length}
-                    <span aria-hidden className="font-display text-5xl font-extrabold tracking-normal text-white/10 max-lg:hidden">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                  </p>
-                  <h3 className="mt-1 text-[1.6rem] font-extrabold leading-tight tracking-tight text-white sm:mt-2 sm:text-4xl lg:text-3xl xl:text-4xl">
-                    {step.title}
-                  </h3>
-                  <StepBody step={step} />
-                </article>
-              ))}
+              <AnimatePresence initial={false}>
+                {ROADMAP.map((step, i) =>
+                  i === active ? (
+                    <motion.article
+                      key={step.title}
+                      variants={card}
+                      initial="hidden"
+                      animate="show"
+                      exit="gone"
+                      style={{ transformPerspective: 900 }}
+                      className="absolute inset-x-0 bottom-0 pr-9 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:rounded-2xl lg:border lg:border-white/10 lg:bg-surface-2/80 lg:p-7 lg:shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] lg:backdrop-blur-md xl:p-8"
+                    >
+                      <motion.p variants={line} className="flex items-baseline justify-between text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                        Step {i + 1} of {ROADMAP.length}
+                        <span aria-hidden className="font-display text-5xl font-extrabold tracking-normal text-white/10 max-lg:hidden">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                      </motion.p>
+                      <motion.h3 variants={line} className="mt-1 text-[1.6rem] font-extrabold leading-tight tracking-tight text-white sm:mt-2 sm:text-4xl lg:text-3xl xl:text-4xl">
+                        {step.title}
+                      </motion.h3>
+                      <StepBody step={step} />
+                    </motion.article>
+                  ) : null,
+                )}
+              </AnimatePresence>
             </div>
           </div>
 

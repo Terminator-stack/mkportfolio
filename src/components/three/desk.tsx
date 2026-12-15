@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { useFrame, type ThreeElements } from "@react-three/fiber";
-import { RoundedBox, useTexture } from "@react-three/drei";
+import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
 export type Focus = RefObject<THREE.Vector3>;
@@ -85,15 +85,29 @@ const SUN = new THREE.Vector3(-6, 7, -3.6);
 const TEXEL = 14 / 2048;
 
 /** Late daylight through a window behind the desk; the frame casts soft bars over the wood. */
-export function WindowLight({ focus, panes = 5, from = 0 }: { focus?: Focus; panes?: number; from?: number }) {
+/** Sun colour through a day: soft morning, clean midday, golden evening. */
+const DAY = [new THREE.Color("#ffd6ad"), new THREE.Color("#fff3e2"), new THREE.Color("#ffb070")];
+const tint = new THREE.Color();
+
+export function WindowLight({ focus, panes = 5, from = 0, day }: { focus?: Focus; panes?: number; from?: number; day?: RefObject<number> }) {
   const light = useRef<THREE.DirectionalLight>(null);
+  const sky = useRef<THREE.AmbientLight>(null);
   const target = useMemo(() => new THREE.Object3D(), []);
   useFrame(() => {
     const l = light.current;
     if (!l) return;
     // Snapped to the shadow grid so edges do not crawl while the camera travels.
     const x = focus ? Math.round(focus.current.x / TEXEL) * TEXEL : 0;
-    l.position.set(SUN.x + x, SUN.y, SUN.z);
+    if (day) {
+      // The sun crosses the window as the project moves from brief to launch: the shadows swing and warm.
+      const d = THREE.MathUtils.clamp(day.current, 0, 1);
+      const k = d * 2;
+      tint.copy(DAY[Math.min(1, Math.floor(k))]).lerp(DAY[Math.min(2, Math.floor(k) + 1)], k % 1);
+      l.color.copy(tint);
+      l.intensity = 3.3 + Math.sin(d * Math.PI) * 0.7;
+      l.position.set(SUN.x + x - 3 + d * 6, SUN.y - Math.abs(d - 0.5) * 2.4, SUN.z);
+      sky.current?.color.setRGB(0.78 + d * 0.08, 0.83 - d * 0.04, 0.9 - d * 0.14);
+    } else l.position.set(SUN.x + x, SUN.y, SUN.z);
     target.position.set(x, 0, 0);
     target.updateMatrixWorld();
   });
@@ -112,7 +126,7 @@ export function WindowLight({ focus, panes = 5, from = 0 }: { focus?: Focus; pan
       >
         <orthographicCamera attach="shadow-camera" args={[-7, 7, 7, -7, 0.1, 24]} />
       </directionalLight>
-      <ambientLight color="#cdd6e0" intensity={0.5} />
+      <ambientLight ref={sky} color="#cdd6e0" intensity={0.5} />
       {/* Window frame: seen only by the light. */}
       {Array.from({ length: panes }, (_, i) => (
         <mesh key={i} position={[from + (i - 2) * 3.1 - 3, 4.5, -1.9]} castShadow>
@@ -149,86 +163,6 @@ export function Paper({ map, w = 2.3, h = 3.26, lift = 0.1, ...props }: { map?: 
     <group {...props}>
       <mesh geometry={geometry} rotation-x={-Math.PI / 2} position-y={0.012} castShadow receiveShadow>
         <meshStandardMaterial map={map} color="#f3efe6" roughness={0.92} side={THREE.DoubleSide} />
-      </mesh>
-    </group>
-  );
-}
-
-export function Pencil({ color = "#2f5d3a", ...props }: { color?: string } & ThreeElements["group"]) {
-  return (
-    <group {...props}>
-      <group rotation-z={Math.PI / 2} position-y={0.045}>
-        <mesh castShadow>
-          <cylinderGeometry args={[0.042, 0.042, 1.5, 6]} />
-          <meshStandardMaterial color={color} roughness={0.35} />
-        </mesh>
-        <mesh position-y={0.84} castShadow>
-          <cylinderGeometry args={[0.012, 0.04, 0.18, 12]} />
-          <meshStandardMaterial color="#d9b48a" roughness={0.8} />
-        </mesh>
-        <mesh position-y={0.95}>
-          <coneGeometry args={[0.012, 0.045, 10]} />
-          <meshStandardMaterial color="#26262a" roughness={0.5} />
-        </mesh>
-        <mesh position-y={-0.79}>
-          <cylinderGeometry args={[0.043, 0.043, 0.09, 16]} />
-          <meshStandardMaterial color="#b9a77b" metalness={0.9} roughness={0.3} />
-        </mesh>
-        <mesh position-y={-0.875}>
-          <cylinderGeometry args={[0.038, 0.04, 0.09, 16]} />
-          <meshStandardMaterial color="#b56a62" roughness={0.9} />
-        </mesh>
-      </group>
-    </group>
-  );
-}
-
-/** Stoneware mug with coffee. */
-export function Mug(props: ThreeElements["group"]) {
-  const profile = useMemo(
-    () =>
-      [
-        [0, 0], [0.33, 0], [0.38, 0.03], [0.41, 0.12], [0.425, 0.5], [0.43, 0.94], [0.418, 0.965],
-        [0.4, 0.95], [0.395, 0.5], [0.375, 0.12], [0.33, 0.08], [0, 0.08],
-      ].map(([x, y]) => new THREE.Vector2(x, y)),
-    [],
-  );
-  return (
-    <group {...props}>
-      <mesh castShadow receiveShadow>
-        <latheGeometry args={[profile, 64]} />
-        <meshPhysicalMaterial color="#d8d2c4" roughness={0.38} clearcoat={0.9} clearcoatRoughness={0.12} side={THREE.DoubleSide} />
-      </mesh>
-      <mesh position-y={0.8} rotation-x={-Math.PI / 2}>
-        <circleGeometry args={[0.4, 48]} />
-        <meshPhysicalMaterial color="#1c0d06" roughness={0.05} clearcoat={1} />
-      </mesh>
-      <mesh position={[0.42, 0.5, 0]} rotation-z={-Math.PI / 2} castShadow>
-        <torusGeometry args={[0.24, 0.048, 14, 32, Math.PI]} />
-        <meshPhysicalMaterial color="#d8d2c4" roughness={0.38} clearcoat={0.9} clearcoatRoughness={0.12} />
-      </mesh>
-    </group>
-  );
-}
-
-/** Closed cloth notebook with an elastic band. */
-export function Notebook({ color = "#22322a", ...props }: { color?: string } & ThreeElements["group"]) {
-  return (
-    <group {...props}>
-      <RoundedBox args={[1.56, 0.15, 2.24]} radius={0.02} position={[0.01, 0.1, 0]} castShadow>
-        <meshStandardMaterial color="#e9e3d3" roughness={0.95} />
-      </RoundedBox>
-      {[0.015, 0.185].map((y) => (
-        <RoundedBox key={y} args={[1.62, 0.03, 2.32]} radius={0.014} position-y={y} castShadow receiveShadow>
-          <meshStandardMaterial color={color} roughness={0.85} />
-        </RoundedBox>
-      ))}
-      <RoundedBox args={[0.03, 0.2, 2.32]} radius={0.014} position={[-0.8, 0.1, 0]} castShadow>
-        <meshStandardMaterial color={color} roughness={0.85} />
-      </RoundedBox>
-      <mesh position={[0.58, 0.203, 0]}>
-        <boxGeometry args={[0.07, 0.008, 2.33]} />
-        <meshStandardMaterial color="#111" roughness={0.9} />
       </mesh>
     </group>
   );

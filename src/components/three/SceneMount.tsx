@@ -11,6 +11,21 @@ export interface SceneState {
   onReady: () => void;
 }
 
+/** Big shared files, fetched once the page is idle so the first scene does not wait on the network. */
+const WARM = ["/hdri/studio_1k.hdr", "/textures/walnut_diffuse_2k.jpg", "/textures/walnut_nor_gl_1k.jpg", "/textures/walnut_rough_1k.jpg"];
+let warmed = false;
+function warmUp() {
+  if (warmed || typeof window === "undefined") return;
+  warmed = true;
+  const go = () => {
+    WARM.forEach((url) => fetch(url, { priority: "low" } as RequestInit).catch(() => {}));
+    // The three.js bundle itself: start parsing it before any scene asks for it.
+    import("./Stage").catch(() => {});
+  };
+  if ("requestIdleCallback" in window) window.requestIdleCallback(go, { timeout: 2500 });
+  else setTimeout(go, 1200);
+}
+
 class SceneBoundary extends Component<{ onError: () => void; children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() {
@@ -34,6 +49,7 @@ export function SceneMount({
   className = "",
   canvasClassName = "inset-0",
   label,
+  ahead = 1600,
 }: {
   children: (state: SceneState) => ReactNode;
   fallback?: ReactNode;
@@ -41,6 +57,8 @@ export function SceneMount({
   /** Placement of the canvas layer; negative insets let the scene bleed past its box. */
   canvasClassName?: string;
   label?: string;
+  /** How far below the screen, in px, loading starts. */
+  ahead?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
@@ -53,7 +71,8 @@ export function SceneMount({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const nearIO = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "500px" });
+    warmUp();
+    const nearIO = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: `${ahead}px 0px` });
     const activeIO = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: "60px" });
     nearIO.observe(el);
     activeIO.observe(el);
@@ -61,7 +80,7 @@ export function SceneMount({
       nearIO.disconnect();
       activeIO.disconnect();
     };
-  }, []);
+  }, [ahead]);
 
   const use3D = supported && !failed;
   const show = use3D && ready;
@@ -72,13 +91,17 @@ export function SceneMount({
         <div
           aria-hidden={show || undefined}
           inert={show || undefined}
-          className={`transition-opacity duration-700 ${show ? "pointer-events-none opacity-0" : "opacity-100"}`}
+          className={`transition-[opacity,filter] duration-[900ms] ease-out ${show ? "pointer-events-none opacity-0 blur-sm" : "opacity-100"}`}
         >
           {fallback}
         </div>
       )}
       {use3D && near && (
-        <div className={`absolute ${canvasClassName} transition-opacity duration-1000 ${show ? "opacity-100" : "opacity-0"}`}>
+        <div
+          className={`absolute ${canvasClassName} transition-[opacity,filter,transform] duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            show ? "opacity-100 blur-0 scale-100" : "opacity-0 blur-md scale-[1.03]"
+          }`}
+        >
           <SceneBoundary onError={() => setFailed(true)}>
             {children({ active, still, onReady: () => setReady(true) })}
           </SceneBoundary>

@@ -7,8 +7,9 @@ import * as THREE from "three";
 import { Stage } from "./Stage";
 import type { SceneState } from "./SceneMount";
 import { Easel, Laptop, Phone, Tablet, crisp } from "./devices";
-import { Desk, Mug, Notebook, Pencil, WindowLight } from "./desk";
-import { Envelope, Headphones, Lamp, Motes, Padlock, PhotoStand, Settle, Steam, drawLost, easeOut, useChatScreen } from "./objects";
+import { Desk, WindowLight } from "./desk";
+import { CoffeeCup, LeatherNotebook, Pen, Real, RealFrame, RealLamp } from "./real";
+import { Motes, Settle, Steam, drawLost, easeOut, useChatScreen } from "./objects";
 import { useDrawing } from "./papers";
 import { frameShot, minWidth } from "./framing";
 import { Scanned, preloadScans } from "./scanned";
@@ -39,35 +40,6 @@ function Viewer({ shot, still, turn }: { shot: Shot; still: boolean; turn?: RefO
   return null;
 }
 
-function HeroSet({ video, still }: { video: HTMLVideoElement; still: boolean }) {
-  const phone = useTexture("/projects/stockroom/mobile.jpg", crisp);
-  const intro = useMemo(() => {
-    const t = new THREE.VideoTexture(video);
-    t.colorSpace = THREE.SRGBColorSpace;
-    return t;
-  }, [video]);
-  // Not disposed by hand: dispose() also stops frame updates, which breaks remounts. The canvas frees it.
-  return (
-    <>
-      <Laptop screen={intro} screenAspect={16 / 9} still={still} rotation-y={0.2} position={[-0.2, 0, 0]} />
-      <Settle still={still} delay={0.35}>
-        <Easel position={[2.25, 0, 0.75]} rotation-y={-0.22}>
-          <Phone screen={phone} position={[0, 0, -0.83]} />
-        </Easel>
-      </Settle>
-      <Settle still={still} delay={0.6}>
-        <Mug position={[3.0, 0, -0.5]} rotation-y={-0.5} />
-      </Settle>
-      <Steam still={still} position={[3.0, 0, -0.5]} />
-      <Settle still={still} delay={0.8}>
-        <Pencil position={[0.55, 0, 1.85]} rotation-y={0.2} />
-      </Settle>
-      <Lamp still={still} position={[2.3, 0, -1.75]} rotation-y={-0.3} />
-      <Motes still={still} />
-    </>
-  );
-}
-
 function ServicesSet({ still }: { still: boolean }) {
   const [a, b, c] = useTexture(["/projects/swordyslauncher/cover.jpg", "/projects/stockroom/cover.jpg", "/projects/droplink/mobile.jpg"], crisp);
   return (
@@ -80,12 +52,12 @@ function ServicesSet({ still }: { still: boolean }) {
         <Phone screen={c} position={[0.75, 0, 1.75]} rotation-y={-0.2} />
       </Settle>
       <Settle still={still} delay={0.7}>
-        <Pencil position={[-1.3, 0, 1.6]} rotation-y={0.35} />
+        <Pen kind="pen_fancy" position={[-1.5, 0, 1.6]} rotation-y={0.35} />
       </Settle>
       <Settle still={still} delay={0.85}>
         <Scanned name="round_spectacles" position={[-0.4, 0, 2.05]} rotation-y={-0.3} />
       </Settle>
-      <Headphones position={[2.2, 0, -2]} rotation-y={-0.35} />
+      <Scanned name="potted_plant_04" position={[2.7, 0, -2.1]} rotation-y={1} />
       <Motes still={still} />
     </>
   );
@@ -97,7 +69,7 @@ function PortfolioSet({ covers, index, still }: { covers: string[]; index: numbe
     <>
       <Laptop screen={maps[index]} still={still} rotation-y={0.12} position={[0, 0, -0.1]} />
       <Settle still={still} delay={0.35}>
-        <Notebook color="#3a2a22" position={[2.75, 0, 0.6]} rotation-y={-0.2} />
+        <LeatherNotebook position={[2.85, 0, 0.6]} rotation-y={-0.2} />
       </Settle>
       <Scanned name="potted_plant_04" position={[2.75, 0, -1.6]} rotation-y={1} />
       <Motes still={still} />
@@ -163,18 +135,18 @@ function AboutSet({ still }: { still: boolean }) {
   const plaque = usePlaque();
   return (
     <>
-      <PhotoStand map={plaque} position={[-0.1, 0, -0.2]} rotation-y={0.16} />
-      <Headphones position={[2.45, 0, -0.35]} rotation-y={-0.5} />
+      <RealFrame map={plaque} position={[-0.1, 0, -0.2]} rotation-y={0.16} />
+      <Real name="camera" size={1.15} position={[2.45, 0, -0.2]} rotation-y={-0.35} />
       <Settle still={still} delay={0.35}>
-        <Notebook position={[1.75, 0, 1.75]} rotation-y={-1.25} />
+        <LeatherNotebook position={[2.5, 0, 1.95]} rotation-y={-0.3} />
       </Settle>
       <Settle still={still} delay={0.6}>
-        <Scanned name="round_spectacles" position={[0.6, 0, 1.9]} rotation-y={0.5} />
+        <Scanned name="round_spectacles" position={[0.65, 0, 1.75]} rotation-y={0.5} />
       </Settle>
       <Settle still={still} delay={0.5}>
-        <Mug position={[-1.05, 0, 1.6]} rotation-y={2.6} />
+        <CoffeeCup position={[-1.05, 0, 1.6]} rotation-y={2.6} />
       </Settle>
-      <Steam still={still} position={[-1.05, 0, 1.6]} />
+      <Steam still={still} position={[-1.05, -0.25, 1.6]} />
       <Scanned name="potted_plant_04" position={[3.9, 0, -1.3]} rotation-y={2} />
       <Motes still={still} />
     </>
@@ -187,12 +159,13 @@ function ContactSet({ still }: { still: boolean }) {
     <>
       <Laptop screen={chat} still={still} rotation-y={0.16} position={[-0.3, 0, -0.1]} />
       <Settle still={still} delay={0.35}>
-        <Scanned name="alarm_clock_01" size={0.75} position={[2.45, 0, -0.55]} rotation-y={-0.5} />
+        <Scanned name="alarm_clock_01" size={0.75} position={[2.35, 0, -0.75]} rotation-y={-0.35} />
       </Settle>
       <Settle still={still} delay={0.6}>
-        <Envelope position={[2.2, 0, 1.45]} rotation-y={0.28} />
+        <LeatherNotebook position={[2.75, 0, 1.4]} rotation-y={-0.22} />
+        <Pen kind="pen_fancy" position={[2.75, 0.255, 1.4]} rotation-y={0.75} />
       </Settle>
-      <Lamp still={still} position={[3.5, 0, -1.6]} rotation-y={-0.2} />
+      <RealLamp still={still} position={[3.5, 0, -1.5]} rotation-y={-0.2} scale={0.8} />
       <Motes still={still} />
     </>
   );
@@ -201,12 +174,14 @@ function ContactSet({ still }: { still: boolean }) {
 function PrivacySet({ still }: { still: boolean }) {
   return (
     <>
-      <Padlock still={still} position={[0, 0, 0]} rotation-y={0.3} />
+      <Settle still={still}>
+        <Real name="padlock" size={0.052} position={[0, 0, 0]} rotation-y={0.3} />
+      </Settle>
       <Settle still={still} delay={0.45}>
-        <Envelope position={[1.75, 0, 0.95]} rotation-y={-0.35} />
+        <LeatherNotebook position={[2.05, 0, 0.75]} rotation-y={-0.35} />
       </Settle>
       <Settle still={still} delay={0.7}>
-        <Pencil position={[-0.2, 0, 1.25]} rotation-y={0.25} />
+        <Pen kind="pen_fancy" position={[-0.2, 0, 1.35]} rotation-y={0.25} />
       </Settle>
       <Scanned name="potted_plant_04" position={[2.35, 0, -2.4]} />
       <Motes still={still} />
@@ -219,11 +194,11 @@ function LostSet({ still }: { still: boolean }) {
   return (
     <>
       <Laptop screen={screen} still={still} rotation-y={0.18} position={[-0.2, 0, 0]} />
-      <Lamp still={still} position={[2.5, 0, -1.4]} rotation-y={-0.3} />
+      <RealLamp still={still} position={[2.6, 0, -1.4]} rotation-y={-0.3} scale={0.8} />
       <Settle still={still} delay={0.5}>
-        <Mug position={[2.35, 0, 0.6]} rotation-y={-0.5} />
+        <CoffeeCup position={[2.55, 0, 0.6]} rotation-y={-0.5} />
       </Settle>
-      <Steam still={still} position={[2.35, 0, 0.6]} />
+      <Steam still={still} position={[2.55, -0.25, 0.6]} />
       <Motes still={still} />
     </>
   );
@@ -250,7 +225,6 @@ function CaseSet({ screen, tall, mobile, still }: { screen: string; tall: boolea
 }
 
 export type DeskProps =
-  | { set: "hero"; video: HTMLVideoElement }
   | { set: "services" }
   | { set: "about" }
   | { set: "contact" }
@@ -260,7 +234,6 @@ export type DeskProps =
   | { set: "case"; screen: string; tall: boolean; mobile?: string; turn: RefObject<number> };
 
 const SHOTS: Record<DeskProps["set"], Shot> = {
-  hero: { at: [0.4, 0.85, 0], eye: [0.1, 0.42, 1], span: 5.7, tall: 3.9, side: true },
   services: { at: [0.75, 0.65, 0.2], eye: [0.12, 0.62, 1], span: 6.5, tall: 4.4, side: true },
   about: { at: [0.9, 1.45, 0], eye: [0.05, 0.32, 1], span: 6.1, tall: 4.6, side: true },
   contact: { at: [0.85, 0.95, 0.1], eye: [0.05, 0.42, 1], span: 6.1, tall: 4.2, side: true },
@@ -277,7 +250,6 @@ export default function DeskScene({ active, still, onReady, ...props }: SceneSta
       <Viewer shot={SHOTS[props.set]} still={still} turn={props.set === "case" ? props.turn : undefined} />
       <WindowLight />
       <Desk fade={[3.6, 7.5]} />
-      {props.set === "hero" && <HeroSet video={props.video} still={still} />}
       {props.set === "services" && <ServicesSet still={still} />}
       {props.set === "about" && <AboutSet still={still} />}
       {props.set === "contact" && <ContactSet still={still} />}

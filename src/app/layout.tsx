@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Geist, Instrument_Serif } from "next/font/google";
+import { Inter, Geist, Instrument_Serif, Anton, JetBrains_Mono } from "next/font/google";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { PageMotion } from "@/components/PageMotion";
 import { ScrollProgress } from "@/components/ScrollProgress";
@@ -23,6 +23,18 @@ const serif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
+});
+
+const anton = Anton({
+  variable: "--font-anton",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const mono = JetBrains_Mono({
+  variable: "--font-mono-ui",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 const SITE_NAME = "Mirsub Khan — Portfolio";
@@ -115,7 +127,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${geist.variable} ${serif.variable} h-full antialiased`}
+      className={`${inter.variable} ${geist.variable} ${serif.variable} ${anton.variable} ${mono.variable} h-full antialiased`}
     >
       <head>
         <script

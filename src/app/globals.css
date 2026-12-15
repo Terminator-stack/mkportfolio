@@ -11,6 +11,7 @@
   --accent-light: #9CE61A;
   --accent-dark: #4D7500;
   --accent-glow: #80C200;
+  --cream: #efebe3;
   --font-display: var(--font-geist);
   --font-body: var(--font-inter);
 }
@@ -110,25 +111,15 @@ html.lenis body {
   overflow: hidden;
 }
 
+/* Primary buttons and active pills: flat cream, as in the home hero. */
 .bg-accent-gradient {
-  /* Solid, quiet finish: a soft top highlight instead of a neon halo. */
-  background-image: linear-gradient(180deg, var(--accent-light) 0%, var(--accent) 100%);
+  background-color: var(--cream);
   color: #0a0a0a !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
-    0 1px 2px rgba(0, 0, 0, 0.4),
-    0 8px 24px -12px color-mix(in srgb, var(--accent) 55%, transparent);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+  transition: background-color 0.25s ease, transform 0.3s ease;
 }
 
 .bg-accent-gradient:hover {
-  filter: brightness(1.06);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
-    0 1px 2px rgba(0, 0, 0, 0.4),
-    0 14px 32px -14px color-mix(in srgb, var(--accent) 70%, transparent);
+  background-color: #fff;
 }
 
 .accent-glow-lg {
@@ -392,4 +383,267 @@ button,
   width: 2rem;
   height: 1px;
   background: var(--accent);
+}
+
+/* Editorial hero: tall display name, mono labels, cream accent */
+.font-anton {
+  font-family: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+}
+.font-mono-ui {
+  font-family: var(--font-mono-ui), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@keyframes ticker-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-row {
+  animation: ticker-x 42s linear infinite;
+}
+.ticker-wrap:hover .ticker-row {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-row { animation: none; }
+}
+.font-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+}
+/* Anton ships one weight; keep the heading rules from faking bold or squeezing it. */
+h1.font-anton {
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  line-height: 0.95;
+}
+
+/* Page and section headings share the hero's tall display face. Card titles stay in the body face. */
+h1:not(.font-anton),
+h2:is([class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="text-6xl"]) {
+  font-family: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.04;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+:is(h1, h2) .text-accent-gradient {
+  text-transform: none;
+}
+
+/* "Why choose me" cards: layered dark glass, a dot grid lit by the pointer, and light that runs along the edges. */
+[data-why] {
+  --mx: -400px;
+  --my: -400px;
+  --px: 0;
+  --py: 0;
+}
+.why-card {
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgba(255, 255, 255, 0.065), transparent 70%),
+    linear-gradient(180deg, #181817, #0c0c0b);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 30px 60px -34px rgba(0, 0, 0, 0.95);
+}
+.why-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.34) 0.8px, transparent 1px);
+  background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(240px circle at var(--mx) var(--my), black, transparent), linear-gradient(to bottom, rgba(0, 0, 0, 0.2), transparent);
+  mask-image: radial-gradient(240px circle at var(--mx) var(--my), black, transparent), linear-gradient(to bottom, rgba(0, 0, 0, 0.2), transparent);
+}
+.why-edge {
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(300px circle at var(--mx) var(--my), rgba(206, 255, 120, 0.95), transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.06) 45%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.why-drift {
+  transform: translate3d(calc(var(--px) * var(--depth) * -1px), calc(var(--py) * var(--depth) * -0.6px), 0);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .why-drift {
+  transform: translate3d(calc(var(--px) * var(--depth) * -1px + var(--spread)), calc(var(--py) * var(--depth) * -0.6px - 4px), 0);
+}
+.why-glint,
+.why-shimmer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.3) 50%, transparent 62%);
+  transform: translateX(-110%);
+}
+.why-glint {
+  animation: why-glint 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+@keyframes why-glint {
+  to { transform: translateX(110%); }
+}
+.why-shimmer {
+  animation: why-shimmer 5s ease-in-out 1.6s infinite;
+}
+@keyframes why-shimmer {
+  0% { transform: translateX(-110%); }
+  30%, 100% { transform: translateX(110%); }
+}
+.why-scan {
+  position: absolute;
+  inset: 0 -0.75rem auto;
+  z-index: 20;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(206, 255, 120, 0.9), transparent);
+  box-shadow: 0 0 18px 3px rgba(156, 230, 26, 0.35);
+  animation: why-scan 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes why-scan {
+  0% { top: 0; opacity: 0; }
+  8% { opacity: 1; }
+  42% { opacity: 1; }
+  50%, 100% { top: 100%; opacity: 0; }
+}
+/* A locked row refuses as the check reaches it. */
+.why-row:not([data-own]) {
+  animation: why-deny 5s ease-out calc(var(--row) * 0.55s + 0.1s) infinite;
+}
+@keyframes why-deny {
+  0%, 16%, 100% { border-color: rgba(255, 255, 255, 0.08); transform: none; }
+  3% { border-color: rgba(255, 110, 80, 0.65); transform: translateX(-3px); }
+  6% { transform: translateX(3px); }
+  9% { transform: translateX(-1.5px); }
+}
+
+/* One exchange every 7.8s: question, signal across, typing, answer, signal back. */
+.why-talk {
+  animation: why-talk 7.8s cubic-bezier(0.22, 1, 0.36, 1) var(--wait, 0s) infinite backwards;
+}
+@keyframes why-talk {
+  0% { opacity: 0; transform: translateY(10px) scale(0.94); }
+  7%, 60% { opacity: 1; transform: none; }
+  67%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+.why-typing {
+  animation: why-typing 7.8s ease infinite backwards;
+}
+.why-typing i {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: #0a0a0a;
+  animation: why-dot 0.9s ease-in-out infinite;
+}
+@keyframes why-typing {
+  0%, 17% { opacity: 0; transform: scale(0.8); }
+  20%, 31% { opacity: 1; transform: none; }
+  34%, 100% { opacity: 0; transform: scale(0.95); }
+}
+@keyframes why-dot {
+  0%, 60%, 100% { transform: none; opacity: 0.35; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}
+.why-signal {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 46px;
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, #9ce61a 70%, #f4ffd9);
+  filter: drop-shadow(0 0 6px rgba(156, 230, 26, 0.9));
+  opacity: 0;
+  animation: why-signal 7.8s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+.why-reply {
+  transform-origin: center;
+  animation-name: why-reply;
+}
+@keyframes why-signal {
+  0%, 5% { left: 0; opacity: 0; }
+  7% { opacity: 1; }
+  15% { opacity: 1; }
+  17%, 100% { left: calc(100% - 46px); opacity: 0; }
+}
+@keyframes why-reply {
+  0%, 34% { left: calc(100% - 46px); opacity: 0; transform: scaleX(-1); }
+  36% { opacity: 1; }
+  44% { opacity: 1; }
+  46%, 100% { left: 0; opacity: 0; transform: scaleX(-1); }
+}
+.why-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(156, 230, 26, 0.6);
+  animation: why-ring 2.6s ease-out infinite;
+}
+@keyframes why-ring {
+  to { transform: scale(1.65); opacity: 0; }
+}
+/* Light that runs around a card: once as it lands, and again while hovered. */
+@property --turn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.why-comet {
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: conic-gradient(from var(--turn), transparent 0 72%, rgba(156, 230, 26, 0.5) 88%, #f4ffd9 97%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+[data-why][data-in] .why-comet {
+  animation: why-comet 2.2s cubic-bezier(0.5, 0, 0.3, 1) var(--in, 0s);
+}
+[data-why][data-in] .group:hover .why-comet {
+  opacity: 1;
+  animation: why-orbit 4.5s linear infinite;
+}
+@keyframes why-comet {
+  0% { --turn: -90deg; opacity: 0; }
+  15%, 75% { opacity: 1; }
+  100% { --turn: 270deg; opacity: 0; }
+}
+@keyframes why-orbit {
+  to { --turn: 360deg; }
+}
+.why-icon {
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.4s;
+}
+.group:hover .why-icon {
+  transform: rotate(-8deg) scale(1.12);
+  border-color: rgba(156, 230, 26, 0.5);
+}
+.why-breathe {
+  animation: why-breathe 6s ease-in-out infinite alternate;
+}
+@keyframes why-breathe {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+.why-aurora {
+  position: absolute;
+  width: 60rem;
+  height: 44rem;
+  animation: why-aurora 22s ease-in-out infinite alternate;
+}
+@keyframes why-aurora {
+  from { transform: translate3d(-6%, -8%, 0) scale(0.9); }
+  to { transform: translate3d(12%, 10%, 0) scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .why-shimmer, .why-talk, .why-row:not([data-own]), .why-breathe, .why-aurora { animation: none; }
+  .why-scan, .why-ring, .why-glint, .why-comet, .why-typing, .why-signal { display: none; }
+  .why-icon, .group:hover .why-icon { transform: none; }
+  .why-drift, .group:hover .why-drift { transform: none; transition: none; }
 }

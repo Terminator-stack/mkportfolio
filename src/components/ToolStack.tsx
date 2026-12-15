@@ -57,7 +57,7 @@ export function ToolStack() {
   }, []);
 
   return (
-    <section className="relative border-t border-white/5 py-24 md:py-32">
+    <section className="relative border-t border-white/5 pt-24 pb-6 md:pt-32 md:pb-8">
       <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
         <Reveal className="max-w-2xl">
           <p className="eyebrow">

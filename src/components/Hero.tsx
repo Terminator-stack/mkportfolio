@@ -1,199 +1,129 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
-import { ArrowRight, Volume2, VolumeX } from "lucide-react";
-import { Fragment, useState } from "react";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
-import { DeskView } from "./three/DeskView";
-import { useWebGL } from "./three/hooks";
 
-const LINE_1 = ["Web", "products,"];
-const LINE_2 = ["designed", "and", "built"];
+const CREAM = "text-[#EFEBE3]";
+const EASE = [0.22, 1, 0.36, 1] as const;
 
-const headingContainer: Variants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.04, delayChildren: 0.15 },
-  },
-};
+const STATS = [
+  { value: "9", label: "Products shipped" },
+  { value: "7", label: "Live demos" },
+  { value: "2024", label: "Building since" },
+];
 
-const wordVariant: Variants = {
-  hidden: { opacity: 0, y: 36, rotateX: -50, filter: "blur(6px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    rotateX: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-  },
-};
+const TICKER = ["SaaS platforms", "Admin portals", "AI systems", "Desktop software", "Browser tools", "Lead automation"];
 
-function HeadingLine({ words, className }: { words: string[]; className?: string }) {
-  return (
-    <span className={`block ${className ?? ""}`}>
-      {words.map((word, i) => (
-        <Fragment key={`${word}-${i}`}>
-          <motion.span variants={wordVariant} className="inline-block">
-            {word}
-          </motion.span>{" "}
-        </Fragment>
-      ))}
-    </span>
-  );
+function rise(delay: number, y = 24) {
+  return {
+    initial: { opacity: 0, y },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.9, delay, ease: EASE },
+  };
 }
 
+/** Editorial hero: the name set huge behind a cut-out portrait, with copy and stats either side. */
 export function Hero() {
-  const [video, setVideo] = useState<HTMLVideoElement | null>(null);
-  const webgl = useWebGL();
-  const [muted, setMuted] = useState(true);
-  const [videoErrored, setVideoErrored] = useState(false);
-
-  function toggleMute() {
-    setMuted((v) => !v);
-  }
-
   return (
-    <section id="home" className="relative overflow-hidden xl:min-h-screen">
-      {/* Feeds the laptop screen; shown directly only when WebGL is unavailable. */}
-      <video
-        ref={setVideo}
-        autoPlay
-        muted={muted}
-        loop
-        playsInline
-        onError={() => setVideoErrored(true)}
-        aria-hidden
-        className={`absolute inset-0 h-full w-full object-cover ${webgl ? "pointer-events-none opacity-0" : ""}`}
+    <>
+      <section
+        id="home"
+        className="relative overflow-hidden bg-[radial-gradient(55%_60%_at_50%_42%,rgba(120,160,20,0.20),transparent_72%)] pt-20"
       >
-        <source src="/videos/hero-bg.mp4" type="video/mp4" />
-      </video>
-      <div
-        aria-hidden
-        className={`absolute inset-0 ${webgl ? "noise-grid opacity-60 [mask-image:radial-gradient(60%_60%_at_30%_40%,black,transparent)]" : "bg-gradient-to-r from-black via-black/75 to-black/20"}`}
-      />
-
-      <div className="max-xl:relative max-xl:pt-20">
-        {video && webgl ? (
-          <DeskView scene={{ set: "hero", video }} label="A laptop on a desk playing Mirsub Khan's introduction, next to a phone running Stockroom" />
-        ) : (
-          <div className={webgl ? "h-[21rem] sm:h-[30rem] xl:hidden" : ""} />
-        )}
-        {!videoErrored && (
-          <button
-            onClick={toggleMute}
-            aria-label={muted ? "Unmute introduction video" : "Mute introduction video"}
-            className="absolute bottom-3 right-6 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white backdrop-blur-md transition-colors hover:bg-black/70 xl:bottom-6"
-          >
-            {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-          </button>
-        )}
-      </div>
-
-      <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-center px-6 pb-12 pt-2 md:px-10 lg:px-16 xl:pointer-events-none xl:min-h-screen xl:pt-24">
-        <div className="max-w-2xl xl:pointer-events-auto xl:max-w-[34rem]">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-muted backdrop-blur-sm"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-            </span>
-            Available for freelance &amp; full-time work
-          </motion.div>
-
+        <div className="relative mx-auto max-w-[1104px] px-5 md:px-8 lg:px-0">
           <motion.h1
-            variants={headingContainer}
-            initial="hidden"
-            animate="visible"
-            style={{ perspective: 800 }}
-            className="font-display mt-6 text-[2.3rem] leading-[1.04] min-[400px]:text-[2.6rem] text-white sm:text-[4rem] xl:text-[4.1rem]"
+            {...rise(0, 40)}
+            className={`font-anton select-none text-center uppercase leading-[0.95] ${CREAM} text-[17.4vw] lg:text-[198px]`}
           >
-            <span className="sr-only">Mirsub Khan, full-stack developer: </span>
-            <HeadingLine words={LINE_1} />
-            <HeadingLine words={LINE_2} />
-            <span className="block">
-              <motion.span variants={wordVariant} className="inline-block text-accent-gradient">
-                end to end.
-              </motion.span>
-            </span>
+            <span className="sr-only">Full-stack developer </span>
+            Mirsub Khan
           </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.6 }}
-            className="text-pretty mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg xl:max-w-[30rem]"
-          >
-            I&apos;m <span className="text-white">Mirsub Khan</span>, a full-stack developer in Karachi. I build SaaS apps, admin portals and
-            privacy-first browser tools with Next.js and TypeScript, from the database to the last hover state.
-          </motion.p>
+          <div className="relative -mt-[13vw] flex flex-col lg:-mt-[118px] lg:grid lg:grid-cols-[330px_1fr_270px] lg:items-end lg:gap-0">
+            {/* Portrait first on small screens, centred column on large ones */}
+            <div className="pointer-events-none relative order-first mx-auto flex h-[112vw] max-h-[620px] w-full justify-center lg:order-none lg:h-[650px] lg:max-h-none">
+              <div
+                aria-hidden
+                className="absolute left-1/2 top-[14%] h-[78%] w-[115%] max-w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(50%_50%_at_50%_50%,rgba(156,230,26,0.24),transparent)]"
+              />
+              <motion.div {...rise(0.15, 30)} className="relative h-full aspect-[670/983]">
+                <Image
+                  src="/images/mirsub-cutout.png"
+                  alt="Mirsub Khan"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 440px, 80vw"
+                  className="object-contain object-bottom [mask-image:linear-gradient(180deg,#000_72%,transparent_99%)]"
+                />
+              </motion.div>
+            </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.75 }}
-            className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:items-start"
-          >
-            <MagneticButton
-              href="/portfolio"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-gradient px-7 py-3.5 text-sm font-semibold text-white"
-            >
-              View my work <ArrowRight className="h-4 w-4" />
-            </MagneticButton>
-            <MagneticButton
-              href="/contact"
-              className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-7 py-3.5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white/30 hover:bg-white/[0.07]"
-            >
-              Let&apos;s talk
-            </MagneticButton>
-          </motion.div>
+            <motion.div {...rise(0.3)} className="relative z-10 pt-8 lg:order-first lg:pb-14 lg:pt-0">
+              <p className={`font-editorial text-[28px] italic leading-[1.1] tracking-[-0.01em] ${CREAM} lg:text-[30px]`}>
+                Software people actually use.
+              </p>
+              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/60">
+                Full-stack developer in Karachi. I design and build SaaS apps, admin portals and browser tools with Next.js and
+                TypeScript, from the database to launch.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                <MagneticButton
+                  href="/portfolio"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#EFEBE3] px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-white"
+                >
+                  View the work <ArrowUpRight className="h-4 w-4" />
+                </MagneticButton>
+                <MagneticButton
+                  href="/contact"
+                  className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.02] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/[0.07]"
+                >
+                  Let&apos;s talk
+                </MagneticButton>
+              </div>
+            </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.9 }}
-            className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-5 text-[13px] text-muted"
-          >
-            <span className="w-full text-[11px] font-medium uppercase tracking-[0.28em] text-white/45">Live products</span>
-            <a
-              href="https://instaleadflow.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline"
-            >
-              INSTALeadFlow ↗
-            </a>
-            <a
-              href="https://swordyslauncher.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline"
-            >
-              Swordy&apos;s Launcher ↗
-            </a>
-            <a
-              href="https://cv-craft-rho.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline"
-            >
-              CV Craft ↗
-            </a>
-            <a
-              href="https://fiile-x.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline"
-            >
-              Fiile-X ↗
-            </a>
-          </motion.div>
+            <motion.dl {...rise(0.4)} className="relative z-10 pt-8 pb-10 lg:pb-14 lg:pt-0">
+              {STATS.map((s) => (
+                <div key={s.label} className="flex items-center justify-between border-t border-white/10 py-3">
+                  <dt className="font-mono-ui order-last text-[10px] uppercase tracking-[0.16em] text-white/55">{s.label}</dt>
+                  <dd className="font-anton text-[44px] leading-none text-accent-light">{s.value}</dd>
+                </div>
+              ))}
+            </motion.dl>
+          </div>
 
+          <div className="font-mono-ui relative z-10 flex items-center justify-between border-t border-white/10 bg-black/60 py-5 text-[10px] uppercase tracking-[0.16em] text-white/45 backdrop-blur-sm">
+            <span>MK. 01 / 09</span>
+            <span className="flex items-center gap-9">
+              <span className="hidden sm:inline">Next.js · TypeScript · Supabase · Vercel</span>
+              <a href="#work" className="text-white/75 transition-colors hover:text-white">
+                Scroll ↓
+              </a>
+            </span>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section aria-label="What I build" className="ticker-wrap overflow-hidden border-y border-white/[0.08] py-6 md:py-8">
+        <div className="ticker-row flex w-max items-center">
+          {[0, 1].map((copy) =>
+            TICKER.map((word, i) => (
+              <span key={`${copy}-${word}`} aria-hidden={copy === 1 || undefined} className="flex items-center">
+                <span
+                  className={`font-editorial whitespace-nowrap px-6 text-[34px] italic leading-[1.1] md:px-10 md:text-[52px] ${
+                    i % 2 ? "text-white/45" : CREAM
+                  }`}
+                >
+                  {word}
+                </span>
+                <span className="h-2 w-2 rounded-full bg-accent-light" />
+              </span>
+            )),
+          )}
+        </div>
+      </section>
+    </>
   );
 }

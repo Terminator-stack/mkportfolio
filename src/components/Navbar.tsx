@@ -4,9 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
-import { Monogram } from "@/components/Monogram";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -33,32 +32,27 @@ export function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
         scrolled
-          ? "bg-black/70 backdrop-blur-xl border-b border-white/10"
+          ? "bg-[#0a0a0a]/55 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/[0.06]"
           : "bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16 h-20 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3 shrink-0">
-          <Monogram className="h-10 w-10 text-[1.15rem]" />
-          <span className="flex flex-col leading-none">
-            <span className="font-display text-[15px] font-semibold tracking-tight text-white">
-              Mirsub Khan
-            </span>
-            <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.24em] text-white/45">
-              Full-stack developer
-            </span>
+      <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16 h-[72px] flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <Link href="/" className="flex w-fit shrink-0 flex-col leading-none">
+          <span className="font-anton text-[21px] uppercase tracking-[0.02em] text-[#EFEBE3]">Mirsub Khan</span>
+          <span className="font-mono-ui mt-1.5 text-[8.5px] uppercase tracking-[0.2em] text-white/40">
+            Full-stack developer, Karachi
           </span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-8 rounded-full border border-white/10 bg-white/[0.03] px-8 py-3 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_30px_-15px_rgba(0,0,0,0.8)]">
+        <nav className="isolate hidden lg:flex items-center gap-1 rounded-full border border-white/[0.07] bg-white/[0.025] p-1">
           {NAV_LINKS.map((link) => {
             const active = link.href === pathname;
             return (
               <Link
                 key={link.label}
                 href={link.href}
-                className={`relative flex items-center gap-1 pb-1 text-sm transition-colors ${
-                  active ? "text-white" : "text-muted hover:text-white"
+                className={`relative rounded-full px-4 py-1.5 text-[13px] tracking-[-0.005em] transition-colors ${
+                  active ? "text-black" : "text-white/55 hover:text-white"
                 }`}
               >
                 {link.label}
@@ -66,7 +60,7 @@ export function Navbar() {
                   <motion.span
                     layoutId="nav-underline"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="absolute -bottom-1 left-0 h-0.5 w-full rounded-full bg-accent"
+                    className="absolute inset-0 -z-10 rounded-full bg-[#EFEBE3]"
                   />
                 )}
               </Link>
@@ -74,13 +68,17 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center justify-end gap-5">
+          <span className="font-mono-ui hidden items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-white/55 whitespace-nowrap xl:inline-flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent-light shadow-[0_0_10px_rgba(156,230,26,0.8)]" />
+            Open for projects
+          </span>
           <div className="hidden lg:block">
             <MagneticButton
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-6 py-2.5 text-sm font-semibold text-white"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.06]"
             >
-              Let&apos;s talk <ArrowRight className="h-4 w-4" />
+              Start a project <ArrowUpRight className="h-3.5 w-3.5" />
             </MagneticButton>
           </div>
 
