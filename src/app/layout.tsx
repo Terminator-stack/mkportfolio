@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Inter, Geist } from "next/font/google";
+import { Inter, Geist, Instrument_Serif, Anton, JetBrains_Mono } from "next/font/google";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { CustomCursor } from "@/components/CustomCursor";
 import { PageMotion } from "@/components/PageMotion";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import "./globals.css";
@@ -17,6 +16,25 @@ const geist = Geist({
   variable: "--font-geist",
   subsets: ["latin"],
   weight: ["500", "600", "700", "800", "900"],
+});
+
+const serif = Instrument_Serif({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+const anton = Anton({
+  variable: "--font-anton",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const mono = JetBrains_Mono({
+  variable: "--font-mono-ui",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 const SITE_NAME = "Mirsub Khan — Portfolio";
@@ -109,7 +127,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${geist.variable} h-full antialiased`}
+      className={`${inter.variable} ${geist.variable} ${serif.variable} ${anton.variable} ${mono.variable} h-full antialiased`}
     >
       <head>
         <script
@@ -123,7 +141,6 @@ export default function RootLayout({
       >
         <div aria-hidden className="film-grain" />
         <ScrollProgress />
-        <CustomCursor />
         <PageMotion>
           <SmoothScroll>{children}</SmoothScroll>
         </PageMotion>

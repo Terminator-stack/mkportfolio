@@ -104,7 +104,7 @@ export function ContactForm() {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <Reveal from="left">
             <div className="flex h-full flex-col rounded-3xl border border-white/10 bg-surface-2 p-8 sm:p-10">
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+              <p className="eyebrow">
                 Contact Info
               </p>
               <Stagger className="mt-8 flex flex-col gap-8">
@@ -162,7 +162,7 @@ export function ContactForm() {
               noValidate
               className="h-full rounded-3xl border border-white/10 bg-surface-2 p-8 sm:p-10"
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+              <p className="eyebrow">
                 Send A Message
               </p>
 
@@ -234,7 +234,7 @@ export function ContactForm() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="group mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-70"
+                className="group mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {status === "loading" ? (
                   <>

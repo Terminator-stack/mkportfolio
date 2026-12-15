@@ -19,6 +19,7 @@ import {
 import { GlassChip } from "./PageHero";
 import { PROJECTS } from "@/data/projects";
 import { SITE } from "@/lib/site";
+import { Monogram } from "@/components/Monogram";
 
 const glow =
   "absolute -inset-8 -z-10 rounded-[3rem] bg-[radial-gradient(55%_55%_at_50%_50%,color-mix(in_srgb,var(--accent-glow)_28%,transparent),transparent)] blur-2xl";
@@ -37,14 +38,9 @@ export function AboutVisual() {
         className="absolute inset-[6%] rounded-full border border-dashed border-accent/30"
       />
       <div className="absolute inset-x-[14%] bottom-0 top-[6%] overflow-hidden rounded-[2.2rem] border border-white/15 bg-surface-2 shadow-[0_40px_90px_-30px_rgba(0,0,0,1)]">
-        <Image
-          src="/images/mirsub-portrait.jpg"
-          alt={`${SITE.name}, full-stack developer`}
-          fill
-          priority
-          sizes="(min-width: 1024px) 400px, 80vw"
-          className="object-cover object-top"
-        />
+        <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(90%_70%_at_50%_20%,#1d1d1d,#090909)]">
+          <span className="font-[family-name:var(--font-serif)] text-[9rem] italic leading-none text-accent-light/90">MK</span>
+        </div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/5 to-transparent" />
         <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/60 px-4 py-2.5 backdrop-blur-md">
           <span className="flex items-center gap-1.5 text-xs font-semibold text-white">
@@ -107,7 +103,7 @@ export function ServicesVisual() {
                 i % 2 ? "translate-y-6" : ""
               }`}
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent-gradient text-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-gradient text-white">
                 <Icon className="h-4.5 w-4.5" />
               </span>
               <p className="mt-3 text-sm font-bold text-white sm:text-base">{c.title}</p>
@@ -180,9 +176,7 @@ export function ContactVisual() {
       <div className="relative rounded-3xl border border-white/15 bg-black/60 p-5 sm:absolute sm:inset-x-[3%] sm:top-[6%] shadow-[0_40px_90px_-30px_rgba(0,0,0,1)] backdrop-blur-xl sm:p-7">
         <div className="flex items-center justify-between border-b border-white/10 pb-4">
           <div className="flex items-center gap-3">
-            <div className="relative h-10 w-10 overflow-hidden rounded-full border border-accent/50">
-              <Image src="/images/mirsub-portrait.jpg" alt="" fill sizes="40px" className="object-cover object-top" />
-            </div>
+            <Monogram className="h-10 w-10 text-lg" />
             <div>
               <p className="text-sm font-bold text-white">{SITE.name}</p>
               <p className="flex items-center gap-1.5 text-[11px] text-accent-light">

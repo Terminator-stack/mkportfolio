@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { PageHero } from "@/components/heroes/PageHero";
 import { Reveal, Words } from "@/components/Reveal";
 import { DeskView } from "@/components/three/DeskView";
+import { MODEL_CREDITS } from "@/lib/model-credits";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Privacy", description: "What this site does and does not do with your information." };
@@ -22,9 +23,9 @@ export default function PrivacyPage() {
       <main className="flex-1 bg-background">
         <PageHero
           eyebrow="Privacy"
-          title={<>Privacy, in <span className="text-accent-gradient">plain words</span>.</>}
+          title={<>Privacy, in <span className="text-accent-gradient">plain words.</span></>}
           description="What this site does, and does not do, with your information."
-          scene={<DeskView scene={{ set: "privacy" }} label="A brass padlock closing on a desk, next to a sealed letter" />}
+          scene={<DeskView scene={{ set: "privacy" }} label="A combination padlock on a wooden desk, with a leather notebook, a pen and a plant" />}
         />
         <div className="mx-auto max-w-3xl px-6 py-20 md:py-28">
           {PARTS.map(([title, body], i) => (
@@ -45,6 +46,32 @@ export default function PrivacyPage() {
               </a>
               .
             </p>
+          </Reveal>
+          <Reveal>
+            <section id="credits" className="mt-14 scroll-mt-28 border-t border-white/10 pt-8">
+              <h2 className="text-lg text-white">3D model credits</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                These models are used under{" "}
+                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="text-white/80 underline underline-offset-4">
+                  CC BY 4.0
+                </a>
+                . The other objects, the wood and the lighting are public domain, from{" "}
+                <a href="https://polyhaven.com" target="_blank" rel="noreferrer" className="text-white/80 underline underline-offset-4">
+                  Poly Haven
+                </a>
+                .
+              </p>
+              <ul className="mt-4 space-y-2 text-sm text-muted">
+                {MODEL_CREDITS.map((m) => (
+                  <li key={m.url}>
+                    <a href={m.url} target="_blank" rel="noreferrer" className="text-white/80 underline underline-offset-4">
+                      {m.title}
+                    </a>{" "}
+                    by {m.author} ({m.note})
+                  </li>
+                ))}
+              </ul>
+            </section>
           </Reveal>
         </div>
       </main>

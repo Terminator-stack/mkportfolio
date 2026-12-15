@@ -14,7 +14,7 @@ export function About() {
         </Reveal>
 
         <Reveal delay={0.15} from="right">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+          <p className="eyebrow">
             About Me
           </p>
           <h2 className="font-display mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl"><Words>
@@ -35,7 +35,7 @@ export function About() {
           <div className="mt-10">
             <MagneticButton
               href="/about"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white"
             >
               More About Me <ArrowUpRight className="h-4 w-4" />
             </MagneticButton>

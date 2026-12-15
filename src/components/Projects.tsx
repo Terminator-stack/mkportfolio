@@ -16,7 +16,7 @@ export function Projects() {
       <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <Reveal className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+            <p className="eyebrow">
               Flagship Products
             </p>
             <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl"><Words>
@@ -111,7 +111,7 @@ export function Projects() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-xl bg-accent-gradient px-5 py-2.5 text-sm font-semibold text-white"
+                          className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-5 py-2.5 text-sm font-semibold text-white"
                         >
                           Live Product <ExternalLink className="h-4 w-4" />
                         </a>

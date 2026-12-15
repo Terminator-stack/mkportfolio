@@ -116,7 +116,7 @@ export function ServiceExplorer() {
     <section className="relative border-b border-white/5 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
         <Reveal className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+          <p className="eyebrow">
             Detailed Capabilities
           </p>
           <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl"><Words>
@@ -195,7 +195,7 @@ export function ServiceExplorer() {
                 </Stagger>
                 <Link
                   href="/contact"
-                  className="mt-8 inline-flex items-center gap-2 rounded-xl bg-accent-gradient px-7 py-3 text-sm font-semibold text-white"
+                  className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent-gradient px-7 py-3 text-sm font-semibold text-white"
                 >
                   Request Consultation <ArrowRight className="h-4 w-4" />
                 </Link>

@@ -7,23 +7,22 @@ import { AboutVisual } from "../heroes/HeroVisuals";
 import { PROJECTS } from "@/data/projects";
 import { DeskView } from "../three/DeskView";
 import { useWebGL } from "../three/hooks";
-import { SITE } from "@/lib/site";
 
 export function AboutHero() {
   const webgl = useWebGL();
   return (
     <PageHero
-      eyebrow="About Me"
-      title={<>A developer who <span className="text-accent-gradient">ships real products</span>.</>}
-      description={<>I&apos;m {SITE.name} — a software engineer &amp; full-stack developer from Karachi building SaaS platforms, browser tools, desktop software and AI-powered products, from first sketch to deployment.</>}
+      eyebrow="About"
+      title={<>A developer who ships <span className="text-accent-gradient">real products.</span></>}
+      description={<>Full-stack developer based in Karachi. I take products from first sketch to deployment: SaaS platforms, browser tools, desktop software and AI features.</>}
       stats={[{ value: `${PROJECTS.length}`, label: "Products" }, { value: "3", label: "Platforms" }, { value: "15+", label: "Tools" }]}
       visual={webgl ? undefined : <AboutVisual />}
-      scene={webgl && <DeskView scene={{ set: "about" }} label={`A framed portrait of ${SITE.name} on a desk with headphones, a notebook and a plant`} />}
+      scene={webgl && <DeskView scene={{ set: "about" }} label="A framed MK monogram on a desk with headphones, a notebook and a plant" />}
     >
-      <Link href="/portfolio" className="inline-flex items-center gap-2 rounded-xl bg-accent-gradient px-6 py-3 text-sm font-semibold text-white">
-        View My Work <ArrowRight className="h-4 w-4" />
+      <Link href="/portfolio" className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-6 py-3 text-sm font-semibold text-white">
+        View my work <ArrowRight className="h-4 w-4" />
       </Link>
-      <a href="/resume.pdf" className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/10">
+      <a href="/resume.pdf" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-medium text-white backdrop-blur-md transition-colors hover:border-white/30 hover:bg-white/[0.07]">
         Download CV
       </a>
     </PageHero>

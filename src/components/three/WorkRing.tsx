@@ -89,11 +89,11 @@ export function WorkRing() {
     "flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:border-accent hover:text-accent-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-light";
 
   return (
-    <section ref={section} aria-label="Selected work" className="relative overflow-hidden border-t border-white/5 py-16 md:py-24">
+    <section ref={section} id="work" aria-label="Selected work" className="relative scroll-mt-20 overflow-hidden border-t border-white/5 py-16 md:py-24">
       <div aria-hidden className="section-glow absolute inset-0" />
       <div className="relative mx-auto flex max-w-7xl items-end justify-between gap-6 px-6 md:px-10 lg:px-16">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">Selected Work</p>
+          <p className="eyebrow">Selected Work</p>
           <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl"><Words>
             {PROJECTS.length} products, designed &amp; shipped.
           </Words></h2>

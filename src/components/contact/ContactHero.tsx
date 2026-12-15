@@ -11,17 +11,17 @@ export function ContactHero() {
   const webgl = useWebGL();
   return (
     <PageHero
-      eyebrow="Get In Touch"
-      title={<>Let&apos;s build <span className="text-accent-gradient">something great</span> together.</>}
-      description={<>Have a project in mind? Whether it&apos;s a web app, a SaaS platform, a dashboard or an AI-powered tool — fill out the form or reach out directly, and let&apos;s talk about how to bring it to life.</>}
+      eyebrow="Contact"
+      title={<>Let&apos;s build something <span className="text-accent-gradient">worth using.</span></>}
+      description={<>Tell me about the web app, dashboard or tool you have in mind. You&apos;ll get a reply with a plan, a timeline and a quote, usually within a day.</>}
       visual={webgl ? undefined : <ContactVisual />}
       scene={webgl && <DeskView scene={{ set: "contact" }} label="A laptop showing a project chat, next to a clock set to Karachi time and a sealed letter" />}
     >
-      <a href="#contact-form" className="inline-flex items-center gap-2 rounded-xl bg-accent-gradient px-6 py-3 text-sm font-semibold text-white">
-        Send a Message <ArrowRight className="h-4 w-4" />
+      <a href="#contact-form" className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-6 py-3 text-sm font-semibold text-white">
+        Send a message <ArrowRight className="h-4 w-4" />
       </a>
-      <a href={`mailto:${SITE.email}`} className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/10">
-        Email Me
+      <a href={`mailto:${SITE.email}`} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-medium text-white backdrop-blur-md transition-colors hover:border-white/30 hover:bg-white/[0.07]">
+        Email me
       </a>
     </PageHero>
   );

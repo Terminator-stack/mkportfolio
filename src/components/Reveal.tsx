@@ -6,12 +6,13 @@ import { Children, isValidElement, useRef, type ReactNode } from "react";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /** Starting poses. Every one ends flat and sharp, so the layout itself never changes. */
+/* Kept deliberately small: content settles into place rather than flying in. */
 const POSES = {
-  rise: { y: 46, rotateX: 14, scale: 0.97 },
-  left: { x: -70, rotateY: 16 },
-  right: { x: 70, rotateY: -16 },
-  flip: { y: 60, rotateX: -38, scale: 0.94 },
-  zoom: { y: 30, scale: 0.84 },
+  rise: { y: 22 },
+  left: { x: -18 },
+  right: { x: 18 },
+  flip: { y: 26 },
+  zoom: { y: 18, scale: 0.98 },
 } satisfies Record<string, TargetAndTransition>;
 
 export function Reveal({
@@ -33,7 +34,7 @@ export function Reveal({
       <motion.div
         initial={{ opacity: 0, ...POSES[from] }}
         animate={shown ? { opacity: 1, x: 0, y: 0, rotateX: 0, rotateY: 0, scale: 1 } : undefined}
-        transition={{ duration: 0.95, delay, ease }}
+        transition={{ duration: 0.8, delay, ease }}
         style={{ transformPerspective: 1100 }}
         className="h-full"
       >
@@ -76,10 +77,9 @@ export function Words({ children, delay = 0.1 }: { children: ReactNode; delay?: 
         ) : (
           <motion.span
             key={i}
-            initial={{ opacity: 0, y: "0.7em", rotateX: -70 }}
-            animate={shown ? { opacity: 1, y: 0, rotateX: 0 } : undefined}
-            transition={{ duration: 0.7, delay: delay + i * 0.035, ease }}
-            style={{ transformPerspective: 600, transformOrigin: "50% 100%" }}
+            initial={{ opacity: 0, y: "0.3em" }}
+            animate={shown ? { opacity: 1, y: 0 } : undefined}
+            transition={{ duration: 0.65, delay: delay + i * 0.025, ease }}
             className={`inline-block ${part.className ?? ""}`}
           >
             {part.node}
@@ -109,9 +109,9 @@ export function StandUp({ children, className = "", turn = 0 }: { children: Reac
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
   const p = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
-  const rotateX = useTransform(p, [0, 1], [26, 0]);
-  const rotateY = useTransform(p, [0, 1], [turn, 0]);
-  const scale = useTransform(p, [0, 1], [0.9, 1]);
+  const rotateX = useTransform(p, [0, 1], [10, 0]);
+  const rotateY = useTransform(p, [0, 1], [turn / 3, 0]);
+  const scale = useTransform(p, [0, 1], [0.96, 1]);
   return (
     <div ref={ref} className={className}>
       <motion.div style={{ rotateX, rotateY, scale, transformPerspective: 1200 }}>{children}</motion.div>

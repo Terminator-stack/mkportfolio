@@ -23,7 +23,7 @@ export function AboutIntro() {
         </Reveal>
 
         <Reveal delay={0.15} from="right">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+          <p className="eyebrow">
             About Me
           </p>
           <h2 className="font-display mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl"><Words>
@@ -54,7 +54,7 @@ export function AboutIntro() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <MagneticButton
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white"
             >
               Contact Me <ArrowRight className="h-4 w-4" />
             </MagneticButton>
