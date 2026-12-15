@@ -29,9 +29,9 @@ function slideWood(maps: readonly THREE.Texture[], x: number) {
 export function Desk({ focus, fade = [5, 10] }: { focus?: Focus; fade?: [number, number] }) {
   const [near, far] = fade;
   const [map, normalMap, roughnessMap] = useTexture([
-    "/textures/walnut_diffuse_2k.jpg",
-    "/textures/walnut_nor_gl_1k.jpg",
-    "/textures/walnut_rough_1k.jpg",
+    "/textures/walnut_diffuse_2k.webp",
+    "/textures/walnut_nor_gl_1k.webp",
+    "/textures/walnut_rough_1k.webp",
   ]);
   const maps = useMemo(() => tileWood(map, normalMap, roughnessMap), [map, normalMap, roughnessMap]);
   const material = useMemo(() => {

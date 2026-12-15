@@ -140,7 +140,7 @@ export function Stage({
       <Suspense fallback={null}>
         {/* A dim room: one tall window on the left, a soft ceiling bounce, a weak fill behind the viewer. */}
         {/* A real photo studio, captured as an HDRI (Poly Haven, CC0): true reflections on metal, glass and lacquer. */}
-        {room && <Environment files="/hdri/studio_1k.hdr" environmentIntensity={0.45} environmentRotation={[0, 1.2, 0]} />}
+        {room && <Environment files="/hdri/studio_512.hdr" environmentIntensity={0.45} environmentRotation={[0, 1.2, 0]} />}
         {children}
         {composed && <Camera lens={lens} light={!effects} />}
         <Ready onReady={onReady} composed={composed} warm={Boolean(lens)} />

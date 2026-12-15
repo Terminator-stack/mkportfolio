@@ -1,12 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
 
 const CREAM = "text-[#EFEBE3]";
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 const STATS = [
   { value: "9", label: "Products shipped" },
@@ -16,13 +14,8 @@ const STATS = [
 
 const TICKER = ["SaaS platforms", "Admin portals", "AI systems", "Desktop software", "Browser tools", "Lead automation"];
 
-function rise(delay: number, y = 24) {
-  return {
-    initial: { opacity: 0, y },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.9, delay, ease: EASE },
-  };
-}
+/** Entrance in CSS, so it starts with the first paint instead of waiting for the page's JavaScript. */
+const rise = (delay: number) => ({ style: { animationDelay: `${delay}s` } });
 
 /** Editorial hero: the name set huge behind a cut-out portrait, with copy and stats either side. */
 export function Hero() {
@@ -33,13 +26,13 @@ export function Hero() {
         className="relative overflow-hidden bg-[radial-gradient(55%_60%_at_50%_42%,rgba(120,160,20,0.20),transparent_72%)] pt-20"
       >
         <div className="relative mx-auto max-w-[1104px] px-5 md:px-8 lg:px-0">
-          <motion.h1
-            {...rise(0, 40)}
-            className={`font-anton select-none text-center uppercase leading-[0.95] ${CREAM} text-[17.4vw] lg:text-[198px]`}
+          <h1
+            {...rise(0)}
+            className={`hero-rise font-anton select-none text-center uppercase leading-[0.95] ${CREAM} text-[17.4vw] lg:text-[198px]`}
           >
             <span className="sr-only">Full-stack developer </span>
             Mirsub Khan
-          </motion.h1>
+          </h1>
 
           <div className="relative -mt-[13vw] flex flex-col lg:-mt-[118px] lg:grid lg:grid-cols-[330px_1fr_270px] lg:items-end lg:gap-0">
             {/* Portrait first on small screens, centred column on large ones */}
@@ -48,7 +41,7 @@ export function Hero() {
                 aria-hidden
                 className="absolute left-1/2 top-[14%] h-[78%] w-[115%] max-w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(50%_50%_at_50%_50%,rgba(156,230,26,0.24),transparent)]"
               />
-              <motion.div {...rise(0.15, 30)} className="relative h-full aspect-[670/983]">
+              <div {...rise(0.08)} className="hero-rise hero-portrait relative h-full aspect-[670/983]">
                 <Image
                   src="/images/mirsub-cutout.png"
                   alt="Mirsub Khan"
@@ -57,10 +50,10 @@ export function Hero() {
                   sizes="(min-width: 1024px) 440px, 80vw"
                   className="object-contain object-bottom [mask-image:linear-gradient(180deg,#000_72%,transparent_99%)]"
                 />
-              </motion.div>
+              </div>
             </div>
 
-            <motion.div {...rise(0.3)} className="relative z-10 pt-8 lg:order-first lg:pb-14 lg:pt-0">
+            <div {...rise(0.18)} className="hero-rise relative z-10 pt-8 lg:order-first lg:pb-14 lg:pt-0">
               <p className={`font-editorial text-[28px] italic leading-[1.1] tracking-[-0.01em] ${CREAM} lg:text-[30px]`}>
                 Software people actually use.
               </p>
@@ -82,16 +75,16 @@ export function Hero() {
                   Let&apos;s talk
                 </MagneticButton>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.dl {...rise(0.4)} className="relative z-10 pt-8 pb-10 lg:pb-14 lg:pt-0">
+            <dl {...rise(0.26)} className="hero-rise relative z-10 pt-8 pb-10 lg:pb-14 lg:pt-0">
               {STATS.map((s) => (
                 <div key={s.label} className="flex items-center justify-between border-t border-white/10 py-3">
                   <dt className="font-mono-ui order-last text-[10px] uppercase tracking-[0.16em] text-white/55">{s.label}</dt>
                   <dd className="font-anton text-[44px] leading-none text-accent-light">{s.value}</dd>
                 </div>
               ))}
-            </motion.dl>
+            </dl>
           </div>
 
           <div className="font-mono-ui relative z-10 flex items-center justify-between border-t border-white/10 bg-black/60 py-5 text-[10px] uppercase tracking-[0.16em] text-white/45 backdrop-blur-sm">
