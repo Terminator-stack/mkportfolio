@@ -647,3 +647,20 @@ h2:is([class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="te
   .why-icon, .group:hover .why-icon { transform: none; }
   .why-drift, .group:hover .why-drift { transform: none; transition: none; }
 }
+
+/* Home hero entrance. The portrait starts part-visible, so it is there from the first paint. */
+.hero-rise {
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+.hero-portrait {
+  animation-name: hero-portrait;
+}
+@keyframes hero-portrait {
+  from { opacity: 0.4; transform: translateY(24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise { animation: none; }
+}

@@ -31,7 +31,7 @@ function slide(maps: THREE.Texture[], x: number) {
 
 export function WalnutDesk({ focus }: { focus: Focus }) {
   const maps = useTexture(
-    ["/textures/smoked_walnut_veneer_diffuse.jpg", "/textures/smoked_walnut_veneer_nor_gl.jpg", "/textures/smoked_walnut_veneer_rough.jpg"],
+    ["/textures/smoked_walnut_veneer_diffuse.webp", "/textures/smoked_walnut_veneer_nor_gl.webp", "/textures/smoked_walnut_veneer_rough.webp"],
     (t) => repeatWood(t as THREE.Texture[]),
   );
   const material = useMemo(() => {
@@ -102,7 +102,7 @@ function grainLeather(maps: THREE.Texture[]) {
 
 /** Black leather desk mat with a hand-stitched edge. Its top is `DeskMat.height` above the desk. */
 export function DeskMat() {
-  const [normal, rough] = useTexture(["/textures/brown_leather_nor_gl.jpg", "/textures/brown_leather_rough.jpg"], (t) => grainLeather(t as THREE.Texture[]));
+  const [normal, rough] = useTexture(["/textures/brown_leather_nor_gl.webp", "/textures/brown_leather_rough.webp"], (t) => grainLeather(t as THREE.Texture[]));
   const seam = useRef<THREE.InstancedMesh>(null);
   useLayoutEffect(() => {
     const o = new THREE.Object3D();

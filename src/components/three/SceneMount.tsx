@@ -11,8 +11,8 @@ export interface SceneState {
   onReady: () => void;
 }
 
-/** Big shared files, fetched once the page is idle so the first scene does not wait on the network. */
-const WARM = ["/hdri/studio_1k.hdr", "/textures/walnut_diffuse_2k.jpg", "/textures/walnut_nor_gl_1k.jpg", "/textures/walnut_rough_1k.jpg"];
+/** Shared by every lit scene, fetched once the page is idle so the first one does not wait on the network. */
+const WARM = ["/hdri/studio_512.hdr"];
 let warmed = false;
 function warmUp() {
   if (warmed || typeof window === "undefined") return;
