@@ -32,7 +32,7 @@ export function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
         scrolled
-          ? "bg-[#0a0a0a]/55 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/[0.06]"
+          ? "bg-[#0a0a0a]/55 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/[0.06] pocket:bg-[#0a0a0a]/95 pocket:backdrop-filter-none"
           : "bg-transparent border-b border-transparent"
       }`}
     >

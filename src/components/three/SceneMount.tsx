@@ -1,7 +1,7 @@
 "use client";
 
 import { Component, useEffect, useRef, useState, type ReactNode } from "react";
-import { useReducedMotionPref, useWebGL } from "./hooks";
+import { isPocket, usePocket, useReducedMotionPref, useWebGL } from "./hooks";
 
 export interface SceneState {
   /** False while off screen, so the scene stops rendering. */
@@ -42,10 +42,12 @@ class SceneBoundary extends Component<{ onError: () => void; children: ReactNode
 /**
  * Loads a 3D scene only when it is about to scroll into view, pauses it off
  * screen, and shows `fallback` until it is ready or if WebGL is unavailable.
+ * Phones and tablets never load the scene: they get `pocket`, or the fallback when there is none.
  */
 export function SceneMount({
   children,
   fallback,
+  pocket,
   className = "",
   canvasClassName = "inset-0",
   label,
@@ -53,6 +55,8 @@ export function SceneMount({
 }: {
   children: (state: SceneState) => ReactNode;
   fallback?: ReactNode;
+  /** Stand-in for phones and tablets. Must hide itself elsewhere with the `pocket` CSS variant. */
+  pocket?: ReactNode;
   className?: string;
   /** Placement of the canvas layer; negative insets let the scene bleed past its box. */
   canvasClassName?: string;
@@ -67,10 +71,12 @@ export function SceneMount({
   const [failed, setFailed] = useState(false);
   const supported = useWebGL();
   const still = useReducedMotionPref();
+  const onPocket = usePocket();
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    // Asked directly: during hydration `onPocket` still has the server's answer.
+    if (!el || isPocket()) return;
     warmUp();
     const nearIO = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: `${ahead}px 0px` });
     const activeIO = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: "60px" });
@@ -80,18 +86,19 @@ export function SceneMount({
       nearIO.disconnect();
       activeIO.disconnect();
     };
-  }, [ahead]);
+  }, [ahead, onPocket]);
 
-  const use3D = supported && !failed;
+  const use3D = supported && !failed && !onPocket;
   const show = use3D && ready;
 
   return (
-    <div ref={ref} className={`relative ${use3D ? className : "w-full"}`} role={label ? "img" : undefined} aria-label={label}>
+    <div ref={ref} className={`relative ${use3D || (onPocket && pocket) ? className : "w-full"}`} role={label ? "img" : undefined} aria-label={label}>
+      {pocket}
       {fallback && (
         <div
           aria-hidden={show || undefined}
           inert={show || undefined}
-          className={`transition-[opacity,filter] duration-[900ms] ease-out ${show ? "pointer-events-none opacity-0 blur-sm" : "opacity-100"}`}
+          className={`transition-[opacity,filter] duration-[900ms] ease-out ${pocket ? "pocket:hidden" : ""} ${show ? "pointer-events-none opacity-0 blur-sm" : "opacity-100"}`}
         >
           {fallback}
         </div>

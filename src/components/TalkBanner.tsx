@@ -1,12 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
 import { Reveal } from "./Reveal";
 import { SceneMount } from "./three/SceneMount";
+import { Still } from "./three/Still";
 
 const KeyScene = dynamic(() => import("./three/KeyScene"), { ssr: false });
 
@@ -33,6 +35,11 @@ export function TalkBanner({ children, second }: { children: ReactNode; second?:
           </div>
         </div>
         <SceneMount
+          pocket={
+            <Link href="/contact" tabIndex={-1} aria-hidden className="absolute inset-0 hidden pocket:block">
+              <Still name="key" className="[mask-image:linear-gradient(to_bottom,transparent,black_30%)]" />
+            </Link>
+          }
           className="h-64 cursor-pointer sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[58%]"
           canvasClassName="inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_30%)] lg:[mask-image:linear-gradient(to_right,transparent,black_38%)]"
         >

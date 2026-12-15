@@ -4,11 +4,12 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { AnimatePresence, motion, useInView } from "framer-motion";
+import { AnimatePresence, motion, useInView, useMotionValue } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { MarqueeRows } from "../WorkMarquee";
 import { PROJECTS } from "@/data/projects";
 import { Words } from "../Reveal";
+import { PocketRing } from "./PocketRing";
 import { SceneMount } from "./SceneMount";
 import { useReducedMotionPref } from "./hooks";
 
@@ -27,6 +28,7 @@ export function WorkRing() {
   const router = useRouter();
   const [index, setIndex] = useState(0);
   const drag = useRef(0);
+  const swipe = useMotionValue(0);
   const start = useRef<number | null>(null);
   const section = useRef<HTMLElement>(null);
   const inView = useInView(section, { amount: 0.3 });
@@ -53,12 +55,14 @@ export function WorkRing() {
     function move(e: globalThis.PointerEvent) {
       if (start.current === null) return;
       drag.current = (start.current - e.clientX) / 330;
+      swipe.set(drag.current);
     }
     function up() {
       if (start.current === null) return;
       const moved = drag.current;
       start.current = null;
       drag.current = 0;
+      swipe.set(0);
       // Any clear swipe moves at least one panel.
       const steps = Math.abs(moved) > 0.12 ? Math.sign(moved) * Math.max(1, Math.round(Math.abs(moved))) : 0;
       if (steps) setIndex((i) => i + steps);
@@ -71,7 +75,7 @@ export function WorkRing() {
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", up);
     };
-  }, []);
+  }, [swipe]);
 
   function pick(panel: number) {
     const here = mod(index);
@@ -113,6 +117,7 @@ export function WorkRing() {
         className="relative mt-4 cursor-grab touch-pan-y select-none active:cursor-grabbing">
         <SceneMount
           className="h-[340px] sm:h-[440px] lg:h-[540px]"
+          pocket={<PocketRing covers={COVERS} index={index} drag={swipe} onPick={pick} still={still} />}
           fallback={
             <div className="flex h-[340px] items-center sm:h-[440px] lg:h-[540px]">
               <MarqueeRows />

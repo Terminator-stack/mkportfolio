@@ -16,6 +16,24 @@ export function useReducedMotionPref() {
   );
 }
 
+/** Phones and tablets. Keep in step with the `pocket` variant in globals.css. */
+const POCKET = "(pointer: coarse) and (max-width: 1023px)";
+
+export const isPocket = () => window.matchMedia(POCKET).matches;
+
+/** On these, photographs stand in for the live 3D scenes. `false` on the server, so use the CSS variant for markup. */
+export function usePocket() {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia(POCKET);
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
+    },
+    isPocket,
+    () => false,
+  );
+}
+
 let webgl: boolean | undefined;
 function detectWebGL() {
   if (webgl === undefined) {

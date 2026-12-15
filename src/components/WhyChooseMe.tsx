@@ -8,6 +8,7 @@ import { PROJECTS } from "@/data/projects";
 import { Reveal, Words } from "./Reveal";
 import { TiltCard } from "./TiltCard";
 import { Monogram } from "@/components/Monogram";
+import { isPocket } from "./three/hooks";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const ALSO = ["Scalable Architecture", "AI Integration", "SEO Optimized", "Clean Code", "Modern Technologies", "Long-Term Support", "Business-Oriented Solutions"];
@@ -178,16 +179,19 @@ function useIgnition(fill: number, run: boolean, still: boolean) {
   useEffect(() => {
     if (!run) return;
     busy.current = true;
+    // Every new value redraws the whole dial, so phones move it in coarser steps.
+    const steps = isPocket() ? 30 : 600;
+    const snap = (v: number) => (v >= 1 ? 1 : Math.round(v * steps) / steps);
     const needle = animate(0, still ? fill : [0, 1, fill], {
       duration: still ? 0 : 2.3,
       times: still ? undefined : [0, 0.42, 1],
       ease: still ? undefined : ["easeInOut", [0.34, 1.3, 0.5, 1]],
-      onUpdate: (v) => setLevel(Math.min(1, Math.max(0, v))),
+      onUpdate: (v) => setLevel(snap(Math.max(0, v))),
       onComplete: () => {
         busy.current = false;
       },
     });
-    const number = animate(0, 1, { duration: still ? 0 : 1.5, delay: still ? 0 : 0.8, ease, onUpdate: setCount });
+    const number = animate(0, 1, { duration: still ? 0 : 1.5, delay: still ? 0 : 0.8, ease, onUpdate: (v) => setCount(snap(v)) });
     return () => {
       needle.stop();
       number.stop();

@@ -28,7 +28,7 @@ export function PortfolioHero() {
       visual={webgl ? undefined : <PortfolioVisual />}
       scene={webgl && (
         <div className="max-xl:relative max-xl:pb-24">
-          <DeskView scene={{ set: "portfolio", covers: COVERS, index }} label={`A laptop on a desk showing ${project.title}`} />
+          <DeskView scene={{ set: "portfolio", covers: COVERS, index }} photo={`work-${project.slug}`} label={`A laptop on a desk showing ${project.title}`} />
           <div className="absolute bottom-6 right-6 z-20 flex items-center gap-3 rounded-2xl border border-white/15 bg-black/55 p-2.5 pl-4 backdrop-blur-xl max-sm:left-6 md:right-10">
             <p aria-live="polite" className="mr-2 text-sm font-semibold text-white max-sm:flex-1">
               <Link href={`/portfolio/${project.slug}`} className="transition-colors hover:text-accent">
