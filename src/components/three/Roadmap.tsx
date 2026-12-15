@@ -7,7 +7,8 @@ import { AnimatePresence, useMotionValueEvent, useScroll, useTransform, motion, 
 import { ROADMAP, type RoadmapStep } from "@/data/roadmap";
 import { Reveal, Words } from "../Reveal";
 import { SceneMount } from "./SceneMount";
-import { useReducedMotionPref, useWebGL } from "./hooks";
+import { RoadmapStills } from "./RoadmapStills";
+import { usePocket, useReducedMotionPref, useWebGL } from "./hooks";
 
 const RoadmapScene = dynamic(() => import("./RoadmapScene"), { ssr: false });
 
@@ -29,6 +30,12 @@ const card: Variants = {
   hidden: { opacity: 0, y: 34, rotateX: 12, filter: "blur(10px)" },
   show: { opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)", transition: { duration: 0.75, ease: EASE, staggerChildren: 0.06, delayChildren: 0.08 } },
   gone: { opacity: 0, y: -22, filter: "blur(8px)", transition: { duration: 0.3, ease: "easeIn" } },
+};
+/** Without the blur, which phones redraw on every frame. */
+const pocketCard: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE, staggerChildren: 0.04 } },
+  gone: { opacity: 0, y: -16, transition: { duration: 0.2, ease: "easeIn" } },
 };
 const line: Variants = {
   hidden: { opacity: 0, y: 14 },
@@ -87,8 +94,10 @@ function RoadmapList() {
 function RoadmapJourney() {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const onPocket = usePocket();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const fill = useTransform(scrollYProgress, (p) => toStop(p) / LAST);
+  const travel = useTransform(scrollYProgress, toStop);
+  const fill = useTransform(travel, (t) => t / LAST);
   useMotionValueEvent(scrollYProgress, "change", (p) => setActive(Math.round(toStop(p))));
 
   function goTo(i: number) {
@@ -113,7 +122,7 @@ function RoadmapJourney() {
 
       <div ref={ref} style={{ height: `${SPAN * 48 + 70}vh` }} className="relative">
         <div className="sticky top-0 h-svh overflow-clip">
-          <SceneMount className="h-full" ahead={4200}>
+          <SceneMount className="h-full" ahead={4200} pocket={<div className="hidden pocket:block"><RoadmapStills travel={travel} /></div>}>
             {(state) => (
               <RoadmapScene
                 {...state}
@@ -134,7 +143,7 @@ function RoadmapJourney() {
                   i === active ? (
                     <motion.article
                       key={step.title}
-                      variants={card}
+                      variants={onPocket ? pocketCard : card}
                       initial="hidden"
                       animate="show"
                       exit="gone"
@@ -200,5 +209,6 @@ function RoadmapJourney() {
 export function Roadmap() {
   const webgl = useWebGL();
   const still = useReducedMotionPref();
-  return webgl && !still ? <RoadmapJourney /> : <RoadmapList />;
+  const onPocket = usePocket();
+  return (webgl || onPocket) && !still ? <RoadmapJourney /> : <RoadmapList />;
 }

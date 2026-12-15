@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Phones and tablets, where photographs stand in for the live 3D. Keep in step with usePocket() in three/hooks.ts. */
+@custom-variant pocket (@media (pointer: coarse) and (max-width: 1023px));
+
 :root {
   --background: #080808;
   --surface: #101010;
@@ -494,18 +497,23 @@ h2:is([class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="te
 }
 .why-scan {
   position: absolute;
-  inset: 0 -0.75rem auto;
+  inset: 0 -0.75rem;
   z-index: 20;
+  pointer-events: none;
+  animation: why-scan 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.why-scan::before {
+  content: "";
+  display: block;
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(206, 255, 120, 0.9), transparent);
   box-shadow: 0 0 18px 3px rgba(156, 230, 26, 0.35);
-  animation: why-scan 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 @keyframes why-scan {
-  0% { top: 0; opacity: 0; }
+  0% { transform: none; opacity: 0; }
   8% { opacity: 1; }
   42% { opacity: 1; }
-  50%, 100% { top: 100%; opacity: 0; }
+  50%, 100% { transform: translateY(100%); opacity: 0; }
 }
 /* A locked row refuses as the check reaches it. */
 .why-row:not([data-own]) {
@@ -550,29 +558,36 @@ h2:is([class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="te
   position: absolute;
   top: -1px;
   left: 0;
+  right: 46px;
+  opacity: 0;
+  animation: why-signal 7.8s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+.why-signal::before {
+  content: "";
+  display: block;
   width: 46px;
   height: 3px;
   border-radius: 9999px;
   background: linear-gradient(90deg, transparent, #9ce61a 70%, #f4ffd9);
   filter: drop-shadow(0 0 6px rgba(156, 230, 26, 0.9));
-  opacity: 0;
-  animation: why-signal 7.8s cubic-bezier(0.6, 0, 0.3, 1) infinite;
 }
 .why-reply {
-  transform-origin: center;
   animation-name: why-reply;
 }
+.why-reply::before {
+  transform: scaleX(-1);
+}
 @keyframes why-signal {
-  0%, 5% { left: 0; opacity: 0; }
+  0%, 5% { transform: none; opacity: 0; }
   7% { opacity: 1; }
   15% { opacity: 1; }
-  17%, 100% { left: calc(100% - 46px); opacity: 0; }
+  17%, 100% { transform: translateX(100%); opacity: 0; }
 }
 @keyframes why-reply {
-  0%, 34% { left: calc(100% - 46px); opacity: 0; transform: scaleX(-1); }
+  0%, 34% { transform: translateX(100%); opacity: 0; }
   36% { opacity: 1; }
   44% { opacity: 1; }
-  46%, 100% { left: 0; opacity: 0; transform: scaleX(-1); }
+  46%, 100% { transform: none; opacity: 0; }
 }
 .why-ring {
   position: absolute;
@@ -646,6 +661,12 @@ h2:is([class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="te
   .why-scan, .why-ring, .why-glint, .why-comet, .why-typing, .why-signal { display: none; }
   .why-icon, .group:hover .why-icon { transform: none; }
   .why-drift, .group:hover .why-drift { transform: none; transition: none; }
+}
+
+/* Large soft glows and the light around each card repaint too much for a phone. */
+@media (pointer: coarse) and (max-width: 1023px) {
+  .why-aurora, .why-breathe, .why-row:not([data-own]) { animation: none; }
+  .why-comet { display: none; }
 }
 
 /* Home hero entrance. The portrait starts part-visible, so it is there from the first paint. */

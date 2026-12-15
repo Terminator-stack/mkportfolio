@@ -48,7 +48,7 @@ export function DeviceShowcase({
           {(state) => <DeskScene {...state} set="case" screen={screen} tall={tall} mobile={mobile} turn={turn} />}
         </SceneMount>
       </div>
-      <p className="relative mt-4 text-center text-sm text-muted">Drag to look around the desk</p>
+      <p className="pocket:hidden relative mt-4 text-center text-sm text-muted">Drag to look around the desk</p>
     </div>
   );
 }
