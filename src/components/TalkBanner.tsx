@@ -12,6 +12,8 @@ import { Still } from "./three/Still";
 
 const KeyScene = dynamic(() => import("./three/KeyScene"), { ssr: false });
 
+const FADE = "[mask-image:linear-gradient(to_bottom,transparent,black_30%)] lg:[mask-image:linear-gradient(to_right,transparent,black_38%)]";
+
 /** Closing banner: text on the left, a "Let's talk" return key on the right that presses along with the button. */
 export function TalkBanner({ children, second }: { children: ReactNode; second?: { href: string; label: string } }) {
   const router = useRouter();
@@ -37,11 +39,11 @@ export function TalkBanner({ children, second }: { children: ReactNode; second?:
         <SceneMount
           pocket={
             <Link href="/contact" tabIndex={-1} aria-hidden className="absolute inset-0 hidden pocket:block">
-              <Still name="key" className="[mask-image:linear-gradient(to_bottom,transparent,black_30%)]" />
+              <Still name="key" className={FADE} />
             </Link>
           }
           className="h-64 cursor-pointer sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[58%]"
-          canvasClassName="inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_30%)] lg:[mask-image:linear-gradient(to_right,transparent,black_38%)]"
+          canvasClassName={`inset-0 ${FADE}`}
         >
           {(state) => <KeyScene {...state} held={held} onPress={() => router.push("/contact")} />}
         </SceneMount>

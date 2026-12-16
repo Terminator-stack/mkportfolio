@@ -1,7 +1,23 @@
 @import "tailwindcss";
 
-/* Phones and tablets, where photographs stand in for the live 3D. Keep in step with usePocket() in three/hooks.ts. */
-@custom-variant pocket (@media (pointer: coarse) and (max-width: 1023px));
+/* Phones, tablets and slower computers (`data-lite`, set in layout.tsx), where photographs stand in for the live 3D.
+   Keep in step with usePocket() in three/hooks.ts. */
+@custom-variant pocket {
+  @media (pointer: coarse) and (max-width: 1023px) {
+    @slot;
+  }
+  &:where([data-lite] *) {
+    @slot;
+  }
+}
+/* The same, only on a wide screen, where those devices keep the desktop layout. */
+@custom-variant lite-wide {
+  @media (min-width: 1024px) {
+    &:where([data-lite] *) {
+      @slot;
+    }
+  }
+}
 
 :root {
   --background: #080808;
@@ -202,6 +218,19 @@ html.lenis body {
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 140px 140px;
+}
+
+/* Slower computers: these make the browser blend the whole window again on every scrolled frame. */
+[data-lite] .film-grain,
+[data-lite] .why-comet {
+  display: none;
+}
+[data-lite] :is(.why-aurora, .why-breathe, .why-row:not([data-own])) {
+  animation: none;
+}
+[data-lite] * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 /* Selected-work marquee */
@@ -665,7 +694,7 @@ h2:is([class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="te
 /* Large soft glows and the light around each card repaint too much for a phone. */
 @media (pointer: coarse) and (max-width: 1023px) {
   .why-aurora, .why-breathe, .why-row:not([data-own]) { animation: none; }
-  .why-comet { display: none; }
+  .why-comet, .film-grain { display: none; }
 }
 
 /* Home hero entrance. The portrait starts part-visible, so it is there from the first paint. */

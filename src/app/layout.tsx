@@ -5,6 +5,7 @@ import { PageMotion } from "@/components/PageMotion";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
+import { TIER_SCRIPT } from "@/lib/tier";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -136,6 +137,7 @@ export default function RootLayout({
       className={`${inter.variable} ${geist.variable} ${serif.variable} ${anton.variable} ${mono.variable} h-full antialiased`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: TIER_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

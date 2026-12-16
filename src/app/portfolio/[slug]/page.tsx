@@ -180,6 +180,7 @@ export default async function CaseStudyPage({
                     screen={project.fullPage ?? project.cover}
                     tall={Boolean(project.fullPage)}
                     mobile={project.mobile}
+                    photo={`case-${project.slug}`}
                     label={`${project.title} shown on a laptop${project.mobile ? " and phone" : ""}`}
                     fallback={
                       <BrowserFrame

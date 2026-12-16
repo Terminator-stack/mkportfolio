@@ -19,7 +19,11 @@ export function useReducedMotionPref() {
 /** Phones and tablets. Keep in step with the `pocket` variant in globals.css. */
 const POCKET = "(pointer: coarse) and (max-width: 1023px)";
 
-export const isPocket = () => window.matchMedia(POCKET).matches;
+/** Slower computers, marked before the first paint by the script in layout.tsx. */
+export const isLite = () => "lite" in document.documentElement.dataset;
+
+/** Phones, tablets and slower computers. */
+export const isPocket = () => isLite() || window.matchMedia(POCKET).matches;
 
 /** On these, photographs stand in for the live 3D scenes. `false` on the server, so use the CSS variant for markup. */
 export function usePocket() {
@@ -36,6 +40,8 @@ export function usePocket() {
 
 let webgl: boolean | undefined;
 function detectWebGL() {
+  // Photographs are used there, so there is no reason to start the graphics engine just to ask.
+  if (isPocket()) return true;
   if (webgl === undefined) {
     try {
       const gl = document.createElement("canvas").getContext("webgl2");
