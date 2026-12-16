@@ -104,7 +104,7 @@ function Board({ held, onPress, still }: { held: boolean; onPress: () => void; s
 /** Close-up of a keyboard whose return key says "Let's talk". `held` presses it from outside. */
 export default function KeyScene({ active, still, onReady, held, onPress }: SceneState & { held: boolean; onPress: () => void }) {
   return (
-    <Stage active={active} still={still} onReady={onReady} camera={{ position: [0, 6, 6], fov: 28, near: 0.5, far: 60 }}>
+    <Stage shadowsEvery={4} active={active} still={still} onReady={onReady} camera={{ position: [0, 6, 6], fov: 28, near: 0.5, far: 60 }}>
       <WindowLight />
       <Desk fade={[4, 8]} />
       <Board held={held} onPress={onPress} still={still} />

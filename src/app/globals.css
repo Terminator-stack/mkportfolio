@@ -206,6 +206,7 @@ html.lenis body {
 
 /* Slower computers: these make the browser blend the whole window again on every scrolled frame. */
 [data-lite] .film-grain,
+[data-lite] .blur-3xl,
 [data-lite] .why-comet {
   display: none;
 }

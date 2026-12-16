@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from "rea
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { useTexture } from "./textures";
+import { isLite } from "./hooks";
 import type { Focus } from "./desk";
 
 /*
@@ -196,10 +197,16 @@ export function WindowSun({ focus, day, moving }: { focus: Focus; day: RefObject
   }, []);
   const drawn = useRef<{ map: THREE.Texture | null; x: number }>({ map: null, x: 0 });
   useEffect(() => () => texture.dispose(), [texture]);
-  useFrame(() => {
+  const n = useRef(0);
+  useFrame(({ gl }) => {
     const l = light.current;
     if (!l) return;
-    l.shadow.autoUpdate = moving();
+    if (isLite()) {
+      // The light, its window pattern and the shadows move together, a few times a second.
+      gl.shadowMap.autoUpdate = l.shadow.autoUpdate = false;
+      if (n.current++ % 6 || !moving()) return;
+      gl.shadowMap.needsUpdate = l.shadow.needsUpdate = true;
+    } else l.shadow.autoUpdate = moving();
     // Snapped to the shadow grid so edges do not crawl while the camera travels.
     const x = Math.round(focus.current.x / TEXEL) * TEXEL;
     l.position.set(FROM.x + x, FROM.y, FROM.z);
@@ -229,7 +236,7 @@ export function WindowSun({ focus, day, moving }: { focus: Focus; day: RefObject
         decay={0}
         intensity={7}
         castShadow
-        shadow-mapSize={[2048, 2048]}
+        shadow-mapSize={isLite() ? [1024, 1024] : [2048, 2048]}
         shadow-radius={4}
         shadow-bias={-0.0002}
         shadow-normalBias={0.02}

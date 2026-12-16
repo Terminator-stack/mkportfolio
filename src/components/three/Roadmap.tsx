@@ -8,7 +8,7 @@ import { ROADMAP, type RoadmapStep } from "@/data/roadmap";
 import { Reveal, Words } from "../Reveal";
 import { SceneMount } from "./SceneMount";
 import { RoadmapStills } from "./RoadmapStills";
-import { usePocket, useReducedMotionPref } from "./hooks";
+import { isLite, usePocket, useReducedMotionPref } from "./hooks";
 
 const RoadmapScene = dynamic(() => import("./RoadmapScene"), { ssr: false });
 
@@ -31,7 +31,7 @@ const card: Variants = {
   show: { opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)", transition: { duration: 0.75, ease: EASE, staggerChildren: 0.06, delayChildren: 0.08 } },
   gone: { opacity: 0, y: -22, filter: "blur(8px)", transition: { duration: 0.3, ease: "easeIn" } },
 };
-/** Without the blur, which phones redraw on every frame. */
+/** Without the blur, which phones and slower computers redraw on every frame. */
 const pocketCard: Variants = {
   hidden: { opacity: 0, y: 24 },
   show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE, staggerChildren: 0.04 } },
@@ -94,7 +94,7 @@ function RoadmapList() {
 function RoadmapJourney() {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const onPocket = usePocket();
+  const plain = usePocket() || isLite();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const travel = useTransform(scrollYProgress, toStop);
   const fill = useTransform(travel, (t) => t / LAST);
@@ -143,7 +143,7 @@ function RoadmapJourney() {
                   i === active ? (
                     <motion.article
                       key={step.title}
-                      variants={onPocket ? pocketCard : card}
+                      variants={plain ? pocketCard : card}
                       initial="hidden"
                       animate="show"
                       exit="gone"

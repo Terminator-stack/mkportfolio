@@ -20,7 +20,7 @@ export function useReducedMotionPref() {
 const POCKET = "(pointer: coarse) and (max-width: 1023px)";
 
 /** Slower computers, marked before the first paint by the script in layout.tsx. They run the live 3D without its camera effects. */
-export const isLite = () => "lite" in document.documentElement.dataset;
+export const isLite = () => typeof document !== "undefined" && "lite" in document.documentElement.dataset;
 
 export const isPocket = () => window.matchMedia(POCKET).matches;
 
@@ -77,11 +77,14 @@ const REST = 160;
 let scrolledAt = -REST;
 if (typeof window !== "undefined") window.addEventListener("scroll", () => (scrolledAt = performance.now()), { passive: true });
 
+/** True while the page moves, and for a moment after. */
+export const scrolling = () => performance.now() - scrolledAt < REST;
+
 /** Resolves in a free moment while the page is not being scrolled. Loading work waits on it between small steps. */
 export async function calm() {
   for (;;) {
     await new Promise<void>((done) => ("requestIdleCallback" in window ? window.requestIdleCallback(() => done(), { timeout: 200 }) : setTimeout(done, 16)));
-    if (performance.now() - scrolledAt > REST) return;
+    if (!scrolling()) return;
     await new Promise((done) => setTimeout(done, 60));
   }
 }

@@ -7,7 +7,8 @@ import { Bloom, DepthOfField, EffectComposer, N8AO, Noise, SMAA, ToneMapping, Vi
 import { BlendFunction, ToneMappingMode, type DepthOfFieldEffect } from "postprocessing";
 import * as THREE from "three";
 import type { SceneState } from "./SceneMount";
-import { calm, inTurn, isLite } from "./hooks";
+import { calm, inTurn, isLite, scrolling } from "./hooks";
+import { FLOOR, budget, dropLacquer } from "./lite";
 
 /** Longest stretch of work, in ms, between two pauses that let the page breathe. */
 const SLICE = 8;
@@ -24,6 +25,18 @@ function texturesIn(scene: THREE.Object3D) {
   return [...found];
 }
 
+/** Waits until the graphics card has finished what it was given, so the page's own drawing never queues behind it. */
+async function drained(gl: WebGL2RenderingContext) {
+  const fence = gl.fenceSync?.(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+  if (!fence) return;
+  gl.flush();
+  for (let i = 0; i < 60; i++) {
+    await new Promise((done) => setTimeout(done, 8));
+    if (gl.isContextLost() || gl.clientWaitSync(fence, 0, 0) !== gl.TIMEOUT_EXPIRED) break;
+  }
+  gl.deleteSync(fence);
+}
+
 /**
  * Hands the whole scene to the graphics card before it is shown: shaders, then textures, then every shape, hidden
  * ones included. Done in small steps while the page rests, so neither the loading nor the first look stutters.
@@ -37,6 +50,7 @@ async function prepare(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: THRE
     let until = 0;
     for (const item of items) {
       if (performance.now() > until) {
+        if (until) await drained(gl.getContext() as WebGL2RenderingContext);
         await calm();
         until = performance.now() + SLICE;
       }
@@ -57,7 +71,10 @@ async function prepare(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: THRE
     into(() => (compiled = gl.compileAsync(scene, camera)));
     await compiled;
   }
-  await each(texturesIn(scene), (t) => gl.initTexture(t));
+  await each(texturesIn(scene), (t) => {
+    if (isLite()) t.anisotropy = Math.min(t.anisotropy, 4);
+    gl.initTexture(t);
+  });
   // Drawn one by one into a corner of the hidden canvas.
   const shadows = gl.shadowMap.autoUpdate;
   await each(meshes, (mesh) => {
@@ -109,13 +126,51 @@ function Shown({ onShown }: { onShown: () => void }) {
   return null;
 }
 
-/** Shadows are the dearest part of a frame: slower computers redraw them every third one. */
-function Shadows() {
+/** Shadows are the dearest part of a frame: slower computers redraw them only every so often. */
+function Shadows({ every }: { every: number }) {
   const n = useRef(0);
   useFrame(({ gl }) => {
     gl.shadowMap.autoUpdate = false;
-    gl.shadowMap.needsUpdate = n.current++ % 3 === 0;
+    if (n.current++ % every === 0) gl.shadowMap.needsUpdate = true;
   });
+  return null;
+}
+
+/**
+ * Draws the scene on slower computers: every frame while the page scrolls, every other one at rest, so there is
+ * always room for the next scroll. If frames still come late, it gives up some sharpness.
+ */
+function Pace({ running }: { running: boolean }) {
+  const get = useThree((s) => s.get);
+  const advance = useThree((s) => s.advance);
+  useEffect(() => {
+    if (!running) return;
+    let quality = 1;
+    let late = 0;
+    let n = 0;
+    let last = performance.now();
+    let id = requestAnimationFrame(function tick(now) {
+      id = requestAnimationFrame(tick);
+      const gap = now - last;
+      last = now;
+      const moving = scrolling();
+      if (!moving && n++ % 2) return;
+      const { gl, size, clock } = get();
+      if (moving) {
+        // Long gaps are the page loading or the tab returning, not slow drawing.
+        late = gap > 24 && gap < 120 ? late + 1 : Math.max(0, late - 0.5);
+        if (late > 12) {
+          late = 0;
+          quality = Math.max(0.6, quality * 0.85);
+        }
+      }
+      const sharp = Math.max(FLOOR, budget(size.width, size.height) * quality);
+      if (Math.abs(gl.getPixelRatio() - sharp) > 0.01) gl.setPixelRatio(sharp);
+      // Time stands still while the scene is off screen.
+      advance(clock.elapsedTime + Math.min(0.1, Math.max(0.001, (moving ? gap : gap * 2) / 1000)));
+    });
+    return () => cancelAnimationFrame(id);
+  }, [running, get, advance]);
   return null;
 }
 
@@ -161,18 +216,24 @@ export function Stage({
   room = true,
   lens,
   complete = true,
+  shadowsEvery = 30,
 }: SceneState & {
   /** Point the lens focuses on. Nearer and farther things fall out of focus, as in a photo. */
   lens?: RefObject<THREE.Vector3>;
   /** False while the scene is still adding objects. */
   complete?: boolean;
+  /** Slower computers redraw shadows once in this many frames. 0 when the scene does it itself. */
+  shadowsEvery?: number;
   camera: CanvasProps["camera"];
   children: ReactNode;
   /** Off for scenes whose materials ignore light. */
   room?: boolean;
 }) {
-  const [lite] = useState(isLite);
-  const [dpr, setDpr] = useState(lite ? 1 : 1.75);
+  const [lite] = useState(() => {
+    if (isLite()) dropLacquer();
+    return isLite();
+  });
+  const [dpr, setDpr] = useState(1.75);
   // Slow devices drop the camera effects before they drop resolution.
   const [effects, setEffects] = useState(!lite);
   // Scenes with a lens always draw through the composer: leaving it would recompile every shader mid-scroll.
@@ -182,21 +243,22 @@ export function Stage({
     <Canvas
       // Layout size, not the on-screen one, so a reveal that scales the card cannot shrink the picture.
       resize={{ offsetSize: true }}
-      dpr={[Math.min(1, dpr), dpr]}
+      dpr={lite ? 1 : [Math.min(1, dpr), dpr]}
       camera={camera}
       shadows="percentage"
-      frameloop={!prepared ? "never" : still ? "demand" : active ? "always" : "never"}
+      frameloop={!prepared || (lite && !still) ? "never" : still ? "demand" : active ? "always" : "never"}
       gl={{ antialias: lite || !lens, alpha: true, powerPreference: "high-performance", toneMapping: composed ? THREE.NoToneMapping : THREE.NeutralToneMapping }}
       style={{ touchAction: "pan-y" }}
     >
-      <PerformanceMonitor bounds={(hz) => (lite ? [28, 55] : lens ? [34, 58] : hz > 100 ? [60, 100] : [40, 60])} onDecline={() => (effects ? setEffects(false) : setDpr((d) => (d > 1 ? 1 : 0.8)))} />
+      {!lite && <PerformanceMonitor bounds={(hz) => (lens ? [34, 58] : hz > 100 ? [60, 100] : [40, 60])} onDecline={() => (effects ? setEffects(false) : setDpr((d) => (d > 1 ? 1 : 0.8)))} />}
       <Suspense fallback={null}>
         {/* A dim room: one tall window on the left, a soft ceiling bounce, a weak fill behind the viewer. */}
         {/* A real photo studio, captured as an HDRI (Poly Haven, CC0): true reflections on metal, glass and lacquer. */}
         {room && <Environment files="/hdri/studio_512.hdr" environmentIntensity={0.45} environmentRotation={[0, 1.2, 0]} />}
         {children}
         {composed && <Camera lens={lens} light={!effects} />}
-        {lite && <Shadows />}
+        {lite && shadowsEvery > 0 && <Shadows every={shadowsEvery} />}
+        {lite && !still && <Pace running={prepared && active} />}
         {complete && <Ready onReady={() => setPrepared(true)} composed={composed} />}
         {prepared && <Shown onShown={onReady} />}
       </Suspense>

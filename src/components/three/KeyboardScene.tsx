@@ -173,7 +173,7 @@ export default function KeyboardScene({ active, still, onReady, tools, onActive 
   const w = cols * PITCH + 0.26;
   const d = rows * PITCH + 0.26;
   return (
-    <Stage active={active} still={still} onReady={onReady} camera={{ position: [0, 8, 8], fov: 28, near: 0.5, far: 60 }}>
+    <Stage shadowsEvery={4} active={active} still={still} onReady={onReady} camera={{ position: [0, 8, 8], fov: 28, near: 0.5, far: 60 }}>
       <Viewer cols={cols} rows={rows} still={still} />
       <WindowLight />
       <Desk fade={cols > 3 ? [3.4, 7] : [3.8, 7]} />
