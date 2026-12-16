@@ -130,9 +130,9 @@ export const PROJECTS: CaseStudy[] = [
     tags: ["Game Launcher", "Minecraft", "Desktop Software", "Forge & Fabric", "Next.js"],
     liveUrl: "https://swordyslauncher.vercel.app/",
     displayUrl: "swordyslauncher.vercel.app",
-    cover: "/projects/swordyslauncher/cover.jpg",
-    mobile: "/projects/swordyslauncher/mobile.jpg",
-    fullPage: "/projects/swordyslauncher/full.jpg",
+    cover: "/projects/swordyslauncher/cover-2.jpg",
+    mobile: "/projects/swordyslauncher/mobile-2.jpg",
+    fullPage: "/projects/swordyslauncher/full-2.jpg",
     featured: true,
     problem:
       "Minecraft players juggle versions, mod loaders and broken mod folders before they can even start playing, and most launchers feel dated and heavy.",
@@ -153,12 +153,12 @@ export const PROJECTS: CaseStudy[] = [
     ],
     results: [
       { label: "Mod loaders supported", value: "2" },
-      { label: "Current beta", value: "v1.2.8" },
+      { label: "Current beta", value: "v1.2.12" },
       { label: "Platform", value: "Windows" },
     ],
     gallery: [
-      { alt: "Swordy's Launcher landing page with the launcher screenshot", src: "/projects/swordyslauncher/cover.jpg" },
-      { alt: "Swordy's Launcher on a phone", src: "/projects/swordyslauncher/mobile.jpg" },
+      { alt: "Swordy's Launcher landing page", src: "/projects/swordyslauncher/cover-2.jpg" },
+      { alt: "Swordy's Launcher on a phone", src: "/projects/swordyslauncher/mobile-2.jpg" },
     ],
   },
   {
@@ -173,7 +173,7 @@ export const PROJECTS: CaseStudy[] = [
     liveUrl: "https://air-for-share-beta.vercel.app",
     displayUrl: "air-for-share-beta.vercel.app",
     cover: "/projects/droplink/cover.jpg",
-    mobile: "/projects/droplink/mobile.jpg",
+    mobile: "/projects/droplink/mobile-2.jpg",
     featured: true,
     problem:
       "Moving a file or a link from a phone to a laptop still means emailing yourself, logging into a chat app or hunting for a cable.",
@@ -199,7 +199,7 @@ export const PROJECTS: CaseStudy[] = [
     ],
     gallery: [
       { alt: "DropLink shared transfer room", src: "/projects/droplink/cover.jpg" },
-      { alt: "DropLink on a phone", src: "/projects/droplink/mobile.jpg" },
+      { alt: "DropLink on a phone", src: "/projects/droplink/mobile-2.jpg" },
     ],
   },
   {
@@ -214,7 +214,7 @@ export const PROJECTS: CaseStudy[] = [
     liveUrl: "https://stockroom-demo-hazel.vercel.app",
     displayUrl: "stockroom-demo-hazel.vercel.app",
     cover: "/projects/stockroom/cover.jpg",
-    mobile: "/projects/stockroom/mobile.jpg",
+    mobile: "/projects/stockroom/mobile-2.jpg",
     featured: true,
     problem:
       "Small shops track stock in notebooks and spreadsheets, so they find out something is sold out only when a customer asks for it.",
@@ -240,7 +240,7 @@ export const PROJECTS: CaseStudy[] = [
     ],
     gallery: [
       { alt: "Stockroom inventory overview", src: "/projects/stockroom/cover.jpg" },
-      { alt: "Stockroom on a phone", src: "/projects/stockroom/mobile.jpg" },
+      { alt: "Stockroom on a phone", src: "/projects/stockroom/mobile-2.jpg" },
     ],
   },
   {
@@ -291,7 +291,7 @@ export const PROJECTS: CaseStudy[] = [
     liveUrl: "https://cv-craft-rho.vercel.app/",
     displayUrl: "cv-craft-rho.vercel.app",
     cover: "/projects/cv-craft/cover.jpg",
-    mobile: "/projects/cv-craft/mobile.jpg",
+    mobile: "/projects/cv-craft/mobile-2.jpg",
     fullPage: "/projects/cv-craft/full.jpg",
     featured: false,
     problem:
@@ -313,7 +313,7 @@ export const PROJECTS: CaseStudy[] = [
     ],
     gallery: [
       { alt: "CV Craft editor with live preview", src: "/projects/cv-craft/cover.jpg" },
-      { alt: "CV Craft on a phone", src: "/projects/cv-craft/mobile.jpg" },
+      { alt: "CV Craft on a phone", src: "/projects/cv-craft/mobile-2.jpg" },
     ],
   },
   {
@@ -328,7 +328,7 @@ export const PROJECTS: CaseStudy[] = [
     liveUrl: "https://fiile-x.vercel.app/",
     displayUrl: "fiile-x.vercel.app",
     cover: "/projects/fiile-x/cover.jpg",
-    mobile: "/projects/fiile-x/mobile.jpg",
+    mobile: "/projects/fiile-x/mobile-2.jpg",
     fullPage: "/projects/fiile-x/full.jpg",
     featured: false,
     problem:
@@ -350,7 +350,7 @@ export const PROJECTS: CaseStudy[] = [
     ],
     gallery: [
       { alt: "Fiile-X tool dashboard", src: "/projects/fiile-x/cover.jpg" },
-      { alt: "Fiile-X on a phone", src: "/projects/fiile-x/mobile.jpg" },
+      { alt: "Fiile-X on a phone", src: "/projects/fiile-x/mobile-2.jpg" },
     ],
   },
   {
@@ -365,7 +365,7 @@ export const PROJECTS: CaseStudy[] = [
     liveUrl: "https://skincare-two-blush.vercel.app",
     displayUrl: "skincare-two-blush.vercel.app",
     cover: "/projects/aster-moss/cover.jpg",
-    mobile: "/projects/aster-moss/mobile.jpg",
+    mobile: "/projects/aster-moss/mobile-2.jpg",
     fullPage: "/projects/aster-moss/full.jpg",
     featured: false,
     problem:
@@ -387,7 +387,7 @@ export const PROJECTS: CaseStudy[] = [
     ],
     gallery: [
       { alt: "Aster & Moss homepage", src: "/projects/aster-moss/cover.jpg" },
-      { alt: "Aster & Moss on a phone", src: "/projects/aster-moss/mobile.jpg" },
+      { alt: "Aster & Moss on a phone", src: "/projects/aster-moss/mobile-2.jpg" },
     ],
   },
 ];

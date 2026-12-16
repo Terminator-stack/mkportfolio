@@ -11,7 +11,7 @@ import { PROJECTS } from "@/data/projects";
 
 const SHOWN = PROJECTS.filter((p) => p.cover);
 const COVERS = SHOWN.map((p) => p.cover!);
-const arrow = "flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:border-accent hover:text-accent";
+const arrow = "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:border-accent hover:text-accent";
 
 export function PortfolioHero() {
   const webgl = useWebGL();

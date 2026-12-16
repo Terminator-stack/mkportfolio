@@ -74,7 +74,7 @@ export function ToolStack() {
         label={`A keyboard with one key per tool: ${TOOLS.map((t) => t.name).join(", ")}`}
         fallback={
           <div className="mx-auto max-w-7xl px-6 pt-10 md:px-10 lg:px-16">
-          <div ref={grid} className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 sm:gap-5">
+          <div ref={grid} className="grid grid-cols-3 gap-2.5 md:grid-cols-6 sm:gap-5">
             {TOOLS.map((tool, i) => {
               const Icon = tool.icon;
               return (
@@ -85,20 +85,20 @@ export function ToolStack() {
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.4, delay: i * 0.025 }}
                   whileHover={{ y: -5 }}
-                  className="group flex flex-col items-center gap-3 rounded-2xl border border-white/10 bg-surface-2 px-4 py-6 text-center shadow-[0_16px_35px_-20px_rgba(0,0,0,0.85)] transition-colors duration-300 hover:border-accent/40"
+                  className="group flex flex-col items-center gap-2.5 rounded-2xl border border-white/10 bg-surface-2 px-2 py-4 sm:gap-3 sm:px-4 sm:py-6 text-center shadow-[0_16px_35px_-20px_rgba(0,0,0,0.85)] transition-colors duration-300 hover:border-accent/40"
                 >
                   <span
-                    className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 transition-transform duration-300 group-hover:scale-110"
+                    className="flex h-12 w-12 items-center sm:h-14 sm:w-14 justify-center rounded-2xl border border-white/10 transition-transform duration-300 group-hover:scale-110"
                     style={{
                       background: `radial-gradient(circle at 50% 35%, ${tool.color}2e 0%, rgba(0,0,0,0.35) 78%)`,
                     }}
                   >
                     <Icon
-                      className="h-7 w-7 transition-transform duration-300"
+                      className="h-6 w-6 sm:h-7 sm:w-7"
                       style={{ color: tool.color }}
                     />
                   </span>
-                  <span className="text-xs font-semibold text-muted transition-colors group-hover:text-white">
+                  <span className="text-xs font-medium leading-tight text-white/70 transition-colors group-hover:text-white">
                     {tool.name}
                   </span>
                 </motion.div>

@@ -5,7 +5,7 @@ import { ServiceExplorer } from "@/components/services/ServiceExplorer";
 import { Roadmap } from "@/components/three/Roadmap";
 import { ToolStack } from "@/components/ToolStack";
 import { FAQAccordion } from "@/components/services/FAQAccordion";
-import { ServicesCTA } from "@/components/services/ServicesCTA";
+import { CallToAction } from "@/components/CallToAction";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ export default function ServicesPage() {
         <Roadmap />
         <ToolStack />
         <FAQAccordion />
-        <ServicesCTA />
+        <CallToAction title="Have a project in mind?" text="Let's talk about how I can bring it to life, end to end." second={{ href: "/portfolio", label: "See results" }} />
       </main>
       <Footer />
     </>

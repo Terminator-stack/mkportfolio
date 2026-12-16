@@ -18,7 +18,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 /** Instrument-style dial: a ring of ticks that turns slowly around a fine line that draws itself. */
 function Ring({ icon: Icon }: { icon: typeof Layers }) {
   return (
-    <div className="relative h-32 w-32">
+    <div className="relative h-28 w-28 sm:h-32 sm:w-32">
       <svg viewBox="0 0 100 100" aria-hidden className="h-full w-full -rotate-90">
         <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" strokeWidth="2.5" strokeDasharray="0.5 2.516" className="dial-turn origin-center text-white/30" />
         <circle cx="50" cy="50" r={RADIUS} fill="none" stroke="currentColor" strokeWidth="1" className="text-white/10" />
@@ -47,7 +47,7 @@ function Ring({ icon: Icon }: { icon: typeof Layers }) {
 
 export function SkillRings() {
   return (
-    <section className="relative border-b border-white/5 py-24 md:py-32">
+    <section className="relative border-b border-white/5 py-20 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
         <Reveal className="max-w-2xl">
           <p className="eyebrow">
@@ -58,10 +58,10 @@ export function SkillRings() {
           </Words></h2>
         </Reveal>
 
-        <div className="mt-16 grid grid-cols-2 gap-6 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-6 md:mt-16 lg:grid-cols-4">
           {SKILLS.map((skill, i) => (
             <Reveal key={skill.label} delay={0.1 * i} from="zoom" className="h-full">
-              <TiltCard className="flex flex-col items-center gap-5 rounded-2xl border border-white/10 bg-surface-2 p-6 text-center sm:p-8">
+              <TiltCard className="flex flex-col items-center gap-5 rounded-2xl border border-white/10 bg-surface-2 h-full p-5 text-center sm:p-8">
                 <Ring icon={skill.icon} />
                 <p className="text-sm font-semibold text-white sm:text-base">
                   {skill.label}

@@ -117,7 +117,7 @@ function Backend() {
 }
 
 function Testing({ still, travel, i }: Arriving) {
-  const [screen, small] = useTexture(["/projects/stockroom/cover.webp", "/projects/stockroom/mobile.webp"], crisp);
+  const [screen, small] = useTexture(["/projects/stockroom/cover.webp", "/projects/stockroom/mobile-2.webp"], crisp);
   const list = useDrawing(drawChecklist, 1024, 1448);
   return (
     <>
@@ -130,7 +130,7 @@ function Testing({ still, travel, i }: Arriving) {
 }
 
 function Launch({ still, travel, i }: Arriving) {
-  const [screen, small] = useTexture(["/projects/stockroom/cover.webp", "/projects/stockroom/mobile.webp"], crisp);
+  const [screen, small] = useTexture(["/projects/stockroom/cover.webp", "/projects/stockroom/mobile-2.webp"], crisp);
   const live = useMemo(() => browserTexture(screen.image as HTMLImageElement, "stockroom-demo-hazel.vercel.app"), [screen]);
   useEffect(() => () => live.dispose(), [live]);
   return (

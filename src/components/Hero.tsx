@@ -77,11 +77,11 @@ export function Hero() {
               </div>
             </div>
 
-            <dl {...rise(0.26)} className="hero-rise relative z-10 pt-8 pb-10 lg:pb-14 lg:pt-0">
+            <dl {...rise(0.26)} className="hero-rise relative z-10 grid grid-cols-3 gap-4 pt-9 pb-9 lg:block lg:pb-14 lg:pt-0">
               {STATS.map((s) => (
-                <div key={s.label} className="flex items-center justify-between border-t border-white/10 py-3">
-                  <dt className="font-mono-ui order-last text-[10px] uppercase tracking-[0.16em] text-white/55">{s.label}</dt>
-                  <dd className="font-anton text-[44px] leading-none text-accent-light">{s.value}</dd>
+                <div key={s.label} className="flex flex-col-reverse justify-end gap-2 border-t border-white/15 pt-4 lg:flex-row lg:items-center lg:justify-between lg:border-white/10 lg:py-3">
+                  <dt className="font-mono-ui text-[10px] uppercase leading-snug tracking-[0.1em] text-white/60 lg:order-last lg:tracking-[0.16em]">{s.label}</dt>
+                  <dd className="font-anton text-[38px] lg:text-[44px] leading-none text-accent-light">{s.value}</dd>
                 </div>
               ))}
             </dl>
@@ -91,7 +91,7 @@ export function Hero() {
             <span>MK. 01 / 09</span>
             <span className="flex items-center gap-9">
               <span className="hidden sm:inline">Next.js · TypeScript · Supabase · Vercel</span>
-              <a href="#work" className="text-white/75 transition-colors hover:text-white">
+              <a href="#work" className="-my-4 py-4 text-white/75 transition-colors hover:text-white">
                 Scroll ↓
               </a>
             </span>

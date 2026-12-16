@@ -3,9 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, ArrowRight, ExternalLink } from "lucide-react";
-import { Reveal, Stagger } from "../Reveal";
-import { MagneticButton } from "../MagneticButton";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { ChipStrip } from "../ChipStrip";
 import { ProjectPoster } from "../ProjectPoster";
 import { TiltCard } from "../TiltCard";
 import Image from "next/image";
@@ -16,35 +15,31 @@ const ACTIVE_FILTERS = FILTERS.filter(
 );
 
 export function ProjectGrid() {
-  const [filter, setFilter] = useState<string>("All");
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
   const filtered =
     filter === "All"
       ? PROJECTS
       : PROJECTS.filter((p) => p.category === filter);
 
   return (
-    <section id="work" className="relative scroll-mt-24 py-24 md:py-32">
+    <section id="work" className="relative scroll-mt-16 py-16 md:py-28">
       <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
-          <Stagger className="flex flex-wrap gap-3">
-            {ACTIVE_FILTERS.map((f) => {
-              const isActive = f === filter;
-              return (
-                <button
-                  key={f}
-                  onClick={() => setFilter(f)}
-                  className={`rounded-lg border px-5 py-2.5 text-sm font-semibold transition-colors ${
-                    isActive
-                      ? "border-accent bg-accent-gradient text-white"
-                      : "border-white/10 bg-surface-2 text-muted hover:border-white/20 hover:text-white"
-                  }`}
-                >
-                  {f}
-                </button>
-              );
-            })}
-          </Stagger>
+        <ChipStrip
+          label="Filter projects"
+          active={ACTIVE_FILTERS.indexOf(filter)}
+          onPick={(i) => setFilter(ACTIVE_FILTERS[i])}
+          items={ACTIVE_FILTERS.map((f) => ({
+            key: f,
+            content: (
+              <>
+                {f}
+                <span className="text-xs tabular-nums opacity-55">{f === "All" ? PROJECTS.length : PROJECTS.filter((p) => p.category === f).length}</span>
+              </>
+            ),
+          }))}
+        />
 
-        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 sm:gap-8 md:mt-12 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filtered.map((project, i) => (
               <motion.div
@@ -58,6 +53,8 @@ export function ProjectGrid() {
                 transition={{ duration: 0.75, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1], layout: { duration: 0.45 } }}
               >
                 <TiltCard className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-surface-2">
+                  {/* The picture and text open the case study too. */}
+                  <Link href={`/portfolio/${project.slug}`} tabIndex={-1} aria-hidden className="absolute inset-0 z-10" />
                   <div>
                     <div
                       className={`relative aspect-[16/10] overflow-hidden bg-gradient-to-br ${project.tint} to-black`}
@@ -94,7 +91,7 @@ export function ProjectGrid() {
                         {project.tags.slice(0, 4).map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-full border border-white/10 bg-black/50 px-2.5 py-0.5 text-[11px] text-muted"
+                            className="rounded-full border border-white/10 bg-black/50 px-2.5 py-0.5 text-xs text-muted"
                           >
                             {tag}
                           </span>
@@ -103,13 +100,13 @@ export function ProjectGrid() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-white/10 px-6 py-4">
+                  <div className="relative z-20 flex items-center justify-between border-t border-white/10 px-6 py-1.5">
                     {project.liveUrl ? (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:text-white transition-colors"
+                        className="relative z-20 inline-flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-accent hover:text-white transition-colors"
                       >
                         Live Product <ExternalLink className="h-3.5 w-3.5" />
                       </a>
@@ -118,7 +115,8 @@ export function ProjectGrid() {
                     )}
                     <Link
                       href={`/portfolio/${project.slug}`}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-white transition-colors group-hover:text-accent"
+                      aria-label={`${project.title} case study`}
+                      className="inline-flex min-h-11 items-center gap-1 text-[13px] font-semibold text-white transition-colors group-hover:text-accent"
                     >
                       Case Study <ArrowUpRight className="h-3.5 w-3.5" />
                     </Link>
@@ -128,17 +126,6 @@ export function ProjectGrid() {
             ))}
           </AnimatePresence>
         </div>
-
-        <Reveal delay={0.15}>
-          <div className="mt-16 flex justify-center">
-            <MagneticButton
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              Start A Project <ArrowRight className="h-4 w-4" />
-            </MagneticButton>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

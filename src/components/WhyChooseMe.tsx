@@ -312,7 +312,7 @@ function Refit() {
           {[false, true].map((phone) => (
             <motion.div key={String(phone)} initial={false} animate={{ opacity: (size === 2) === phone ? 1 : 0 }} transition={{ duration: 0.45 }} className="absolute inset-0">
               {phone ? (
-                <Image src="/projects/aster-moss/mobile.jpg" alt="" fill sizes="140px" className="object-cover object-top" />
+                <Image src="/projects/aster-moss/mobile-2.jpg" alt="" fill sizes="140px" className="object-cover object-top" />
               ) : (
                 // The whole page, so it can be scrolled inside the frame.
                 <motion.div

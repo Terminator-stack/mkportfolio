@@ -1,7 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { useRef, useState, type ReactNode, type MouseEvent } from "react";
+
+// A real Link, so pages open in place instead of reloading the whole site.
+const MotionLink = motion.create(Link);
 
 export function MagneticButton({
   children,
@@ -20,6 +24,8 @@ export function MagneticButton({
   const [pos, setPos] = useState({ x: 0, y: 0 });
 
   function handleMouseMove(e: MouseEvent<HTMLAnchorElement>) {
+    // Taps also send a mouse move; only a real pointer should pull the button.
+    if (window.matchMedia("(pointer: coarse)").matches) return;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
     const x = e.clientX - rect.left - rect.width / 2;
@@ -32,7 +38,7 @@ export function MagneticButton({
   }
 
   return (
-    <motion.a
+    <MotionLink
       ref={ref}
       href={href}
       onClick={onClick}
@@ -44,6 +50,6 @@ export function MagneticButton({
       className={className}
     >
       {children}
-    </motion.a>
+    </MotionLink>
   );
 }

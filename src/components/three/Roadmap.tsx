@@ -115,7 +115,7 @@ function RoadmapJourney() {
           Eight steps, laid out on one long desk. Keep scrolling to walk along it. The screens and papers are samples based on Stockroom, one of my own
           projects.
         </p>
-        <a href="#after-roadmap" className="mt-6 inline-block text-sm font-semibold text-muted transition-colors hover:text-white">
+        <a href="#after-roadmap" className="mt-3 inline-block py-3 text-sm font-semibold text-muted transition-colors hover:text-white">
           Skip this section ↓
         </a>
       </div>

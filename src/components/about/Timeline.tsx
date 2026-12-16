@@ -8,6 +8,7 @@ const EDUCATION_ITEMS = [
     title: "APTECH ADSE",
     subtitle: "Advanced Diploma in Software Engineering",
     status: "Continuing",
+    place: "Aptech, Karachi",
     highlight: true,
   },
   {
@@ -15,6 +16,7 @@ const EDUCATION_ITEMS = [
     title: "INTERMEDIATE (INTER)",
     subtitle: "Intermediate Studies",
     status: "Continuing",
+    place: undefined,
     highlight: false,
   },
   {
@@ -22,13 +24,14 @@ const EDUCATION_ITEMS = [
     title: "MATRICULATION (SSC)",
     subtitle: "Secondary School Certificate",
     status: "Completed: 2025",
+    place: undefined,
     highlight: false,
   },
 ];
 
 export function Timeline() {
   return (
-    <section className="relative border-b border-white/5 py-24 md:py-32">
+    <section className="relative border-b border-white/5 py-20 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
         <Reveal className="max-w-2xl">
           <p className="eyebrow">
@@ -39,7 +42,7 @@ export function Timeline() {
           </Words></h2>
         </Reveal>
 
-        <div className="relative mt-16 grid gap-6 pl-6 md:grid-cols-3 md:pl-0 md:pt-8">
+        <div className="relative mt-12 grid gap-4 pl-6 md:gap-6 md:mt-16 md:grid-cols-3 md:pl-0 md:pt-8">
           {/* The path between the stages: down the side on phones, across the top on wider screens. */}
           <span aria-hidden className="absolute inset-y-0 left-0 w-px bg-white/10 md:inset-x-0 md:bottom-auto md:h-px md:w-auto" />
           <GrowLine className="inset-y-0 left-0 w-px md:hidden" />
@@ -49,7 +52,7 @@ export function Timeline() {
             return (
               <Reveal key={item.title} delay={0.14 * i} from="flip" className="relative h-full">
                 <span aria-hidden className="absolute -left-6 top-9 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-accent ring-4 ring-background md:-top-8 md:left-8 md:-translate-y-1/2" />
-                <div className={`relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border p-8 transition-colors ${
+                <div className={`relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border p-6 transition-colors sm:p-8 ${
                   item.highlight
                     ? "border-accent/50 bg-surface-2 shadow-[0_0_30px_rgba(128,194,0,0.1)]"
                     : "border-white/10 bg-surface-2"
@@ -76,9 +79,11 @@ export function Timeline() {
                     </p>
                   </div>
 
-                  <div className="mt-6 border-t border-white/10 pt-4">
-                    <span className="text-xs text-muted">Aptech &amp; Academic Institution</span>
-                  </div>
+                  {item.place && (
+                    <div className="mt-6 border-t border-white/10 pt-4">
+                      <span className="text-xs text-muted">{item.place}</span>
+                    </div>
+                  )}
                 </div>
               </Reveal>
             );

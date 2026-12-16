@@ -41,7 +41,7 @@ function Viewer({ shot, still, turn }: { shot: Shot; still: boolean; turn?: RefO
 }
 
 function ServicesSet({ still }: { still: boolean }) {
-  const [a, b, c] = useTexture(["/projects/swordyslauncher/cover.webp", "/projects/stockroom/cover.webp", "/projects/droplink/mobile.webp"], crisp);
+  const [a, b, c] = useTexture(["/projects/swordyslauncher/cover-2.webp", "/projects/stockroom/cover.webp", "/projects/droplink/mobile-2.webp"], crisp);
   return (
     <>
       <Laptop screen={a} still={still} rotation-y={0.16} position={[-0.6, 0, -0.5]} />
