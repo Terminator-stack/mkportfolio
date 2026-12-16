@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
+import { useTexture } from "./textures";
 import { Stage } from "./Stage";
 import type { SceneState } from "./SceneMount";
 import { crisp, lean } from "./devices";
@@ -28,7 +28,7 @@ function Ring({ covers, index, drag, onPick, still }: RingProps & { still: boole
   const n = covers.length;
   const step = (Math.PI * 2) / n;
   const group = useRef<THREE.Group>(null);
-  const spin = useRef(index - (still ? 0 : 2.5));
+  const spin = useRef(index);
   const invalidate = useThree((s) => s.invalidate);
   const textures = useTexture(covers.map(lean), crisp);
   const geometry = useMemo(() => curvedPlane(PW, PH, R), []);

@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { AnimatePresence, motion, useInView, useMotionValue } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
-import { MarqueeRows } from "../WorkMarquee";
 import { PROJECTS } from "@/data/projects";
 import { Words } from "../Reveal";
 import { PocketRing } from "./PocketRing";
@@ -116,13 +115,8 @@ export function WorkRing() {
         onPointerLeave={() => setHeld(false)}
         className="relative mt-2 cursor-grab sm:mt-4 touch-pan-y select-none active:cursor-grabbing">
         <SceneMount
-          className="h-[340px] pocket:h-[272px] sm:h-[440px] sm:pocket:h-[360px] lg:h-[540px] lite-wide:h-[500px]"
-          pocket={<PocketRing covers={COVERS} index={index} drag={swipe} onPick={pick} still={still} />}
-          fallback={
-            <div className="flex h-[340px] items-center sm:h-[440px] lg:h-[540px]">
-              <MarqueeRows />
-            </div>
-          }
+          className="h-[340px] pocket:h-[272px] sm:h-[440px] sm:pocket:h-[360px] lg:h-[540px]"
+          photo={<PocketRing covers={COVERS} index={index} drag={swipe} onPick={pick} still={still} />}
         >
           {(state) => <RingScene {...state} covers={COVERS} index={index} drag={drag} onPick={pick} />}
         </SceneMount>

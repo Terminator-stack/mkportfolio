@@ -1,25 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame, type ThreeElements } from "@react-three/fiber";
 import * as THREE from "three";
 
 type Still = { still: boolean };
-
-/** Sets an object down on the desk shortly after the scene appears. */
-export function Settle({ delay = 0, still, children }: { delay?: number; children: ReactNode } & Still) {
-  const ref = useRef<THREE.Group>(null);
-  const age = useRef(0);
-  useFrame((_, delta) => {
-    if (!ref.current) return;
-    age.current += Math.min(delta, 0.1);
-    const t = still ? 1 : THREE.MathUtils.clamp((age.current - delay) / 0.9, 0, 1);
-    const rest = Math.pow(1 - t, 3);
-    ref.current.position.y = rest * 0.85;
-    ref.current.rotation.z = rest * 0.1;
-  });
-  return <group ref={ref}>{children}</group>;
-}
 
 const STEAM = `
 varying vec2 vUv; uniform float uTime;
@@ -181,6 +166,3 @@ export function useChatScreen(still: boolean) {
   });
   return texture;
 }
-
-/** 0 to 1 over `seconds`, easing out; used for the opening camera move. */
-export const easeOut = (age: number, seconds: number) => 1 - Math.pow(1 - THREE.MathUtils.smoothstep(age, 0, seconds), 2);

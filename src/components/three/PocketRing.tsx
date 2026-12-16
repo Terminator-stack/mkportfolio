@@ -28,7 +28,7 @@ function Panel({ src, i, n, spin, onPick }: { src: string; i: number; n: number;
   );
 }
 
-/** The project ring for phones, tablets and slower computers, turned by CSS transforms so it needs no 3D engine. */
+/** The project ring turned by CSS transforms: for phones and tablets, and until the live one is ready. */
 export function PocketRing({ covers, index, drag, onPick, still }: { covers: string[]; index: number; drag: MotionValue<number>; onPick: (panel: number) => void; still: boolean }) {
   const n = covers.length;
   const spin = useSpring(index, still ? { duration: 0 } : { stiffness: 70, damping: 17 });
@@ -39,7 +39,7 @@ export function PocketRing({ covers, index, drag, onPick, still }: { covers: str
   return (
     <div
       onPointerDown={(e) => (downAt.current = e.clientX)}
-      className="absolute inset-0 hidden overflow-hidden [--u:min(25vw,99px)] pocket:block sm:[--u:128px] lite-wide:[--u:172px]"
+      className="absolute inset-0 overflow-hidden [--u:min(25vw,99px)] sm:[--u:128px] lg:[--u:172px]"
       style={{ perspective: unit(EYE) }}
     >
       <motion.div style={{ transform, transformStyle: "preserve-3d" }} className="absolute inset-0">

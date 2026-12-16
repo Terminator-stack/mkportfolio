@@ -8,7 +8,7 @@ import { ROADMAP, type RoadmapStep } from "@/data/roadmap";
 import { Reveal, Words } from "../Reveal";
 import { SceneMount } from "./SceneMount";
 import { RoadmapStills } from "./RoadmapStills";
-import { usePocket, useReducedMotionPref, useWebGL } from "./hooks";
+import { usePocket, useReducedMotionPref } from "./hooks";
 
 const RoadmapScene = dynamic(() => import("./RoadmapScene"), { ssr: false });
 
@@ -71,7 +71,7 @@ function Heading() {
   );
 }
 
-/** Plain version for reduced motion and browsers without WebGL. */
+/** Plain version for reduced motion. */
 function RoadmapList() {
   return (
     <section id="roadmap" className="relative scroll-mt-20 border-t border-white/5 py-24 md:py-32">
@@ -122,7 +122,7 @@ function RoadmapJourney() {
 
       <div ref={ref} style={{ height: `${SPAN * 48 + 70}vh` }} className="relative">
         <div className="sticky top-0 h-svh overflow-clip">
-          <SceneMount className="h-full" ahead={4200} pocket={<div className="hidden pocket:block"><RoadmapStills travel={travel} /></div>}>
+          <SceneMount className="h-full" ahead={9000} photo={<RoadmapStills travel={travel} />}>
             {(state) => (
               <RoadmapScene
                 {...state}
@@ -207,8 +207,6 @@ function RoadmapJourney() {
 
 /** Scroll-driven 3D roadmap of how a project is built. */
 export function Roadmap() {
-  const webgl = useWebGL();
   const still = useReducedMotionPref();
-  const onPocket = usePocket();
-  return (webgl || onPocket) && !still ? <RoadmapJourney /> : <RoadmapList />;
+  return !still ? <RoadmapJourney /> : <RoadmapList />;
 }

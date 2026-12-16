@@ -322,7 +322,11 @@ export function browserTexture(image: CanvasImageSource, url: string) {
   c.fill();
   c.textAlign = "center";
   text(c, url, 800, 51, 25, 500, "#3b3a36");
-  c.drawImage(image, 0, 84, 1600, 1000);
+  // Pictures loaded as bitmaps are stored upside down, the way the graphics card wants them.
+  if (image instanceof ImageBitmap) {
+    c.setTransform(1, 0, 0, -1, 0, 1084);
+    c.drawImage(image, 0, 0, 1600, 1000);
+  } else c.drawImage(image, 0, 84, 1600, 1000);
   const t = new THREE.CanvasTexture(canvas);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 12;

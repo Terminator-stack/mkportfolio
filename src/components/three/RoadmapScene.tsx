@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, type ReactNode, type RefObject } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useFrame } from "@react-three/fiber";
-import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
+import { useTexture } from "./textures";
 import { Stage } from "./Stage";
 import type { SceneState } from "./SceneMount";
 import { Easel, Laptop, Phone, Tablet, crisp } from "./devices";
@@ -13,7 +13,7 @@ import { CoffeeCup, LeatherNotebook, Pen, Real } from "./real";
 import { Scanned } from "./scanned";
 import { browserTexture, drawBrief, drawChecklist, drawCode, drawPlan, drawSchema, drawSwatches, drawWireDesktop, drawWirePhone, useDrawing } from "./papers";
 import { frameShot, minWidth } from "./framing";
-import { pointer } from "./hooks";
+import { calm, pointer } from "./hooks";
 
 const COUNT = 8;
 const GAP = 8.4;
@@ -131,7 +131,7 @@ function Testing({ still, travel, i }: Arriving) {
 
 function Launch({ still, travel, i }: Arriving) {
   const [screen, small] = useTexture(["/projects/stockroom/cover.webp", "/projects/stockroom/mobile-2.webp"], crisp);
-  const live = useMemo(() => browserTexture(screen.image as HTMLImageElement, "stockroom-demo-hazel.vercel.app"), [screen]);
+  const live = useMemo(() => browserTexture(screen.image as CanvasImageSource, "stockroom-demo-hazel.vercel.app"), [screen]);
   useEffect(() => () => live.dispose(), [live]);
   return (
     <>
@@ -239,7 +239,7 @@ export interface RoadmapState {
 
 const mix = THREE.MathUtils.lerp;
 
-function World({ stop, launch, still, lens }: RoadmapState & { still: boolean; lens: RefObject<THREE.Vector3> }) {
+function World({ stop, launch, still, lens, built, onBuilt }: RoadmapState & { still: boolean; lens: RefObject<THREE.Vector3>; /** How many stations stand on the desk so far. */ built: number; onBuilt: () => void }) {
   const travel = useRef(0);
   const push = useRef(0);
   const day = useRef(0);
@@ -301,20 +301,38 @@ function World({ stop, launch, still, lens }: RoadmapState & { still: boolean; l
       <WindowSun focus={focus} day={day} moving={() => settled.current < 120} />
       <WalnutDesk focus={focus} />
       <Backdrop travel={travel} />
-      {sets.map((set, i) => (
-        <Station key={i} i={i} travel={travel} still={still}>
-          {set}
-        </Station>
+      {sets.slice(0, built + 1).map((set, i) => (
+        <Suspense key={i} fallback={null}>
+          <Station i={i} travel={travel} still={still}>
+            {set}
+          </Station>
+          <Built onBuilt={onBuilt} />
+        </Suspense>
       ))}
     </>
   );
 }
 
+/** Says when the station next to it is complete, once the page has a free moment for the next one. */
+function Built({ onBuilt }: { onBuilt: () => void }) {
+  useEffect(() => {
+    let gone = false;
+    calm().then(() => !gone && onBuilt());
+    return () => {
+      gone = true;
+    };
+    // Once per station.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return null;
+}
+
 export default function RoadmapScene({ stop, launch, ...state }: SceneState & RoadmapState) {
   const lens = useRef(new THREE.Vector3());
+  const [built, setBuilt] = useState(0);
   return (
-    <Stage {...state} lens={lens} camera={{ position: [0, 8, 7], fov: 28, near: 0.5, far: 70 }}>
-      <World stop={stop} launch={launch} still={state.still} lens={lens} />
+    <Stage {...state} complete={built >= COUNT} lens={lens} camera={{ position: [0, 8, 7], fov: 28, near: 0.5, far: 70 }}>
+      <World stop={stop} launch={launch} still={state.still} lens={lens} built={built} onBuilt={() => setBuilt((n) => n + 1)} />
     </Stage>
   );
 }
