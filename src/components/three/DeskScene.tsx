@@ -6,7 +6,7 @@ import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import { Stage } from "./Stage";
 import type { SceneState } from "./SceneMount";
-import { Easel, Laptop, Phone, Tablet, crisp } from "./devices";
+import { Easel, Laptop, Phone, Tablet, crisp, lean } from "./devices";
 import { Desk, WindowLight } from "./desk";
 import { CoffeeCup, LeatherNotebook, Pen, Real, RealFrame, RealLamp } from "./real";
 import { Motes, Settle, Steam, drawLost, easeOut, useChatScreen } from "./objects";
@@ -41,7 +41,7 @@ function Viewer({ shot, still, turn }: { shot: Shot; still: boolean; turn?: RefO
 }
 
 function ServicesSet({ still }: { still: boolean }) {
-  const [a, b, c] = useTexture(["/projects/swordyslauncher/cover.jpg", "/projects/stockroom/cover.jpg", "/projects/droplink/mobile.jpg"], crisp);
+  const [a, b, c] = useTexture(["/projects/swordyslauncher/cover.webp", "/projects/stockroom/cover.webp", "/projects/droplink/mobile.webp"], crisp);
   return (
     <>
       <Laptop screen={a} still={still} rotation-y={0.16} position={[-0.6, 0, -0.5]} />
@@ -64,7 +64,7 @@ function ServicesSet({ still }: { still: boolean }) {
 }
 
 function PortfolioSet({ covers, index, still }: { covers: string[]; index: number; still: boolean }) {
-  const maps = useTexture(covers, crisp);
+  const maps = useTexture(covers.map(lean), crisp);
   return (
     <>
       <Laptop screen={maps[index]} still={still} rotation-y={0.12} position={[0, 0, -0.1]} />
@@ -205,7 +205,7 @@ function LostSet({ still }: { still: boolean }) {
 }
 
 function CasePhone({ src }: { src: string }) {
-  const map = useTexture(src, crisp);
+  const map = useTexture(lean(src), crisp);
   return (
     <Easel position={[2.35, 0, 0.75]} rotation-y={-0.25}>
       <Phone screen={map} position={[0, 0, -0.83]} />
@@ -214,7 +214,7 @@ function CasePhone({ src }: { src: string }) {
 }
 
 function CaseSet({ screen, tall, mobile, still }: { screen: string; tall: boolean; mobile?: string; still: boolean }) {
-  const map = useTexture(screen, crisp);
+  const map = useTexture(lean(screen), crisp);
   const image = map.image as HTMLImageElement;
   return (
     <>

@@ -12,7 +12,9 @@ const inter = Inter({
   weight: ["400", "500", "600", "700"],
 });
 
+// Only the fonts of the first screen are preloaded; the rest arrive without holding it up.
 const geist = Geist({
+  preload: false,
   variable: "--font-geist",
   subsets: ["latin"],
   weight: ["500", "600", "700", "800", "900"],
@@ -22,7 +24,7 @@ const serif = Instrument_Serif({
   variable: "--font-serif",
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
+  style: "italic",
 });
 
 const anton = Anton({
@@ -32,6 +34,7 @@ const anton = Anton({
 });
 
 const mono = JetBrains_Mono({
+  preload: false,
   variable: "--font-mono-ui",
   subsets: ["latin"],
   weight: ["400", "500"],

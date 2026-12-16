@@ -36,6 +36,9 @@ export function roundedPlane(w: number, h: number, r: number, texAspect = w / h)
   return g;
 }
 
+/** The WebP copy of a project screenshot: a third of the download, same pixels. Make one for every new .jpg in public/projects. */
+export const lean = (src: string) => src.replace(/\.jpg$/, ".webp");
+
 /** Texture setup for screenshots: keeps text readable when the screen is turned. */
 export function crisp(t: THREE.Texture | THREE.Texture[]) {
   for (const tex of Array.isArray(t) ? t : [t]) {
