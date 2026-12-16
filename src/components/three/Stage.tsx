@@ -7,6 +7,10 @@ import { Bloom, DepthOfField, EffectComposer, N8AO, Noise, SMAA, ToneMapping, Vi
 import { BlendFunction, ToneMappingMode, type DepthOfFieldEffect } from "postprocessing";
 import * as THREE from "three";
 import type { SceneState } from "./SceneMount";
+import { calm, inTurn, isLite } from "./hooks";
+
+/** Longest stretch of work, in ms, between two pauses that let the page breathe. */
+const SLICE = 8;
 
 /** Every texture used in the scene, including those of objects that are still hidden. */
 function texturesIn(scene: THREE.Object3D) {
@@ -20,54 +24,98 @@ function texturesIn(scene: THREE.Object3D) {
   return [...found];
 }
 
-/** Draws everything once, hidden or out of view, into a tiny buffer, so the graphics card has it all before the scroll starts. */
-function warmUp(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera) {
-  const before: [THREE.Object3D, boolean, boolean][] = [];
-  scene.traverse((o) => {
-    before.push([o, o.visible, o.frustumCulled]);
-    o.visible = true;
-    o.frustumCulled = false;
-  });
-  const buffer = new THREE.WebGLRenderTarget(8, 8, { type: THREE.HalfFloatType });
-  gl.setRenderTarget(buffer);
-  gl.render(scene, camera);
-  gl.setRenderTarget(null);
-  buffer.dispose();
-  for (const [o, visible, culled] of before) {
-    o.visible = visible;
-    o.frustumCulled = culled;
+/**
+ * Hands the whole scene to the graphics card before it is shown: shaders, then textures, then every shape, hidden
+ * ones included. Done in small steps while the page rests, so neither the loading nor the first look stutters.
+ */
+async function prepare(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, composed: boolean, gone: () => boolean) {
+  // Shaders differ between drawing to the screen and to the effects buffer: compile the kind that is used.
+  const buffer = new THREE.WebGLRenderTarget(8, 8, { type: composed ? THREE.HalfFloatType : THREE.UnsignedByteType });
+  const meshes: THREE.Object3D[] = [];
+  scene.traverse((o) => (o as THREE.Mesh).isMesh && meshes.push(o));
+  async function each<T>(items: T[], work: (item: T) => void) {
+    let until = 0;
+    for (const item of items) {
+      if (performance.now() > until) {
+        await calm();
+        until = performance.now() + SLICE;
+      }
+      if (gone()) return;
+      work(item);
+    }
   }
+  const into = (draw: () => void) => {
+    const was = gl.getRenderTarget();
+    // Shaders for the screen are keyed to it, so only the effects buffer is stood in for.
+    gl.setRenderTarget(composed ? buffer : null);
+    draw();
+    gl.setRenderTarget(was);
+  };
+  await each(meshes, (mesh) => into(() => gl.compile(mesh, camera, scene)));
+  if (!gone()) {
+    let compiled: Promise<unknown> | undefined;
+    into(() => (compiled = gl.compileAsync(scene, camera)));
+    await compiled;
+  }
+  await each(texturesIn(scene), (t) => gl.initTexture(t));
+  // Drawn one by one into a corner of the hidden canvas.
+  const shadows = gl.shadowMap.autoUpdate;
+  await each(meshes, (mesh) => {
+    const before: [THREE.Object3D, boolean][] = [];
+    for (const o of meshes) {
+      before.push([o, o.visible]);
+      o.visible = o === mesh;
+    }
+    for (let o = mesh.parent; o; o = o.parent) {
+      before.push([o, o.visible]);
+      o.visible = true;
+    }
+    const culled = mesh.frustumCulled;
+    mesh.frustumCulled = false;
+    gl.shadowMap.autoUpdate = false;
+    into(() => gl.render(scene, camera));
+    gl.shadowMap.autoUpdate = shadows;
+    mesh.frustumCulled = culled;
+    for (const [o, visible] of before) o.visible = visible;
+  });
+  buffer.dispose();
 }
 
-function Ready({ onReady, composed, warm }: { onReady: () => void; composed: boolean; warm: boolean }) {
+function Ready({ onReady, composed }: { onReady: () => void; composed: boolean }) {
   const { gl, scene, camera } = useThree();
   useEffect(() => {
-    let id = 0;
     let gone = false;
-    const queue = texturesIn(scene);
-    // Compile every shader and upload every texture before the scene is shown, so it does not stutter
-    // the first time something comes into view. A few at a time keeps the page itself smooth.
-    const upload = () => {
-      if (gone) return;
-      const until = performance.now() + 10;
-      while (queue.length && performance.now() < until) gl.initTexture(queue.pop()!);
-      const more = queue.length > 0;
-      if (!more && warm) warmUp(gl, scene, camera);
-      id = requestAnimationFrame(more ? upload : onReady);
-    };
-    // Shaders differ between drawing to the screen and to the effects buffer: compile the kind that is used.
-    const buffer = composed ? new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }) : null;
-    gl.setRenderTarget(buffer);
-    const compiled = gl.compileAsync(scene, camera);
-    gl.setRenderTarget(null);
-    compiled.then(upload, upload).finally(() => buffer?.dispose());
+    inTurn(() => prepare(gl, scene, camera, composed, () => gone)).catch(() => {}).then(() => !gone && onReady());
     return () => {
       gone = true;
-      cancelAnimationFrame(id);
     };
     // Runs once, after every texture in the Suspense boundary has loaded.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  return null;
+}
+
+/** Counts the first drawn frames, so the photograph only fades once the live picture is really there. */
+function Shown({ onShown }: { onShown: () => void }) {
+  const frames = useRef(0);
+  const start = useThree((s) => s.invalidate);
+  const mode = useThree((s) => s.frameloop);
+  // Scenes that only draw on demand need a first push.
+  useEffect(() => start(), [start, mode]);
+  useFrame(({ invalidate }) => {
+    if (++frames.current < 3) invalidate();
+    else if (frames.current === 3) onShown();
+  });
+  return null;
+}
+
+/** Shadows are the dearest part of a frame: slower computers redraw them every third one. */
+function Shadows() {
+  const n = useRef(0);
+  useFrame(({ gl }) => {
+    gl.shadowMap.autoUpdate = false;
+    gl.shadowMap.needsUpdate = n.current++ % 3 === 0;
+  });
   return null;
 }
 
@@ -112,19 +160,24 @@ export function Stage({
   children,
   room = true,
   lens,
+  complete = true,
 }: SceneState & {
   /** Point the lens focuses on. Nearer and farther things fall out of focus, as in a photo. */
   lens?: RefObject<THREE.Vector3>;
+  /** False while the scene is still adding objects. */
+  complete?: boolean;
   camera: CanvasProps["camera"];
   children: ReactNode;
   /** Off for scenes whose materials ignore light. */
   room?: boolean;
 }) {
-  const [dpr, setDpr] = useState(1.75);
+  const [lite] = useState(isLite);
+  const [dpr, setDpr] = useState(lite ? 1 : 1.75);
   // Slow devices drop the camera effects before they drop resolution.
-  const [effects, setEffects] = useState(true);
+  const [effects, setEffects] = useState(!lite);
   // Scenes with a lens always draw through the composer: leaving it would recompile every shader mid-scroll.
-  const composed = room && (effects || Boolean(lens));
+  const composed = room && !lite && (effects || Boolean(lens));
+  const [prepared, setPrepared] = useState(false);
   return (
     <Canvas
       // Layout size, not the on-screen one, so a reveal that scales the card cannot shrink the picture.
@@ -132,18 +185,20 @@ export function Stage({
       dpr={[Math.min(1, dpr), dpr]}
       camera={camera}
       shadows="percentage"
-      frameloop={still ? "demand" : active ? "always" : "never"}
-      gl={{ antialias: !lens, alpha: true, powerPreference: "high-performance", toneMapping: composed ? THREE.NoToneMapping : THREE.NeutralToneMapping }}
+      frameloop={!prepared ? "never" : still ? "demand" : active ? "always" : "never"}
+      gl={{ antialias: lite || !lens, alpha: true, powerPreference: "high-performance", toneMapping: composed ? THREE.NoToneMapping : THREE.NeutralToneMapping }}
       style={{ touchAction: "pan-y" }}
     >
-      <PerformanceMonitor bounds={(hz) => (lens ? [34, 58] : hz > 100 ? [60, 100] : [40, 60])} onDecline={() => (effects ? setEffects(false) : setDpr((d) => (d > 1 || !lens ? 1 : 0.85)))} />
+      <PerformanceMonitor bounds={(hz) => (lite ? [28, 55] : lens ? [34, 58] : hz > 100 ? [60, 100] : [40, 60])} onDecline={() => (effects ? setEffects(false) : setDpr((d) => (d > 1 ? 1 : 0.8)))} />
       <Suspense fallback={null}>
         {/* A dim room: one tall window on the left, a soft ceiling bounce, a weak fill behind the viewer. */}
         {/* A real photo studio, captured as an HDRI (Poly Haven, CC0): true reflections on metal, glass and lacquer. */}
         {room && <Environment files="/hdri/studio_512.hdr" environmentIntensity={0.45} environmentRotation={[0, 1.2, 0]} />}
         {children}
         {composed && <Camera lens={lens} light={!effects} />}
-        <Ready onReady={onReady} composed={composed} warm={Boolean(lens)} />
+        {lite && <Shadows />}
+        {complete && <Ready onReady={() => setPrepared(true)} composed={composed} />}
+        {prepared && <Shown onShown={onReady} />}
       </Suspense>
     </Canvas>
   );

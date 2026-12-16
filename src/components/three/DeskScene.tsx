@@ -2,14 +2,14 @@
 
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { useFrame } from "@react-three/fiber";
-import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
+import { useTexture } from "./textures";
 import { Stage } from "./Stage";
 import type { SceneState } from "./SceneMount";
 import { Easel, Laptop, Phone, Tablet, crisp, lean } from "./devices";
 import { Desk, WindowLight } from "./desk";
 import { CoffeeCup, LeatherNotebook, Pen, Real, RealFrame, RealLamp } from "./real";
-import { Motes, Settle, Steam, drawLost, easeOut, useChatScreen } from "./objects";
+import { Motes, Steam, drawLost, useChatScreen } from "./objects";
 import { useDrawing } from "./papers";
 import { frameShot, minWidth } from "./framing";
 import { Scanned, preloadScans } from "./scanned";
@@ -17,25 +17,29 @@ import { Scanned, preloadScans } from "./scanned";
 preloadScans(["potted_plant_04", "alarm_clock_01", "round_spectacles"]);
 import { pointer } from "./hooks";
 
+/** Seconds the opening move takes. */
+const SWING = 6;
+
 type Shot = Omit<Parameters<typeof frameShot>[2], "eye"> & { eye: [number, number, number] };
 
-/** Camera for the page heroes: it glides in, sways with the pointer and rises as the page scrolls. */
+/** Camera for the page heroes: it starts where the photograph was taken, swings round the desk once, then sways with the pointer and rises as the page scrolls. */
 function Viewer({ shot, still, turn }: { shot: Shot; still: boolean; turn?: RefObject<number> }) {
   const sway = useRef(new THREE.Vector2());
   const age = useRef(0);
   useFrame(({ camera, size }, delta) => {
     const dt = Math.min(delta, 0.1);
     age.current += dt;
-    const away = still ? 0 : 1 - easeOut(age.current, 2.8);
-    const breath = still ? 0 : Math.sin(age.current * 0.35) * 0.012;
+    const t = Math.min(1, age.current / SWING);
+    const away = still ? 0 : Math.sin(t * Math.PI) ** 2;
+    const breath = still ? 0 : Math.sin(Math.max(0, age.current - SWING) * 0.45) * 0.045;
     const s = sway.current;
     const scroll = still || turn ? 0 : Math.min(1, window.scrollY / window.innerHeight);
     s.x = THREE.MathUtils.damp(s.x, (still ? 0 : pointer.x * 0.07) + scroll * 0.25 + (turn?.current ?? 0), still ? 1000 : 3.5, dt);
     s.y = THREE.MathUtils.damp(s.y, (still ? 0 : pointer.y * 0.04) + scroll * 0.3, still ? 1000 : 3.5, dt);
     const [x, y, z] = shot.eye;
-    const a = Math.atan2(x, z) + s.x + breath + away * 0.42;
+    const a = Math.atan2(x, z) + s.x + breath + away * 0.3;
     const r = Math.hypot(x, z);
-    frameShot(camera, size, { ...shot, side: shot.side && minWidth(1280), zoom: 1 - away * 0.2, eye: [Math.sin(a) * r, y + s.y * r + away * 0.35, Math.cos(a) * r] });
+    frameShot(camera, size, { ...shot, side: shot.side && minWidth(1280), zoom: 1 + away * 0.06, eye: [Math.sin(a) * r, y + s.y * r + away * 0.16, Math.cos(a) * r] });
   });
   return null;
 }
@@ -48,15 +52,9 @@ function ServicesSet({ still }: { still: boolean }) {
       <Easel position={[2.15, 0, 0.1]} rotation-y={-0.3} width={1.2} tilt={1.1}>
         <Tablet screen={b} position={[0, 0, -0.98]} />
       </Easel>
-      <Settle still={still} delay={0.4}>
         <Phone screen={c} position={[0.75, 0, 1.75]} rotation-y={-0.2} />
-      </Settle>
-      <Settle still={still} delay={0.7}>
         <Pen kind="pen_fancy" position={[-1.5, 0, 1.6]} rotation-y={0.35} />
-      </Settle>
-      <Settle still={still} delay={0.85}>
         <Scanned name="round_spectacles" position={[-0.4, 0, 2.05]} rotation-y={-0.3} />
-      </Settle>
       <Scanned name="potted_plant_04" position={[2.7, 0, -2.1]} rotation-y={1} />
       <Motes still={still} />
     </>
@@ -68,9 +66,7 @@ function PortfolioSet({ covers, index, still }: { covers: string[]; index: numbe
   return (
     <>
       <Laptop screen={maps[index]} still={still} rotation-y={0.12} position={[0, 0, -0.1]} />
-      <Settle still={still} delay={0.35}>
         <LeatherNotebook position={[2.85, 0, 0.6]} rotation-y={-0.2} />
-      </Settle>
       <Scanned name="potted_plant_04" position={[2.75, 0, -1.6]} rotation-y={1} />
       <Motes still={still} />
     </>
@@ -137,15 +133,9 @@ function AboutSet({ still }: { still: boolean }) {
     <>
       <RealFrame map={plaque} position={[-0.1, 0, -0.2]} rotation-y={0.16} />
       <Real name="camera" size={1.15} position={[2.45, 0, -0.2]} rotation-y={-0.35} />
-      <Settle still={still} delay={0.35}>
         <LeatherNotebook position={[2.5, 0, 1.95]} rotation-y={-0.3} />
-      </Settle>
-      <Settle still={still} delay={0.6}>
         <Scanned name="round_spectacles" position={[0.65, 0, 1.75]} rotation-y={0.5} />
-      </Settle>
-      <Settle still={still} delay={0.5}>
         <CoffeeCup position={[-1.05, 0, 1.6]} rotation-y={2.6} />
-      </Settle>
       <Steam still={still} position={[-1.05, -0.25, 1.6]} />
       <Scanned name="potted_plant_04" position={[3.9, 0, -1.3]} rotation-y={2} />
       <Motes still={still} />
@@ -158,13 +148,9 @@ function ContactSet({ still }: { still: boolean }) {
   return (
     <>
       <Laptop screen={chat} still={still} rotation-y={0.16} position={[-0.3, 0, -0.1]} />
-      <Settle still={still} delay={0.35}>
         <Scanned name="alarm_clock_01" size={0.75} position={[2.35, 0, -0.75]} rotation-y={-0.35} />
-      </Settle>
-      <Settle still={still} delay={0.6}>
         <LeatherNotebook position={[2.75, 0, 1.4]} rotation-y={-0.22} />
         <Pen kind="pen_fancy" position={[2.75, 0.255, 1.4]} rotation-y={0.75} />
-      </Settle>
       <RealLamp still={still} position={[3.5, 0, -1.5]} rotation-y={-0.2} scale={0.8} />
       <Motes still={still} />
     </>
@@ -174,15 +160,9 @@ function ContactSet({ still }: { still: boolean }) {
 function PrivacySet({ still }: { still: boolean }) {
   return (
     <>
-      <Settle still={still}>
         <Real name="padlock" size={0.052} position={[0, 0, 0]} rotation-y={0.3} />
-      </Settle>
-      <Settle still={still} delay={0.45}>
         <LeatherNotebook position={[2.05, 0, 0.75]} rotation-y={-0.35} />
-      </Settle>
-      <Settle still={still} delay={0.7}>
         <Pen kind="pen_fancy" position={[-0.2, 0, 1.35]} rotation-y={0.25} />
-      </Settle>
       <Scanned name="potted_plant_04" position={[2.35, 0, -2.4]} />
       <Motes still={still} />
     </>
@@ -195,9 +175,7 @@ function LostSet({ still }: { still: boolean }) {
     <>
       <Laptop screen={screen} still={still} rotation-y={0.18} position={[-0.2, 0, 0]} />
       <RealLamp still={still} position={[2.6, 0, -1.4]} rotation-y={-0.3} scale={0.8} />
-      <Settle still={still} delay={0.5}>
         <CoffeeCup position={[2.55, 0, 0.6]} rotation-y={-0.5} />
-      </Settle>
       <Steam still={still} position={[2.55, -0.25, 0.6]} />
       <Motes still={still} />
     </>

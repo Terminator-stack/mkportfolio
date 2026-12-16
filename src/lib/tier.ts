@@ -1,7 +1,7 @@
 /**
- * Runs before the first paint and marks computers that cannot draw the live 3D scenes without stalling the scroll:
+ * Runs before the first paint and marks computers that cannot afford the camera effects of the 3D scenes:
  * few processor cores, little memory, data saver, a touch screen, or a graphics chip built into the processor.
- * They get photographs of the same scenes. The answer is remembered, so the graphics check runs once per visitor.
+ * They run the same live scenes without those effects, and scroll natively. The answer is remembered, so the graphics check runs once per visitor.
  * To try either version by hand, set `tier` in localStorage to "lite" or "full".
  */
 export const TIER_SCRIPT = `(function(){try{

@@ -122,15 +122,11 @@ function Keys({ tools, cols, rows, still, onActive }: { tools: Tool[]; cols: num
       auto.next = t + 1.1;
     }
     group.current?.children.forEach((key, i) => {
-      const x = i % cols;
-      const z = Math.floor(i / cols);
-      const rise = still ? 1 : clamp((t - 0.15 - (x + z) * 0.09) / 0.65, 0, 1);
-      const bounce = 1 + 2.2 * Math.pow(rise - 1, 3) + 1.2 * Math.pow(rise - 1, 2);
       const pressed = hover.current === i || (auto.key === i && t - auto.at < 0.2);
       const [body, glow] = key.children as [THREE.Group, THREE.Mesh];
       const down = still ? 0 : damp(body.userData.down ?? 0, pressed ? 1 : 0, pressed ? 28 : 14, Math.min(delta, 0.1));
       body.userData.down = down;
-      body.position.y = 0.44 - down * TRAVEL - (1 - bounce) * 0.75;
+      body.position.y = 0.44 - down * TRAVEL;
       const lit = damp(glow.userData.lit ?? 0, pressed ? 1 : 0, pressed ? 20 : 3.5, Math.min(delta, 0.1));
       glow.userData.lit = lit;
       (glow.material as THREE.MeshBasicMaterial).opacity = lit;

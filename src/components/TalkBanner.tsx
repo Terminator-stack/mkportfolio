@@ -37,8 +37,8 @@ export function TalkBanner({ children, second }: { children: ReactNode; second?:
           </div>
         </div>
         <SceneMount
-          pocket={
-            <Link href="/contact" tabIndex={-1} aria-hidden className="absolute inset-0 hidden pocket:block">
+          photo={
+            <Link href="/contact" tabIndex={-1} aria-hidden className="absolute inset-0">
               <Still name="key" className={FADE} />
             </Link>
           }

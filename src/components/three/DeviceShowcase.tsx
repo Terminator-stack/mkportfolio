@@ -24,7 +24,7 @@ export function DeviceShowcase({
   tall?: boolean;
   mobile?: string;
   label: string;
-  /** Photograph of this desk, for slower computers. */
+  /** Photograph of this desk, shown until it comes alive. */
   photo: string;
   fallback: ReactNode;
 }) {
@@ -50,12 +50,12 @@ export function DeviceShowcase({
         onPointerMove={move}
         onPointerUp={up}
         onPointerCancel={up}
-        className="cursor-grab touch-pan-y select-none active:cursor-grabbing pocket:cursor-auto"
+        className="cursor-grab touch-pan-y select-none active:cursor-grabbing"
       >
         <SceneMount label={label} fallback={
           <>
-            <div className="lite-wide:opacity-0">{fallback}</div>
-            <div className={`absolute hidden lite-wide:block ${AROUND}`}><WideStill name={photo} /></div>
+            <div className="lg:opacity-0">{fallback}</div>
+            <div className={`absolute hidden lg:block ${AROUND}`}><WideStill name={photo} /></div>
           </>
         } canvasClassName={AROUND}>
           {(state) => <DeskScene {...state} set="case" screen={screen} tall={tall} mobile={mobile} turn={turn} />}

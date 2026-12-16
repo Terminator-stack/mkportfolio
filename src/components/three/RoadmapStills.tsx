@@ -18,10 +18,10 @@ function Stop({ i, travel }: { i: number; travel: MotionValue<number> }) {
   );
 }
 
-/** The roadmap desk on phones, tablets and slower computers: photographs of each stop that follow the scroll. */
+/** The roadmap desk as photographs: on phones and tablets, and until the live one is ready. Pictures of each stop that follow the scroll. */
 export function RoadmapStills({ travel }: { travel: MotionValue<number> }) {
   return (
-    <div className="absolute inset-x-0 bottom-[290px] top-0 overflow-hidden sm:bottom-[360px] lite-wide:bottom-0">
+    <div className="absolute inset-x-0 bottom-[290px] top-0 overflow-hidden sm:bottom-[360px] lg:bottom-0">
       {ROADMAP.map((step, i) => (
         <Stop key={step.title} i={i} travel={travel} />
       ))}

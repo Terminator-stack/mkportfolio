@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import type { ReactNode } from "react";
 import { SceneMount } from "./SceneMount";
 import { Still } from "./Still";
 import type { DeskProps } from "./DeskScene";
@@ -15,12 +14,11 @@ const FADE =
  * The desk as a hero backdrop. On wide screens it fills the section behind the text and fades out on the
  * text side; on phones and tablets it is a band of its own. The fades are masks, so the page glow shows through.
  */
-export function DeskView({ scene, label, className = "", fallback, photo = scene.set }: { scene: DeskProps; label: string; className?: string; fallback?: ReactNode; /** Photograph used on phones and tablets. */ photo?: string }) {
+export function DeskView({ scene, label, className = "", photo = scene.set }: { scene: DeskProps; label: string; className?: string; /** Name of its photograph. */ photo?: string }) {
   return (
     <SceneMount
       label={label}
-      fallback={fallback}
-      pocket={<Still name={photo} wide={1280} className={FADE} />}
+      photo={<Still name={photo} wide={1280} className={FADE} />}
       className={`h-[21rem] sm:h-[30rem] xl:absolute xl:inset-0 xl:h-full ${className}`}
       canvasClassName={`inset-0 ${FADE}`}
     >

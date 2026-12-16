@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { useFrame, type ThreeElements } from "@react-three/fiber";
-import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
+import { useTexture } from "./textures";
 
 export type Focus = RefObject<THREE.Vector3>;
 

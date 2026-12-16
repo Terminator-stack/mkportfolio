@@ -75,8 +75,8 @@ export function ToolStack() {
         label={`A keyboard with one key per tool: ${TOOLS.map((t) => t.name).join(", ")}`}
         fallback={
           <>
-          <div className="hidden h-[42rem] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_84%,transparent)] lite-wide:block"><WideStill name="keyboard" /></div>
-          <div className="mx-auto max-w-7xl px-6 pt-10 md:px-10 lg:px-16 lite-wide:hidden">
+          <div className="hidden h-[42rem] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_84%,transparent)] lg:block"><WideStill name="keyboard" /></div>
+          <div className="mx-auto max-w-7xl px-6 pt-10 md:px-10 lg:px-16 lg:hidden">
           <div ref={grid} className="grid grid-cols-3 gap-2.5 md:grid-cols-6 sm:gap-5">
             {TOOLS.map((tool, i) => {
               const Icon = tool.icon;

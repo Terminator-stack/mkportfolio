@@ -19,11 +19,10 @@ export function useReducedMotionPref() {
 /** Phones and tablets. Keep in step with the `pocket` variant in globals.css. */
 const POCKET = "(pointer: coarse) and (max-width: 1023px)";
 
-/** Slower computers, marked before the first paint by the script in layout.tsx. */
+/** Slower computers, marked before the first paint by the script in layout.tsx. They run the live 3D without its camera effects. */
 export const isLite = () => "lite" in document.documentElement.dataset;
 
-/** Phones, tablets and slower computers. */
-export const isPocket = () => isLite() || window.matchMedia(POCKET).matches;
+export const isPocket = () => window.matchMedia(POCKET).matches;
 
 /** On these, photographs stand in for the live 3D scenes. `false` on the server, so use the CSS variant for markup. */
 export function usePocket() {
@@ -40,7 +39,7 @@ export function usePocket() {
 
 let webgl: boolean | undefined;
 function detectWebGL() {
-  // Photographs are used there, so there is no reason to start the graphics engine just to ask.
+  // Phones show photographs, so there is no reason to start the graphics engine just to ask.
   if (isPocket()) return true;
   if (webgl === undefined) {
     try {
@@ -72,3 +71,30 @@ if (typeof window !== "undefined") {
     { passive: true },
   );
 }
+
+/** How long the page has to rest, in ms, before heavy 3D work may run. */
+const REST = 160;
+let scrolledAt = -REST;
+if (typeof window !== "undefined") window.addEventListener("scroll", () => (scrolledAt = performance.now()), { passive: true });
+
+/** Resolves in a free moment while the page is not being scrolled. Loading work waits on it between small steps. */
+export async function calm() {
+  for (;;) {
+    await new Promise<void>((done) => ("requestIdleCallback" in window ? window.requestIdleCallback(() => done(), { timeout: 200 }) : setTimeout(done, 16)));
+    if (performance.now() - scrolledAt > REST) return;
+    await new Promise((done) => setTimeout(done, 60));
+  }
+}
+
+let line: Promise<unknown> = Promise.resolve();
+/** Scenes get ready one after another, never two at once. */
+export function inTurn(job: () => Promise<void>) {
+  const run = line.then(job, job);
+  line = run.catch(() => {}).then(() => openDoor());
+  return run;
+}
+
+let openDoor = () => {};
+const first = new Promise<void>((done) => (openDoor = done));
+/** Resolves once one scene is ready, or after a few seconds. Scenes far down the page let the nearest one go first. */
+export const afterFirst = () => Promise.race([first, new Promise<void>((done) => setTimeout(done, 5000))]);

@@ -90,7 +90,7 @@ export function displayMaterial() {
 const SILVER = new THREE.Color("#c9cbce");
 
 /**
- * MacBook Pro with a working hinge. The lid opens when it mounts.
+ * MacBook Pro with a working hinge. `lid` opens and closes it.
  * `scroll` slowly pans a tall full-page capture up and down the screen.
  */
 export function RealLaptop({
@@ -100,9 +100,8 @@ export function RealLaptop({
   still = false,
   lid,
   ...props
-}: { screen: THREE.Texture; screenAspect?: number; scroll?: boolean; still?: boolean; /** How far the lid is open, 0..1. Opens by itself when left out. */ lid?: () => number } & ThreeElements["group"]) {
+}: { screen: THREE.Texture; screenAspect?: number; scroll?: boolean; still?: boolean; /** How far the lid is open, 0..1. Open when left out. */ lid?: () => number } & ThreeElements["group"]) {
   const { scene } = useGLTF(FILES.macbook);
-  const age = useRef(0);
   // Copy and edits happen together, so a repeated memo run can never mix two copies.
   const parts = useMemo(() => {
     const object = copyOf(scene, { ground: false });
@@ -132,11 +131,10 @@ export function RealLaptop({
     rig.current.material.emissiveMap = screen;
     rig.current.material.needsUpdate = true;
   }, [parts, screen]);
-  useFrame(({ clock }, delta) => {
+  useFrame(({ clock }) => {
     const r = rig.current;
     if (!r) return;
-    age.current += Math.min(delta, 0.1);
-    const open = still ? 1 : lid ? lid() : THREE.MathUtils.smootherstep(age.current, 0.1, 1.9);
+    const open = lid?.() ?? 1;
     r.lid.rotation.x = (1 - open) * 1.94;
     r.material.emissiveIntensity = 0.9 * THREE.MathUtils.smoothstep(open, 0.35, 0.85);
     const map = r.material.emissiveMap;
@@ -159,11 +157,10 @@ export function RealLaptop({
 
 const BULB = "desk_lamp_arm_01_light";
 
-/** Scanned spring-arm lamp, clamped to the desk. It warms up when the page opens; a click turns it off and on. */
+/** Scanned spring-arm lamp, clamped to the desk. A click turns it off and on. */
 export function RealLamp({ still, power = 1, ...props }: { still: boolean; power?: number } & ThreeElements["group"]) {
   const [on, setOn] = useState(true);
-  const age = useRef(0);
-  const glow = useRef(still ? 1 : 0);
+  const glow = useRef(1);
   const light = useRef<THREE.SpotLight>(null);
   const { scene } = useGLTF(FILES.lamp);
   const { object, bulbMaterial } = useMemo(() => {
@@ -203,9 +200,7 @@ export function RealLamp({ still, power = 1, ...props }: { still: boolean; power
   }, []);
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.1);
-    age.current += dt;
-    const t = age.current;
-    const lit = on && (still || (t > 1.1 && !(t > 1.2 && t < 1.32)));
+    const lit = on;
     glow.current = still ? Number(lit) : THREE.MathUtils.damp(glow.current, Number(lit), lit ? 7 : 12, dt);
     if (light.current) light.current.intensity = 70 * glow.current * power;
     if (bulb.current) bulb.current.emissiveIntensity = 4 * glow.current;
