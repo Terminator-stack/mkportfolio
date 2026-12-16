@@ -34,7 +34,7 @@ export function PageHero({
         className="pointer-events-none absolute inset-x-0 top-0 h-[60%] bg-[radial-gradient(50%_60%_at_25%_0%,color-mix(in_srgb,var(--accent)_9%,transparent),transparent)]"
       />
 
-      <div className={`relative z-10 mx-auto grid max-w-7xl items-center gap-14 px-6 ${scene ? "pb-6 xl:pointer-events-none xl:pb-24" : "pb-20 lg:grid-cols-[1.05fr_1fr] lg:pb-24"} pt-32 md:px-10 md:pt-36 lg:min-h-[88vh] lg:gap-10 lg:px-16`}>
+      <div className={`relative z-10 mx-auto grid max-w-7xl items-center gap-14 px-6 ${scene ? "pb-6 xl:pointer-events-none xl:pb-24" : "pb-20 lg:grid-cols-[1.05fr_1fr] lg:pb-24"} pt-28 md:px-10 md:pt-36 lg:min-h-[88vh] lg:gap-10 lg:px-16`}>
         <div className={scene ? "xl:pointer-events-auto xl:max-w-[33rem]" : ""}>
           <p
             style={{ animationDelay: "0s" }}
@@ -72,7 +72,7 @@ export function PageHero({
                 <div key={s.label}>
                   <dt className="sr-only">{s.label}</dt>
                   <dd className="font-display text-3xl font-medium tracking-tight text-white sm:text-4xl">{s.value}</dd>
-                  <dd className="mt-2 text-[10px] uppercase tracking-[0.24em] text-white/45">{s.label}</dd>
+                  <dd className="mt-2 text-[11px] uppercase leading-snug tracking-[0.12em] text-white/60 sm:tracking-[0.2em]">{s.label}</dd>
                 </div>
               ))}
             </dl>

@@ -361,7 +361,6 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent-light);
   outline-offset: 3px;
-  border-radius: 6px;
 }
 a,
 button,
@@ -684,4 +683,71 @@ h2:is([class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="te
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-rise { animation: none; }
+}
+
+/* ---------- Touch ---------- */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (pointer: coarse) {
+  :is(a, button):active {
+    opacity: 0.75;
+    transition-duration: 0.05s;
+  }
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cards in one line to swipe along on phones; a grid from `md` up. */
+.swipe-row {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (max-width: 767px) {
+  .swipe-row {
+    grid-auto-flow: column;
+    grid-auto-columns: min(82%, 21rem);
+    gap: 0.75rem;
+    margin-inline: -1.5rem;
+    padding: 0.25rem 1.5rem 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.5rem;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .swipe-row::-webkit-scrollbar {
+    display: none;
+  }
+  .swipe-row > * {
+    scroll-snap-align: start;
+  }
+}
+
+/* Home project cards stack like a deck, where a whole card fits in the window. */
+@media (max-width: 1023px) and (min-height: 660px), (min-width: 1024px) and (min-height: 700px) {
+  .deck-card {
+    position: sticky;
+    top: calc(4.9rem + var(--i) * 0.5rem);
+  }
+}
+@media (min-width: 1024px) and (min-height: 700px) {
+  .deck-card {
+    top: calc(6.5rem + var(--i) * 0.9rem);
+  }
+}
+
+/* Full-screen screenshot */
+.zoom-shot[open] {
+  animation: zoom-shot 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes zoom-shot {
+  from { opacity: 0; transform: scale(0.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zoom-shot[open] { animation: none; }
 }

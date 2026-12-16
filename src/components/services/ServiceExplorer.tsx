@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -14,6 +14,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Drift, Reveal, Stagger, Words } from "../Reveal";
+import { ChipStrip } from "../ChipStrip";
 import { PhotoFrame } from "../PhotoFrame";
 
 const SERVICES = [
@@ -21,6 +22,7 @@ const SERVICES = [
     number: "01 /",
     icon: BrainCircuit,
     title: "AI Development & Intent Systems",
+    short: "AI systems",
     description:
       "Engineered custom AI systems, LLM multi-agent orchestration (OpenRouter), intent-based lead scoring, and automated product research engines across Amazon, eBay, TikTok Shop, and Temu.",
     features: [
@@ -36,6 +38,7 @@ const SERVICES = [
     number: "02 /",
     icon: Cpu,
     title: "SaaS & Web Product Engineering",
+    short: "SaaS & web",
     description:
       "Full-stack SaaS platforms, career productivity web applications, real-time analytics dashboards, and ATS resume engines built with Next.js App Router and TypeScript.",
     features: [
@@ -51,6 +54,7 @@ const SERVICES = [
     number: "03 /",
     icon: Gamepad2,
     title: "Gaming Software & Desktop Launchers",
+    short: "Gaming & desktop",
     description:
       "Custom gaming software launchers, Minecraft client isolation, 1-click modpack installer pipelines, and dark-mode ergonomic gaming interfaces.",
     features: [
@@ -60,12 +64,13 @@ const SERVICES = [
       "Desktop & Web Integration",
       "Gaming Software UX",
     ],
-    image: "/projects/swordyslauncher/cover.jpg",
+    image: "/projects/swordyslauncher/cover-2.jpg",
   },
   {
     number: "04 /",
     icon: Wrench,
     title: "Developer Tools & File Utilities",
+    short: "Tools & utilities",
     description:
       "High-speed, browser-first file utility applications and conversion tools engineered for zero-server upload privacy and low memory overhead.",
     features: [
@@ -81,6 +86,7 @@ const SERVICES = [
     number: "05 /",
     icon: Zap,
     title: "Marketing & Outreach Automation",
+    short: "Automation",
     description:
       "Social media signal extraction, automated direct outreach queues, lead qualification workflows, and real-time conversion monitoring.",
     features: [
@@ -95,6 +101,7 @@ const SERVICES = [
     number: "06 /",
     icon: Server,
     title: "Full-Stack API & Cloud Infrastructure",
+    short: "APIs & cloud",
     description:
       "Secure backend architecture, REST API design, edge caching, and automated Vercel deployment pipelines for maximum uptime.",
     features: [
@@ -111,9 +118,23 @@ export function ServiceExplorer() {
   const [active, setActive] = useState(0);
   const service = SERVICES[active];
   const Icon = service.icon;
+  const section = useRef<HTMLElement>(null);
+
+  // "/services#service-3" opens the third service; cards on the home page link here this way.
+  useEffect(() => {
+    function open() {
+      const n = Number(window.location.hash.match(/^#service-(\d)$/)?.[1]);
+      if (!n || n > SERVICES.length) return;
+      setActive(n - 1);
+      section.current?.scrollIntoView();
+    }
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, []);
 
   return (
-    <section className="relative border-b border-white/5 py-24 md:py-32">
+    <section ref={section} className="relative scroll-mt-4 border-b border-white/5 py-20 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
         <Reveal className="max-w-2xl">
           <p className="eyebrow">
@@ -125,30 +146,23 @@ export function ServiceExplorer() {
           <span className="mt-6 block h-1 w-14 rounded-full bg-accent" />
         </Reveal>
 
-          <Stagger className="mt-12 flex flex-wrap gap-3">
-            {SERVICES.map((s, i) => {
-              const TabIcon = s.icon;
-              const isActive = i === active;
-              return (
-                <button
-                  key={s.title}
-                  onClick={() => setActive(i)}
-                  className={`flex items-center gap-2 rounded-lg border px-5 py-3 text-sm font-semibold transition-colors ${
-                    isActive
-                      ? "border-accent bg-accent-gradient text-white"
-                      : "border-white/10 bg-surface-2 text-muted hover:border-white/20 hover:text-white"
-                  }`}
-                >
-                  <span className={`font-mono text-xs font-bold ${isActive ? "text-white" : "text-accent"}`}>{s.number}</span>
-                  <TabIcon className="h-4 w-4" />
-                  <span className="hidden sm:inline">{s.title}</span>
-                  <span className="sm:hidden">{s.title.split(" ")[0]}</span>
-                </button>
-              );
-            })}
-          </Stagger>
+        <ChipStrip
+          label="Choose a service"
+          className="mt-10 md:mt-12"
+          active={active}
+          onPick={setActive}
+          items={SERVICES.map(({ title, icon: TabIcon, short }) => ({
+            key: title,
+            content: (
+              <>
+                <TabIcon aria-hidden className="h-4 w-4" />
+                {short}
+              </>
+            ),
+          }))}
+        />
 
-        <div className="relative mt-10 min-h-[460px]">
+        <div className="relative mt-8 min-h-[460px] md:mt-10">
           <AnimatePresence mode="wait">
             <motion.div
               key={service.title}
@@ -163,9 +177,9 @@ export function ServiceExplorer() {
                 <Drift>
                   <PhotoFrame src={service.image} alt={service.title} />
                 </Drift>
-                <div className="absolute bottom-4 left-4 flex items-center gap-3 rounded-xl border border-white/10 bg-black/70 px-4 py-2.5 backdrop-blur-md">
-                  <span className="font-mono text-xs font-bold text-accent">{service.number}</span>
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/20 text-accent">
+                <div className="absolute bottom-4 left-4 right-4 flex w-fit items-center gap-3 rounded-xl border border-white/10 bg-black/70 px-4 py-2.5 backdrop-blur-md">
+                  <span className="whitespace-nowrap font-mono text-xs font-bold text-accent">{service.number}</span>
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/20 text-accent">
                     <Icon className="h-4 w-4" />
                   </div>
                   <span className="text-xs font-bold text-white">{service.title}</span>
@@ -173,7 +187,7 @@ export function ServiceExplorer() {
               </div>
 
               <div>
-                <span className="font-mono text-sm font-bold uppercase tracking-widest text-accent">
+                <span className="font-mono text-xs font-bold uppercase tracking-widest text-accent sm:text-sm">
                   {service.number} Discipline
                 </span>
                 <h3 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
@@ -195,7 +209,7 @@ export function ServiceExplorer() {
                 </Stagger>
                 <Link
                   href="/contact"
-                  className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent-gradient px-7 py-3 text-sm font-semibold text-white"
+                  className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent-gradient px-7 max-sm:w-full text-sm font-semibold text-white"
                 >
                   Request Consultation <ArrowRight className="h-4 w-4" />
                 </Link>

@@ -21,14 +21,14 @@ export function TalkBanner({ children, second }: { children: ReactNode; second?:
       <div className="relative grid overflow-hidden rounded-3xl border border-white/10 bg-surface-2 lg:min-h-[26rem] lg:grid-cols-2">
         <div className="relative z-10 flex flex-col justify-center px-7 pb-2 pt-10 sm:p-14">
           {children}
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-2.5 sm:mt-9 sm:gap-3">
             <span onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
-              <MagneticButton href="/contact" className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white">
+              <MagneticButton href="/contact" className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-gradient px-5 py-3.5 sm:px-7 text-sm font-semibold text-white">
                 Let&apos;s talk <ArrowRight className="h-4 w-4" />
               </MagneticButton>
             </span>
             {second && (
-              <MagneticButton href={second.href} className="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10">
+              <MagneticButton href={second.href} className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-5 py-3.5 sm:px-7 text-sm font-semibold text-white transition-colors hover:bg-white/10">
                 {second.label}
               </MagneticButton>
             )}

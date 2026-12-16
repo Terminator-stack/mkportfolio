@@ -11,7 +11,7 @@ const STATS = [
 
 export function StatsValue() {
   return (
-    <section className="relative border-t border-white/5 py-24 md:py-32">
+    <section className="relative border-t border-white/5 py-20 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
         <Reveal className="max-w-3xl text-center mx-auto">
           <p className="inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.3em] text-white/50">
@@ -29,16 +29,16 @@ export function StatsValue() {
           </p>
         </Reveal>
 
-          <Stagger className="mt-16 grid grid-cols-2 gap-6 md:grid-cols-4">
+          <Stagger className="mt-12 grid grid-cols-2 gap-3 sm:gap-6 md:mt-16 md:grid-cols-4">
             {STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-white/10 bg-surface-2 px-6 py-8 text-center"
+                className="rounded-2xl border border-white/10 bg-surface-2 px-4 py-7 text-center sm:px-6 sm:py-8"
               >
                 <div className="font-display text-4xl font-medium tracking-tight text-white sm:text-5xl">
                   <Counter value={stat.value} suffix={stat.suffix} />
                 </div>
-                <div className="mt-3 text-[11px] font-medium uppercase tracking-[0.22em] text-white/45">
+                <div className="mt-3 text-[11px] font-medium uppercase tracking-[0.16em] text-white/55 sm:tracking-[0.22em]">
                   {stat.label}
                 </div>
               </div>

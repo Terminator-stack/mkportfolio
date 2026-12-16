@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Geist, Instrument_Serif, Anton, JetBrains_Mono } from "next/font/google";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { PageMotion } from "@/components/PageMotion";
@@ -90,6 +90,9 @@ export const metadata: Metadata = {
     },
   },
 };
+
+/** Colours the phone browser's own bars to match the page. */
+export const viewport: Viewport = { themeColor: "#080808", colorScheme: "dark" };
 
 const personSchema = {
   "@context": "https://schema.org",

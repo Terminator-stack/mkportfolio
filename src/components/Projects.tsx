@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
@@ -27,30 +28,32 @@ export function Projects() {
             </p>
           </Reveal>
 
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="shrink-0">
             <MagneticButton
               href="/portfolio"
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
             >
               View All {PROJECTS.length} Projects <ArrowRight className="h-4 w-4" />
             </MagneticButton>
           </Reveal>
         </div>
 
-        <div className="mt-16 flex flex-col gap-8">
+        {/* Each card holds its place while the next one slides over it. */}
+        <div className="mt-12 flex flex-col gap-8 md:mt-16">
           {featured.map((project, i) => {
             const reversed = i % 2 === 1;
             return (
-              <Reveal key={project.slug} from={reversed ? "right" : "left"}>
+              <div key={project.slug} className="deck-card" style={{ "--i": i } as CSSProperties}>
+              <Reveal>
                 <motion.div
                   whileHover={{ y: -4 }}
                   transition={{ type: "spring", stiffness: 250, damping: 20 }}
-                  className={`group card-hover-glow flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-surface-2 transition-shadow lg:flex-row ${
+                  className={`group card-hover-glow flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-surface-2 shadow-[0_-18px_50px_-18px_rgba(0,0,0,0.9)] transition-shadow lg:flex-row ${
                     reversed ? "lg:flex-row-reverse" : ""
                   }`}
                 >
                   <div
-                    className={`relative w-full overflow-hidden bg-gradient-to-br ${project.tint} via-black to-black p-6 sm:p-10 lg:w-[56%]`}
+                    className={`relative w-full overflow-hidden bg-gradient-to-br ${project.tint} via-black to-black p-5 sm:p-10 lg:w-[56%]`}
                   >
                     <div aria-hidden className="absolute inset-0 noise-grid opacity-30" />
                     <span
@@ -79,7 +82,7 @@ export function Projects() {
                     </StandUp>
                   </div>
 
-                  <div className="flex w-full flex-col justify-center p-8 lg:w-[44%] sm:p-10">
+                  <div className="flex w-full flex-col justify-center p-6 lg:w-[44%] sm:p-10">
                     <div className="flex items-center justify-between">
                       <p className="text-xs font-semibold uppercase tracking-wider text-accent">
                         {project.category}
@@ -92,10 +95,10 @@ export function Projects() {
                     <p className="mt-1 text-xs font-medium text-white/60">
                       {project.subtitle}
                     </p>
-                    <p className="mt-3 text-sm text-muted sm:text-base leading-relaxed">
+                    <p className="mt-3 text-sm leading-relaxed text-muted max-sm:line-clamp-3 sm:text-base">
                       {project.solution}
                     </p>
-                    <Stagger className="mt-5 flex flex-wrap gap-2">
+                    <Stagger className="mt-5 flex flex-wrap gap-2 max-sm:hidden">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
@@ -105,20 +108,20 @@ export function Projects() {
                         </span>
                       ))}
                     </Stagger>
-                    <div className="mt-7 flex flex-wrap gap-3">
+                    <div className="mt-5 flex gap-2.5 sm:mt-7 sm:gap-3">
                       {project.liveUrl && (
                         <a
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-5 py-2.5 text-sm font-semibold text-white"
+                          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent-gradient px-5 max-sm:flex-1 max-sm:whitespace-nowrap max-sm:px-3 text-sm font-semibold text-white"
                         >
                           Live Product <ExternalLink className="h-4 w-4" />
                         </a>
                       )}
                       <Link
                         href={`/portfolio/${project.slug}`}
-                        className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 max-sm:flex-1 max-sm:whitespace-nowrap max-sm:px-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
                       >
                         Case Study <ArrowRight className="h-4 w-4" />
                       </Link>
@@ -126,6 +129,7 @@ export function Projects() {
                   </div>
                 </motion.div>
               </Reveal>
+              </div>
             );
           })}
         </div>

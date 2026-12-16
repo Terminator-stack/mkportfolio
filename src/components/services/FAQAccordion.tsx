@@ -42,7 +42,7 @@ export function FAQAccordion() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section className="relative border-b border-white/5 py-24 md:py-32">
+    <section className="relative border-b border-white/5 py-20 md:py-32">
       <div className="mx-auto max-w-4xl px-6 md:px-10 lg:px-16">
         <Reveal>
           <p className="eyebrow">
@@ -59,12 +59,15 @@ export function FAQAccordion() {
               return (
                 <div key={faq.question}>
                   <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-${i}`}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex w-full items-center justify-between gap-4 py-6 text-left"
+                    className="flex w-full items-center justify-between gap-4 py-5 text-left sm:py-6"
                   >
                     <span
                       className={`text-base font-semibold sm:text-lg ${
-                        isOpen ? "text-white" : "text-muted"
+                        isOpen ? "text-white" : "text-white/70"
                       }`}
                     >
                       {faq.question}
@@ -72,7 +75,7 @@ export function FAQAccordion() {
                     <motion.span
                       animate={{ rotate: isOpen ? 45 : 0 }}
                       transition={{ duration: 0.25 }}
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-surface-2 text-accent"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-surface-2 text-accent"
                     >
                       <Plus className="h-4 w-4" />
                     </motion.span>
@@ -80,13 +83,14 @@ export function FAQAccordion() {
                   <AnimatePresence initial={false}>
                     {isOpen && (
                       <motion.div
+                        id={`faq-${i}`}
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
-                        <p className="pb-6 text-sm text-muted sm:text-base">
+                        <p className="pb-6 pr-4 text-[15px] text-muted sm:text-base">
                           {faq.answer}
                         </p>
                       </motion.div>

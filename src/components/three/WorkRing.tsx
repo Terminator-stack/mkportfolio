@@ -104,7 +104,7 @@ export function WorkRing() {
         </div>
         <Link
           href="/portfolio"
-          className="hidden shrink-0 text-sm font-semibold text-muted transition-colors hover:text-white sm:block"
+          className="shrink-0 py-2 text-sm font-semibold text-muted transition-colors hover:text-white"
         >
           Browse all →
         </Link>
@@ -114,9 +114,9 @@ export function WorkRing() {
         onPointerDown={down}
         onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
         onPointerLeave={() => setHeld(false)}
-        className="relative mt-4 cursor-grab touch-pan-y select-none active:cursor-grabbing">
+        className="relative mt-2 cursor-grab sm:mt-4 touch-pan-y select-none active:cursor-grabbing">
         <SceneMount
-          className="h-[340px] sm:h-[440px] lg:h-[540px]"
+          className="h-[340px] pocket:h-[272px] sm:h-[440px] sm:pocket:h-[360px] lg:h-[540px]"
           pocket={<PocketRing covers={COVERS} index={index} drag={swipe} onPick={pick} still={still} />}
           fallback={
             <div className="flex h-[340px] items-center sm:h-[440px] lg:h-[540px]">
@@ -145,7 +145,7 @@ export function WorkRing() {
               <p className="mt-1 text-sm text-muted">{current.subtitle}</p>
               <Link
                 href={`/portfolio/${current.slug}`}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-5 py-2 text-xs font-semibold text-accent-light transition-colors hover:bg-accent/20"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 min-h-11 px-6 text-[13px] font-semibold text-accent-light transition-colors hover:bg-accent/20"
               >
                 Open case study <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
@@ -160,7 +160,7 @@ export function WorkRing() {
         <button
           type="button"
           onClick={() => setPlaying((v) => !v)}
-          className="relative mx-auto mt-2 flex items-center gap-2 px-3 py-2 text-xs font-medium text-muted transition-colors hover:text-white"
+          className="relative mx-auto mt-2 flex min-h-11 items-center gap-2 px-4 text-xs font-medium text-muted transition-colors hover:text-white"
         >
           {playing ? <Pause aria-hidden className="h-3.5 w-3.5" /> : <Play aria-hidden className="h-3.5 w-3.5" />}
           {playing ? "Pause rotation" : "Rotate"}

@@ -1,6 +1,7 @@
 "use client";
 
 import { BrainCircuit, Cpu, Gamepad2, Wrench, Zap, Server, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { Reveal, Words } from "./Reveal";
 import { MagneticButton } from "./MagneticButton";
 import { TiltCard } from "./TiltCard";
@@ -69,12 +70,12 @@ export function Services() {
           </Words></h2>
         </Reveal>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="swipe-row mt-12 md:mt-16 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
           {SERVICES.map((service, i) => {
             const Icon = service.icon;
             return (
               <Reveal key={service.title} delay={0.09 * (i % 3)} from="flip" className="h-full">
-                <TiltCard className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-surface-2 p-8 transition-colors hover:border-accent/40">
+                <TiltCard className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-surface-2 p-7 transition-colors hover:border-accent/40 sm:p-8">
                   <div
                     aria-hidden
                     className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent/0 blur-3xl transition-colors duration-500 group-hover:bg-accent/15"
@@ -95,17 +96,18 @@ export function Services() {
                       {service.description}
                     </p>
                   </div>
-                  <div className="mt-8 border-t border-white/10 pt-4 flex items-center justify-between">
+                  <div className="mt-8 border-t border-white/10 pt-4 flex items-center justify-between gap-4">
                     <span className="text-xs font-medium text-accent/80">
                       {service.highlight}
                     </span>
-                    <a
-                      href="/services"
+                    {/* Stretched over the card, so a tap anywhere opens this service. */}
+                    <Link
+                      href={`/services#service-${i + 1}`}
                       aria-label={`Explore ${service.title}`}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-white transition-colors group-hover:text-accent"
+                      className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-white transition-colors group-hover:text-accent after:absolute after:inset-0 after:z-10 after:content-['']"
                     >
                       Explore <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
+                    </Link>
                   </div>
                 </TiltCard>
               </Reveal>
@@ -117,7 +119,7 @@ export function Services() {
           <div className="mt-14 flex justify-center">
             <MagneticButton
               href="/services"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
             >
               View Full Services Specification <ArrowUpRight className="h-4 w-4" />
             </MagneticButton>

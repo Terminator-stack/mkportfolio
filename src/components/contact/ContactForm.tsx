@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import emailjs from "@emailjs/browser";
@@ -35,6 +35,9 @@ const CONTACT_INFO = [
   { icon: MapPin, label: "Location", value: SITE.location, href: undefined },
 ];
 
+/** One tap fills the subject. */
+const NEEDS = ["Web app", "Dashboard", "Online store", "AI feature", "Desktop app", "Improve my site"];
+
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "mail-app" | "error">(
     "idle"
@@ -44,10 +47,13 @@ export function ContactForm() {
     handleSubmit,
     reset,
     setValue,
+    control,
     formState: { errors },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
   });
+
+  const subject = useWatch({ control, name: "subject" });
 
   // An address typed in the footer form is waiting here.
   useEffect(() => {
@@ -99,15 +105,15 @@ export function ContactForm() {
   }
 
   return (
-    <section id="contact-form" className="relative scroll-mt-24 py-24 md:py-32">
+    <section id="contact-form" className="relative scroll-mt-10 py-16 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <Reveal from="left">
-            <div className="flex h-full flex-col rounded-3xl border border-white/10 bg-surface-2 p-8 sm:p-10">
+            <div className="flex h-full flex-col rounded-3xl border border-white/10 bg-surface-2 p-6 sm:p-10">
               <p className="eyebrow">
                 Contact Info
               </p>
-              <Stagger className="mt-8 flex flex-col gap-8">
+              <Stagger className="mt-6 flex flex-col gap-3 sm:mt-8 sm:gap-5">
                 {CONTACT_INFO.map((item) => {
                   const Icon = item.icon;
                   const content = (
@@ -115,7 +121,7 @@ export function ContactForm() {
                       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-black/60 text-accent">
                         <Icon className="h-4 w-4" />
                       </span>
-                      <div>
+                      <div className="min-w-0">
                         <p className="text-xs uppercase tracking-wider text-muted">
                           {item.label}
                         </p>
@@ -131,12 +137,12 @@ export function ContactForm() {
                       href={item.href}
                       target={item.href.startsWith("http") ? "_blank" : undefined}
                       rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className="flex items-center gap-4 transition-opacity hover:opacity-80"
+                      className="flex min-h-14 items-center gap-4 transition-opacity hover:opacity-80"
                     >
                       {content}
                     </a>
                   ) : (
-                    <div key={item.label} className="flex items-center gap-4">
+                    <div key={item.label} className="flex min-h-14 items-center gap-4">
                       {content}
                     </div>
                   );
@@ -160,7 +166,7 @@ export function ContactForm() {
             <form
               onSubmit={handleSubmit(onSubmit)}
               noValidate
-              className="h-full rounded-3xl border border-white/10 bg-surface-2 p-8 sm:p-10"
+              className="h-full rounded-3xl border border-white/10 bg-surface-2 p-6 sm:p-10"
             >
               <p className="eyebrow">
                 Send A Message
@@ -172,12 +178,13 @@ export function ContactForm() {
                   <input
                     type="text"
                     placeholder="Your name"
+                    autoComplete="name"
                     aria-invalid={!!errors.name}
-                    className="rounded-full border border-white/10 bg-black/40 px-5 py-3 text-sm text-white placeholder:text-muted/70 focus:border-accent/50 focus:outline-none"
+                    className="rounded-full border border-white/10 bg-black/40 h-12 px-5 text-base text-white placeholder:text-muted/70 focus:border-accent/60 focus:outline-none aria-invalid:border-[#ff8a6b]/70 sm:text-sm"
                     {...register("name")}
                   />
                   {errors.name && (
-                    <span className="text-xs text-accent-light">
+                    <span role="alert" className="text-[13px] text-[#ff9d82]">
                       {errors.name.message}
                     </span>
                   )}
@@ -187,29 +194,49 @@ export function ContactForm() {
                   <input
                     type="email"
                     placeholder="you@email.com"
+                    autoComplete="email"
                     aria-invalid={!!errors.email}
-                    className="rounded-full border border-white/10 bg-black/40 px-5 py-3 text-sm text-white placeholder:text-muted/70 focus:border-accent/50 focus:outline-none"
+                    className="rounded-full border border-white/10 bg-black/40 h-12 px-5 text-base text-white placeholder:text-muted/70 focus:border-accent/60 focus:outline-none aria-invalid:border-[#ff8a6b]/70 sm:text-sm"
                     {...register("email")}
                   />
                   {errors.email && (
-                    <span className="text-xs text-accent-light">
+                    <span role="alert" className="text-[13px] text-[#ff9d82]">
                       {errors.email.message}
                     </span>
                   )}
                 </label>
               </Stagger>
 
+              <div role="group" aria-label="What do you need?" className="mt-7">
+                <p aria-hidden className="text-sm text-muted">What do you need?</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {NEEDS.map((need) => (
+                    <button
+                      key={need}
+                      type="button"
+                      aria-pressed={subject === need}
+                      onClick={() => setValue("subject", need, { shouldValidate: true })}
+                      className={`min-h-11 rounded-full border px-4 text-sm font-medium transition-colors ${
+                        subject === need ? "border-transparent bg-[#EFEBE3] text-black" : "border-white/10 bg-black/40 text-white/75 hover:border-white/30 hover:text-white"
+                      }`}
+                    >
+                      {need}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <label className="mt-6 flex flex-col gap-2">
                 <span className="text-sm text-muted">Subject</span>
                 <input
                   type="text"
-                  placeholder="What's this about?"
+                  placeholder="Pick one above or write your own"
                   aria-invalid={!!errors.subject}
-                  className="rounded-full border border-white/10 bg-black/40 px-5 py-3 text-sm text-white placeholder:text-muted/70 focus:border-accent/50 focus:outline-none"
+                  className="rounded-full border border-white/10 bg-black/40 h-12 px-5 text-base text-white placeholder:text-muted/70 focus:border-accent/60 focus:outline-none aria-invalid:border-[#ff8a6b]/70 sm:text-sm"
                   {...register("subject")}
                 />
                 {errors.subject && (
-                  <span className="text-xs text-accent-light">
+                  <span role="alert" className="text-[13px] text-[#ff9d82]">
                     {errors.subject.message}
                   </span>
                 )}
@@ -221,11 +248,11 @@ export function ContactForm() {
                   rows={5}
                   placeholder="Tell me about your project..."
                   aria-invalid={!!errors.message}
-                  className="resize-none rounded-2xl border border-white/10 bg-black/40 px-5 py-4 text-sm text-white placeholder:text-muted/70 focus:border-accent/50 focus:outline-none"
+                  className="resize-none rounded-2xl border border-white/10 bg-black/40 px-5 py-4 text-base text-white placeholder:text-muted/70 focus:border-accent/60 focus:outline-none aria-invalid:border-[#ff8a6b]/70 sm:text-sm"
                   {...register("message")}
                 />
                 {errors.message && (
-                  <span className="text-xs text-accent-light">
+                  <span role="alert" className="text-[13px] text-[#ff9d82]">
                     {errors.message.message}
                   </span>
                 )}
@@ -234,7 +261,7 @@ export function ContactForm() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="group mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-accent-gradient px-8 py-3.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-70"
+                className="group mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent-gradient px-8 max-sm:w-full text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {status === "loading" ? (
                   <>
@@ -242,25 +269,25 @@ export function ContactForm() {
                   </>
                 ) : (
                   <>
-                    Send Message <Send className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1 group-hover:rotate-12" />
+                    Send message <Send className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1 group-hover:rotate-12" />
                   </>
                 )}
               </button>
 
               {status === "success" && (
-                <p className="mt-4 flex items-center gap-2 text-sm text-white">
+                <p role="status" className="mt-4 flex items-center gap-2 text-sm text-white">
                   <CheckCircle2 className="h-4 w-4 text-accent" />
                   Thanks — your message is on its way. I&apos;ll reply soon.
                 </p>
               )}
               {status === "mail-app" && (
-                <p className="mt-4 flex items-center gap-2 text-sm text-white">
+                <p role="status" className="mt-4 flex items-center gap-2 text-sm text-white">
                   <Mail className="h-4 w-4 shrink-0 text-accent" />
                   Your mail app should now be open with this message. Press send there to finish, or write to {SITE.email}.
                 </p>
               )}
               {status === "error" && (
-                <p className="mt-4 flex items-center gap-2 text-sm text-white">
+                <p role="alert" className="mt-4 flex items-center gap-2 text-sm text-white">
                   <AlertCircle className="h-4 w-4 text-accent" />
                   Something went wrong — please email me directly at{" "}
                   {SITE.email}.

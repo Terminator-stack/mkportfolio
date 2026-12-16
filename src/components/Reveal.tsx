@@ -28,7 +28,7 @@ export function Reveal({
 }) {
   // The wrapper stays put: an element that starts shifted or tilted would report its own position wrongly.
   const ref = useRef<HTMLDivElement>(null);
-  const shown = useInView(ref, { once: true, margin: "-80px" });
+  const shown = useInView(ref, { once: true, margin: "-80px 0px" });
   return (
     <div ref={ref} className={className}>
       <motion.div
@@ -47,7 +47,7 @@ export function Reveal({
 /** Shows its direct children one after another. Use in place of a plain grid or list wrapper. */
 export function Stagger({ children, className = "", as: Tag = "div" }: { children: ReactNode; className?: string; as?: "div" | "ul" | "ol" }) {
   const ref = useRef<HTMLElement>(null);
-  const shown = useInView(ref, { once: true, margin: "-70px" });
+  const shown = useInView(ref, { once: true, margin: "-70px 0px" });
   return (
     <Tag ref={ref as never} data-in={shown || undefined} className={`stagger ${className}`}>
       {children}
@@ -58,7 +58,7 @@ export function Stagger({ children, className = "", as: Tag = "div" }: { childre
 /** Heading text that stands up word by word. Coloured spans inside keep their colour. */
 export function Words({ children, delay = 0.1 }: { children: ReactNode; delay?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const shown = useInView(ref, { once: true, margin: "-70px" });
+  const shown = useInView(ref, { once: true, margin: "-70px 0px" });
   const parts: { node: ReactNode; className?: string }[] = [];
   Children.forEach(children, (child) => {
     const props = isValidElement<{ children?: ReactNode; className?: string }>(child) ? child.props : undefined;
