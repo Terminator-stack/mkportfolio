@@ -6,7 +6,7 @@ import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import { Stage } from "./Stage";
 import type { SceneState } from "./SceneMount";
-import { crisp } from "./devices";
+import { crisp, lean } from "./devices";
 import { curvedPlane, makeScreenMaterial, type ScreenMaterial } from "./screenMaterial";
 import { pointer } from "./hooks";
 
@@ -30,7 +30,7 @@ function Ring({ covers, index, drag, onPick, still }: RingProps & { still: boole
   const group = useRef<THREE.Group>(null);
   const spin = useRef(index - (still ? 0 : 2.5));
   const invalidate = useThree((s) => s.invalidate);
-  const textures = useTexture(covers, crisp);
+  const textures = useTexture(covers.map(lean), crisp);
   const geometry = useMemo(() => curvedPlane(PW, PH, R), []);
   const materials = useMemo(() => textures.map((t) => [makeScreenMaterial(t), makeScreenMaterial(t, true)]), [textures]);
   useEffect(() => () => materials.flat().forEach((m) => m.dispose()), [materials]);

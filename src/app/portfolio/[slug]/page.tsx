@@ -107,7 +107,8 @@ export default async function CaseStudyPage({
           <div aria-hidden className="absolute inset-0 noise-grid opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
 
           <div className="relative z-10 mx-auto max-w-7xl px-6 pb-10 pt-32 md:px-10 md:pt-40 lg:px-16">
-            <Reveal>
+            {/* Entrance in CSS, so the title does not wait for the page's JavaScript. */}
+            <div className="hero-rise">
               <Link
                 href="/portfolio"
                 className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/40 px-4 py-2 text-xs font-medium text-white/70 backdrop-blur-md transition-colors hover:border-white/25 hover:text-white"
@@ -118,7 +119,7 @@ export default async function CaseStudyPage({
                 <div>
                   <p className={eyebrow}>Case Study · {String(index + 1).padStart(2, "0")}</p>
                   <h1 className="font-display mt-4 text-balance text-5xl font-extrabold leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-7xl">
-                    <Words>{project.title}</Words>
+                    {project.title}
                   </h1>
                   <p className="mt-5 max-w-2xl text-lg text-white/70 sm:text-xl">{project.subtitle}</p>
                   <div className="mt-8 flex flex-wrap gap-3">
@@ -162,7 +163,7 @@ export default async function CaseStudyPage({
                   ))}
                 </dl>
               </div>
-            </Reveal>
+            </div>
           </div>
 
           {project.cover && (

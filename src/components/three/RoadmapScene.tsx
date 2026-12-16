@@ -78,7 +78,7 @@ function Wireframes() {
 }
 
 function Design() {
-  const screen = useTexture("/projects/stockroom/cover.jpg", crisp);
+  const screen = useTexture("/projects/stockroom/cover.webp", crisp);
   const swatches = useDrawing(drawSwatches, 400, 960);
   return (
     <>
@@ -117,7 +117,7 @@ function Backend() {
 }
 
 function Testing({ still, travel, i }: Arriving) {
-  const [screen, small] = useTexture(["/projects/stockroom/cover.jpg", "/projects/stockroom/mobile.jpg"], crisp);
+  const [screen, small] = useTexture(["/projects/stockroom/cover.webp", "/projects/stockroom/mobile.webp"], crisp);
   const list = useDrawing(drawChecklist, 1024, 1448);
   return (
     <>
@@ -130,7 +130,7 @@ function Testing({ still, travel, i }: Arriving) {
 }
 
 function Launch({ still, travel, i }: Arriving) {
-  const [screen, small] = useTexture(["/projects/stockroom/cover.jpg", "/projects/stockroom/mobile.jpg"], crisp);
+  const [screen, small] = useTexture(["/projects/stockroom/cover.webp", "/projects/stockroom/mobile.webp"], crisp);
   const live = useMemo(() => browserTexture(screen.image as HTMLImageElement, "stockroom-demo-hazel.vercel.app"), [screen]);
   useEffect(() => () => live.dispose(), [live]);
   return (
