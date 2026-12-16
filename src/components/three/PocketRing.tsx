@@ -23,12 +23,12 @@ function Panel({ src, i, n, spin, onPick }: { src: string; i: number; n: number;
       style={{ opacity, visibility, width: unit(3.05), marginLeft: unit(-1.525), marginTop: unit(-0.95), transform: `rotateY(${(i * 360) / n}deg) translateZ(${unit(RADIUS)})` }}
       className="absolute left-1/2 top-1/2 aspect-[16/10] overflow-hidden rounded-xl border border-white/15 bg-surface-2"
     >
-      <Image src={src} alt="" fill sizes="(min-width: 640px) 400px, 310px" draggable={false} className="object-cover object-top" />
+      <Image src={src} alt="" fill sizes="(min-width: 1024px) 525px, (min-width: 640px) 400px, 310px" draggable={false} className="object-cover object-top" />
     </motion.div>
   );
 }
 
-/** The project ring for phones and tablets, turned by CSS transforms so it needs no 3D engine. */
+/** The project ring for phones, tablets and slower computers, turned by CSS transforms so it needs no 3D engine. */
 export function PocketRing({ covers, index, drag, onPick, still }: { covers: string[]; index: number; drag: MotionValue<number>; onPick: (panel: number) => void; still: boolean }) {
   const n = covers.length;
   const spin = useSpring(index, still ? { duration: 0 } : { stiffness: 70, damping: 17 });
@@ -39,7 +39,7 @@ export function PocketRing({ covers, index, drag, onPick, still }: { covers: str
   return (
     <div
       onPointerDown={(e) => (downAt.current = e.clientX)}
-      className="absolute inset-0 hidden overflow-hidden [--u:min(25vw,99px)] pocket:block sm:[--u:128px]"
+      className="absolute inset-0 hidden overflow-hidden [--u:min(25vw,99px)] pocket:block sm:[--u:128px] lite-wide:[--u:172px]"
       style={{ perspective: unit(EYE) }}
     >
       <motion.div style={{ transform, transformStyle: "preserve-3d" }} className="absolute inset-0">

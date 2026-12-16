@@ -116,7 +116,7 @@ export function WorkRing() {
         onPointerLeave={() => setHeld(false)}
         className="relative mt-2 cursor-grab sm:mt-4 touch-pan-y select-none active:cursor-grabbing">
         <SceneMount
-          className="h-[340px] pocket:h-[272px] sm:h-[440px] sm:pocket:h-[360px] lg:h-[540px]"
+          className="h-[340px] pocket:h-[272px] sm:h-[440px] sm:pocket:h-[360px] lg:h-[540px] lite-wide:h-[500px]"
           pocket={<PocketRing covers={COVERS} index={index} drag={swipe} onPick={pick} still={still} />}
           fallback={
             <div className="flex h-[340px] items-center sm:h-[440px] lg:h-[540px]">

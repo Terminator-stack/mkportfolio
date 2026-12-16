@@ -19,6 +19,7 @@ import {
 import { Code2, Bot, Sparkles, Monitor, Palette, FileCode } from "lucide-react";
 import { Reveal, Words } from "./Reveal";
 import { SceneMount } from "./three/SceneMount";
+import { WideStill } from "./three/Still";
 import type { Tool } from "./three/KeyboardScene";
 
 const KeyboardScene = dynamic(() => import("./three/KeyboardScene"), { ssr: false });
@@ -73,7 +74,9 @@ export function ToolStack() {
         canvasClassName="inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_84%,transparent)]"
         label={`A keyboard with one key per tool: ${TOOLS.map((t) => t.name).join(", ")}`}
         fallback={
-          <div className="mx-auto max-w-7xl px-6 pt-10 md:px-10 lg:px-16">
+          <>
+          <div className="hidden h-[42rem] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_84%,transparent)] lite-wide:block"><WideStill name="keyboard" /></div>
+          <div className="mx-auto max-w-7xl px-6 pt-10 md:px-10 lg:px-16 lite-wide:hidden">
           <div ref={grid} className="grid grid-cols-3 gap-2.5 md:grid-cols-6 sm:gap-5">
             {TOOLS.map((tool, i) => {
               const Icon = tool.icon;
@@ -106,6 +109,7 @@ export function ToolStack() {
             })}
           </div>
           </div>
+          </>
         }
       >
         {(state) => tools && <KeyboardScene {...state} tools={tools} onActive={setActive} />}

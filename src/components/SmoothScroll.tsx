@@ -2,14 +2,15 @@
 
 import { useEffect, type ReactNode } from "react";
 import Lenis from "lenis";
+import { isLite } from "./three/hooks";
 
 export function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    // Touch screens already scroll smoothly by themselves.
-    if (prefersReducedMotion || window.matchMedia("(pointer: coarse)").matches) return;
+    // Touch screens already scroll smoothly by themselves, and slower computers do it better without help.
+    if (prefersReducedMotion || isLite() || window.matchMedia("(pointer: coarse)").matches) return;
 
     const lenis = new Lenis({
       duration: 1.1,
