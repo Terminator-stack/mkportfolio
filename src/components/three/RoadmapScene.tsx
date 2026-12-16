@@ -331,7 +331,7 @@ export default function RoadmapScene({ stop, launch, ...state }: SceneState & Ro
   const lens = useRef(new THREE.Vector3());
   const [built, setBuilt] = useState(0);
   return (
-    <Stage {...state} complete={built >= COUNT} lens={lens} camera={{ position: [0, 8, 7], fov: 28, near: 0.5, far: 70 }}>
+    <Stage {...state} complete={built >= COUNT} lens={lens} shadowsEvery={0} camera={{ position: [0, 8, 7], fov: 28, near: 0.5, far: 70 }}>
       <World stop={stop} launch={launch} still={state.still} lens={lens} built={built} onBuilt={() => setBuilt((n) => n + 1)} />
     </Stage>
   );

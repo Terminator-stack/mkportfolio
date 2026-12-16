@@ -93,10 +93,20 @@ export function SceneMount({
 
   const use3D = supported && !failed && !onPocket;
   const show = use3D && ready;
+  // Once the live scene covers it, the photograph leaves the page and its memory.
+  const [covered, setCovered] = useState(false);
+  useEffect(() => {
+    if (!show) return;
+    const t = setTimeout(() => setCovered(true), 1200);
+    return () => {
+      clearTimeout(t);
+      setCovered(false);
+    };
+  }, [show]);
 
   return (
     <div ref={ref} className={`relative ${use3D || photo ? className : "w-full"}`} role={label ? "img" : undefined} aria-label={label}>
-      {photo && <div aria-hidden={show || undefined} inert={show || undefined} className={`transition-opacity delay-150 duration-700 ${show ? "pointer-events-none opacity-0" : ""}`}>{photo}</div>}
+      {photo && !covered && <div aria-hidden={show || undefined} inert={show || undefined} className={`transition-opacity delay-150 duration-700 ${show ? "pointer-events-none opacity-0" : ""}`}>{photo}</div>}
       {fallback && (
         <div
           aria-hidden={show || undefined}

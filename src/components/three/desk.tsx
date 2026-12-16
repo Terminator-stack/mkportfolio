@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { useFrame, type ThreeElements } from "@react-three/fiber";
 import * as THREE from "three";
 import { useTexture } from "./textures";
+import { isLite } from "./hooks";
 
 export type Focus = RefObject<THREE.Vector3>;
 
@@ -119,7 +120,7 @@ export function WindowLight({ focus, panes = 5, from = 0, day }: { focus?: Focus
         color="#ffecd2"
         intensity={3.6}
         castShadow
-        shadow-mapSize={[2048, 2048]}
+        shadow-mapSize={isLite() ? [1024, 1024] : [2048, 2048]}
         shadow-radius={5}
         shadow-bias={-0.0004}
         shadow-normalBias={0.02}
