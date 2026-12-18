@@ -741,3 +741,12 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .zoom-shot[open] { animation: none; }
 }
+
+/* ---------- The site's own pointer (CustomCursor.tsx), mouse and trackpad only ---------- */
+.custom-cursor-active,
+.custom-cursor-active * {
+  cursor: none !important;
+}
+.custom-cursor-active :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="submit"], [type="button"]), textarea, [contenteditable="true"]) {
+  cursor: text !important;
+}

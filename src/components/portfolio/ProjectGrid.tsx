@@ -54,7 +54,7 @@ export function ProjectGrid() {
               >
                 <TiltCard className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-surface-2">
                   {/* The picture and text open the case study too. */}
-                  <Link href={`/portfolio/${project.slug}`} tabIndex={-1} aria-hidden className="absolute inset-0 z-10" />
+                  <Link href={`/portfolio/${project.slug}`} tabIndex={-1} aria-hidden data-cursor="view" className="absolute inset-0 z-10" />
                   <div>
                     <div
                       className={`relative aspect-[16/10] overflow-hidden bg-gradient-to-br ${project.tint} to-black`}

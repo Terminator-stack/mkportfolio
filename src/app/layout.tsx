@@ -3,6 +3,7 @@ import { Inter, Geist, Instrument_Serif, Anton, JetBrains_Mono } from "next/font
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { PageMotion } from "@/components/PageMotion";
 import { ScrollProgress } from "@/components/ScrollProgress";
+import { CustomCursor } from "@/components/CustomCursor";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 import { TIER_SCRIPT } from "@/lib/tier";
@@ -149,6 +150,7 @@ export default function RootLayout({
       >
         <div aria-hidden className="film-grain" />
         <ScrollProgress />
+        <CustomCursor />
         <PageMotion>
           <SmoothScroll>{children}</SmoothScroll>
         </PageMotion>
